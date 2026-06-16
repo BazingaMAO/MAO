@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI创作者入驻+激励系统 PRD</title>
+    <style>
+        @media print {
+            body { font-family: "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif; }
+            h1 { page-break-before: always; }
+            h1:first-of-type { page-break-before: avoid; }
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            background: #fff;
+        }
+        
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 48px 0 24px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #00b5e5;
+        }
+        
+        h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #2a2a2a;
+            margin: 36px 0 18px;
+            padding-left: 12px;
+            border-left: 4px solid #00b5e5;
+        }
+        
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin: 28px 0 14px;
+        }
+        
+        h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #444;
+            margin: 20px 0 10px;
+        }
+        
+        p {
+            margin: 12px 0;
+            text-align: justify;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        
+        th {
+            background: #f5f7fa;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #1a1a1a;
+            border-top: 2px solid #e0e0e0;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        
+        tr:hover {
+            background: #fafbfc;
+        }
+        
+        code {
+            font-family: "SF Mono", Monaco, "Courier New", monospace;
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #e83e8c;
+        }
+        
+        pre {
+            background: #f8f9fa;
+            padding: 16px 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 13px;
+            line-height: 1.6;
+            border-left: 4px solid #00b5e5;
+        }
+        
+        blockquote {
+            margin: 20px 0;
+            padding: 16px 20px;
+            background: #e6f7ff;
+            border-left: 4px solid #00b5e5;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        blockquote p {
+            margin: 0;
+            color: #0066aa;
+        }
+        
+        ul, ol {
+            margin: 16px 0;
+            padding-left: 28px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        .cover {
+            text-align: center;
+            padding: 100px 40px;
+            margin-bottom: 60px;
+        }
+        
+        .cover h1 {
+            font-size: 42px;
+            border: none;
+            margin: 24px 0;
+        }
+        
+        .cover .subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-top: 16px;
+        }
+        
+        .cover .meta {
+            font-size: 14px;
+            color: #999;
+            margin-top: 40px;
+        }
+        
+        .highlight {
+            background: #fff7e6;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #00b5e5;
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-right: 8px;
+        }
+        
+        .tag.warning {
+            background: #faad14;
+        }
+        
+        .tag.success {
+            background: #52c41a;
+        }
+        
+        .tag.danger {
+            background: #ff4d4f;
+        }
+        
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #e0e0e0, transparent);
+            margin: 40px 0;
+        }
+        
+        .toc {
+            background: #f8f9fa;
+            padding: 24px 32px;
+            border-radius: 12px;
+            margin: 32px 0;
+        }
+        
+        .toc h3 {
+            margin-top: 0;
+            font-size: 16px;
+        }
+        
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .toc li {
+            padding: 6px 0;
+            border-bottom: 1px dotted #e0e0e0;
+        }
+        
+        .toc li:last-child {
+            border-bottom: none;
+        }
+        
+        .toc a {
+            color: #333;
+            text-decoration: none;
+        }
+        
+        .toc a:hover {
+            color: #00b5e5;
+        }
+        
+        .page-break {
+            page-break-after: always;
+        }
+        
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 24px 16px;
+            }
+            
+            h1 {
+                font-size: 26px;
+            }
+            
+            h2 {
+                font-size: 20px;
+            }
+            
+            table {
+                font-size: 12px;
+            }
+            
+            th, td {
+                padding: 8px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 封面 -->
+    <div class="cover">
+        <div style="font-size: 64px; margin-bottom: 24px;">🎨</div>
+        <h1>AI创作者入驻+激励系统</h1>
+        <div class="subtitle">产品需求文档 (PRD)</div>
+        <div class="meta">
+            <p>版本：v1.1</p>
+            <p>创建日期：2026-03-23</p>
+            <p>最后更新：2026-03-23</p>
+        </div>
+    </div>
+    
+    <!-- 目录 -->
+    <div class="toc">
+        <h3>📑 目录</h3>
+        <ul>
+            <li><a href="#section1">一、项目概述</a></li>
+            <li><a href="#section2">二、用户角色与权限</a></li>
+            <li><a href="#section3">三、页面清单</a></li>
+            <li><a href="#section4">四、功能模块详细设计</a></li>
+            <li><a href="#section5">五、数据字段定义</a></li>
+            <li><a href="#section6">六、关键业务规则</a></li>
+            <li><a href="#section7">七、页面地址汇总</a></li>
+            <li><a href="#section8">八、待确认事项</a></li>
+        </ul>
+    </div>
+    
+    <div class="divider"></div>
+    
+    <!-- 第一章 -->
+    <h1 id="section1">一、项目概述</h1>
+    
+    <h2>1.1 项目背景</h2>
+    <p>为B站AI创作者提供一站式<strong>入驻、激励申请、数据管理和结算服务</strong>，同时为运营团队提供审核管理后台。</p>
+    
+    <h2>1.2 目标用户</h2>
+    <table>
+        <tr>
+            <th>用户类型</th>
+            <th>描述</th>
+        </tr>
+        <tr>
+            <td><span class="tag">C端用户</span></td>
+            <td>AI创作者（个人创作者或企业创作者）</td>
+        </tr>
+        <tr>
+            <td><span class="tag warning">B端用户</span></td>
+            <td>平台运营审核人员</td>
+        </tr>
+    </table>
+    
+    <h2>1.3 核心业务流程</h2>
+    <pre>创作者入驻 → 选择剧集申请激励 → 平台审核 → 激励发放 → 结算提现</pre>
+    
+    <div class="page-break"></div>
+    
+    <!-- 第二章 -->
+    <h1 id="section2">二、用户角色与权限</h1>
+    
+    <table>
+        <tr>
+            <th>角色</th>
+            <th>权限范围</th>
+        </tr>
+        <tr>
+            <td><strong>普通用户</strong></td>
+            <td>浏览入驻页面、提交入驻申请</td>
+        </tr>
+        <tr>
+            <td><strong>认证创作者</strong></td>
+            <td>申请激励计划、查看数据、结算管理</td>
+        </tr>
+        <tr>
+            <td><strong>运营审核员</strong></td>
+            <td>创作者管理、剧集审核、数据查看</td>
+        </tr>
+    </table>
+    
+    <div class="page-break"></div>
+    
+    <!-- 第三章 -->
+    <h1 id="section3">三、页面清单</h1>
+    
+    <h2>3.1 C端页面（创作者端）</h2>
+    <table>
+        <tr>
+            <th>页面</th>
+            <th>文件名</th>
+            <th>功能描述</th>
+        </tr>
+        <tr>
+            <td>导航页</td>
+            <td><code>AI_creator.index.html</code></td>
+            <td>页面索引导航</td>
+        </tr>
+        <tr>
+            <td>登录页</td>
+            <td><code>AI_creator_landing.html</code></td>
+            <td>B站账号登录入口</td>
+        </tr>
+        <tr>
+            <td>入驻申请</td>
+            <td><code>AI_creator_C_apply.html</code></td>
+            <td>选择剧集加入激励计划</td>
+        </tr>
+        <tr>
+            <td>数据中心</td>
+            <td><code>AI_creator_C_list.html</code></td>
+            <td>查看激励剧集数据</td>
+        </tr>
+        <tr>
+            <td>结算管理</td>
+            <td><code>AI_creator_settlement.html</code></td>
+            <td>收益结算与提现</td>
+        </tr>
+        <tr>
+            <td>账号管理</td>
+            <td><code>AI_creator_account.html</code></td>
+            <td>个人/企业信息维护</td>
+        </tr>
+    </table>
+    
+    <h2>3.2 B端页面（运营端）</h2>
+    <table>
+        <tr>
+            <th>页面</th>
+            <th>文件名</th>
+            <th>功能描述</th>
+        </tr>
+        <tr>
+            <td>创作者管理</td>
+            <td><code>AI_creator_B_creator.html</code></td>
+            <td>白名单UID管理</td>
+        </tr>
+        <tr>
+            <td>剧集审核</td>
+            <td><code>AI_creator_B_audit_v2.html</code></td>
+            <td>剧集激励申请审核</td>
+        </tr>
+    </table>
+    
+    <div class="page-break"></div>
+    
+    <!-- 第四章 -->
+    <h1 id="section4">四、功能模块详细设计</h1>
+    
+    <h2>4.1 C端 - 入驻申请页</h2>
+    <blockquote>
+        <p><strong>功能描述：</strong>创作者选择符合条件的剧集申请加入激励计划</p>
+    </blockquote>
+    
+    <h3>准入条件</h3>
+    <ul>
+        <li>合集的单稿件时长 ≥ <strong>3分钟</strong></li>
+        <li>集数 ≥ <strong>3集</strong>（才能解锁提现）</li>
+    </ul>
+    
+    <h3>页面结构</h3>
+    
+    <h4>1. 标题区</h4>
+    <ul>
+        <li>主标题：选择剧集（合集）加入激励计划</li>
+        <li>副标题：剧集要求说明</li>
+    </ul>
+    
+    <h4>2. 筛选区</h4>
+    <ul>
+        <li>状态标签：可申请 / 审核中 / 已通过 / 已驳回</li>
+        <li>搜索框：合集标题搜索</li>
+    </ul>
+    
+    <h4>3. 剧集卡片列表</h4>
+    <ul>
+        <li>封面图</li>
+        <li>剧集标题（可点击跳转B站）</li>
+        <li>数据展示：播放量、评论量、弹幕量</li>
+        <li>状态标签：可申请 / 审核中</li>
+    </ul>
+    
+    <h4>4. 申请弹窗</h4>
+    <table>
+        <tr>
+            <th>选项</th>
+            <th>说明</th>
+        </tr>
+        <tr>
+            <td>剧集预览</td>
+            <td>展示选中的剧集信息</td>
+        </tr>
+        <tr>
+            <td>合作方式</td>
+            <td>独家 / 首发30天 / 非独家<br><span class="highlight">提示：单剧集只能选择一次，不支持修改</span></td>
+        </tr>
+        <tr>
+            <td>更新状态</td>
+            <td>连载中 / 已完结</td>
+        </tr>
+    </table>
+    
+    <h3>交互逻辑</h3>
+    <ol>
+        <li>点击剧集卡片 → 弹出合作方式选择</li>
+        <li>选择合作方式和更新状态 → 确认 → 标记为已选择</li>
+        <li>可多选剧集批量提交</li>
+        <li>提交后状态变为"审核中"</li>
+    </ol>
+    
+    <div class="divider"></div>
+    
+    <h2>4.2 C端 - 数据中心</h2>
+    
+    <blockquote>
+        <p><strong>功能描述：</strong>创作者查看已加入激励计划的剧集数据表现</p>
+    </blockquote>
+    
+    <h3>统计卡片</h3>
+    <table>
+        <tr>
+            <th>指标</th>
+            <th>说明</th>
+        </tr>
+        <tr>
+            <td>本月预估收益</td>
+            <td>当前月预估激励金额</td>
+        </tr>
+        <tr>
+            <td>激励剧集数</td>
+            <td>已加入激励的合集数量</td>
+        </tr>
+        <tr>
+            <td>累计更新集数</td>
+            <td>所有合集的累计稿件数</td>
+        </tr>
+        <tr>
+            <td>累计激励收益</td>
+            <td>历史累计收益金额</td>
+        </tr>
+        <tr>
+            <td>累计创作积分</td>
+            <td>可用于兑换AI工具代币</td>
+        </tr>
+    </table>
+    
+    <h3>列表字段</h3>
+    <ul>
+        <li>合集信息（封面+标题，可跳转B站）</li>
+        <li>申请日期</li>
+        <li>审核状态（激励中/审核中）</li>
+        <li>累计激励收益</li>
+        <li>累计创作积分</li>
+        <li>操作：查看稿件数据</li>
+    </ul>
+    
+    <div class="divider"></div>
+    
+    <h2>4.3 B端 - 剧集审核</h2>
+    
+    <blockquote>
+        <p><strong>功能描述：</strong>运营人员审核创作者提交的剧集激励申请</p>
+    </blockquote>
+    
+    <h3>统计卡片</h3>
+    <table>
+        <tr>
+            <th>指标</th>
+            <th>说明</th>
+        </tr>
+        <tr>
+            <td>待审核合集（X集）</td>
+            <td>待审核的合集数/稿件数</td>
+        </tr>
+        <tr>
+            <td>已通过合集（X集）</td>
+            <td>已通过的合集数/稿件数</td>
+        </tr>
+        <tr>
+            <td>已驳回合集（X集）</td>
+            <td>已驳回的合集数/稿件数</td>
+        </tr>
+    </table>
+    
+    <h3>筛选条件</h3>
+    <ul>
+        <li>合集oid</li>
+        <li>合集标题</li>
+        <li>创作者UID</li>
+        <li>创作者昵称</li>
+        <li>审核状态（全部/全部待审核/全部已通过/混合状态）</li>
+        <li>申请时间范围</li>
+    </ul>
+    
+    <h3>列表字段</h3>
+    <ul>
+        <li>合集信息（封面+标题+oid）</li>
+        <li>创作者</li>
+        <li>稿件数量</li>
+        <li>AI创作能力打分（0-10分）</li>
+        <li>申请时间</li>
+        <li>审核状态（全部待审核/全部已通过/混合状态）</li>
+        <li>操作：查看稿件</li>
+    </ul>
+    
+    <h3>审核操作</h3>
+    <table>
+        <tr>
+            <th>操作</th>
+            <th>说明</th>
+        </tr>
+        <tr>
+            <td><span class="tag success">通过</span></td>
+            <td>剧集进入激励状态</td>
+        </tr>
+        <tr>
+            <td><span class="tag danger">驳回</span></td>
+            <td>填写驳回理由：制作粗糙 / 题材同质 / 审美过时 / 价值导向 / 叙事硬伤 / 版权侵权</td>
+        </tr>
+    </table>
+    
+    <div class="divider"></div>
+    
+    <h2>4.4 B端 - 创作者管理</h2>
+    
+    <blockquote>
+        <p><strong>功能描述：</strong>管理激励计划白名单创作者</p>
+    </blockquote>
+    
+    <h3>搜索功能</h3>
+    <ul>
+        <li>UID精确搜索</li>
+        <li>昵称关键字模糊搜索</li>
+    </ul>
+    
+    <h3>新增创作者</h3>
+    <ul>
+        <li>输入用户UID</li>
+        <li>输入创作者昵称</li>
+        <li>校验：UID不能重复</li>
+    </ul>
+    
+    <h3>列表字段</h3>
+    <ul>
+        <li>序号</li>
+        <li>创作者信息（头像+昵称）</li>
+        <li>UID</li>
+        <li>加入时间</li>
+        <li>状态（正常/已冻结）</li>
+        <li>操作：移除白名单</li>
+    </ul>
+    
+    <div class="page-break"></div>
+    
+    <!-- 第五章 -->
+    <h1 id="section5">五、数据字段定义</h1>
+    
+    <h2>5.1 剧集（合集）</h2>
+    <table>
+        <tr>
+            <th>字段</th>
+            <th>类型</th>
+            <th>说明</th>
+        </tr>
+        <tr><td>oid</td><td>String</td><td>合集唯一标识</td></tr>
+        <tr><td>title</td><td>String</td><td>合集标题</td></tr>
+        <tr><td>cover</td><td>String</td><td>封面图URL</td></tr>
+        <tr><td>video_count</td><td>Number</td><td>稿件数量</td></tr>
+        <tr><td>creator_uid</td><td>String</td><td>创作者UID</td></tr>
+        <tr><td>creator_name</td><td>String</td><td>创作者昵称</td></tr>
+        <tr><td>status</td><td>Enum</td><td>状态：pending/approved/rejected</td></tr>
+        <tr><td>apply_time</td><td>DateTime</td><td>申请时间</td></tr>
+        <tr><td>coop_type</td><td>Enum</td><td>合作方式：exclusive/first30/non_exclusive</td></tr>
+        <tr><td>update_status</td><td>Enum</td><td>更新状态：ongoing/completed</td></tr>
+        <tr><td>ai_score</td><td>Number</td><td>AI创作能力打分</td></tr>
+    </table>
+    
+    <h2>5.2 稿件</h2>
+    <table>
+        <tr>
+            <th>字段</th>
+            <th>类型</th>
+            <th>说明</th>
+        </tr>
+        <tr><td>bv</td><td>String</td><td>稿件BV号</td></tr>
+        <tr><td>title</td><td>String</td><td>稿件标题</td></tr>
+        <tr><td>cover</td><td>String</td><td>封面图URL</td></tr>
+        <tr><td>collection_oid</td><td>String</td><td>所属合集oid</td></tr>
+        <tr><td>views</td><td>Number</td><td>播放量</td></tr>
+        <tr><td>danmaku</td><td>Number</td><td>弹幕量</td></tr>
+        <tr><td>comments</td><td>Number</td><td>评论量</td></tr>
+        <tr><td>status</td><td>Enum</td><td>审核状态</td></tr>
+        <tr><td>ai_score</td><td>Number</td><td>AI创作能力打分</td></tr>
+    </table>
+    
+    <h2>5.3 创作者</h2>
+    <table>
+        <tr>
+            <th>字段</th>
+            <th>类型</th>
+            <th>说明</th>
+        </tr>
+        <tr><td>uid</td><td>String</td><td>B站用户UID</td></tr>
+        <tr><td>nickname</td><td>String</td><td>昵称</td></tr>
+        <tr><td>avatar</td><td>String</td><td>头像URL</td></tr>
+        <tr><td>type</td><td>Enum</td><td>类型：personal/company</td></tr>
+        <tr><td>status</td><td>Enum</td><td>状态：active/inactive</td></tr>
+        <tr><td>join_time</td><td>DateTime</td><td>加入白名单时间</td></tr>
+    </table>
+    
+    <h2>5.4 激励收益</h2>
+    <table>
+        <tr>
+            <th>字段</th>
+            <th>类型</th>
+            <th>说明</th>
+        </tr>
+        <tr><td>creator_uid</td><td>String</td><td>创作者UID</td></tr>
+        <tr><td>collection_oid</td><td>String</td><td>合集oid</td></tr>
+        <tr><td>month</td><td>String</td><td>月份（YYYY-MM）</td></tr>
+        <tr><td>estimated_amount</td><td>Decimal</td><td>预估金额</td></tr>
+        <tr><td>settled_amount</td><td>Decimal</td><td>结算金额</td></tr>
+        <tr><td>points</td><td>Number</td><td>创作积分</td></tr>
+    </table>
+    
+    <div class="page-break"></div>
+    
+    <!-- 第六章 -->
+    <h1 id="section6">六、关键业务规则</h1>
+    
+    <h2>6.1 准入规则</h2>
+    <ul>
+        <li>单稿件时长 ≥ <strong>3分钟</strong></li>
+        <li>合集集数 ≥ <strong>3集</strong>（才能提现）</li>
+        <li>创作者需在白名单中</li>
+    </ul>
+    
+    <h2>6.2 合作方式规则</h2>
+    <ul>
+        <li>单剧集只能选择一次合作方式</li>
+        <li>选择后<strong>不支持修改</strong></li>
+    </ul>
+    
+    <h2>6.3 审核流程</h2>
+    <ol>
+        <li>创作者提交申请</li>
+        <li>运营审核（通过/驳回）</li>
+        <li>通过后进入激励状态</li>
+        <li>按周期结算收益</li>
+    </ol>
+    
+    <h2>6.4 结算规则</h2>
+    <ul>
+        <li>按月结算</li>
+        <li>达到提现门槛后可申请提现</li>
+        <li>积分可兑换AI创作工具使用额度</li>
+    </ul>
+    
+    <div class="page-break"></div>
+    
+    <!-- 第七章 -->
+    <h1 id="section7">七、页面地址汇总</h1>
+    
+    <table>
+        <tr>
+            <th>页面</th>
+            <th>访问地址</th>
+        </tr>
+        <tr>
+            <td>目录页</td>
+            <td><code>http://10.23.182.182:8081/AI_creator.index.html</code></td>
+        </tr>
+        <tr>
+            <td>C端申请</td>
+            <td><code>http://10.23.182.182:8081/AI_creator_C_apply.html</code></td>
+        </tr>
+        <tr>
+            <td>C端数据中心</td>
+            <td><code>http://10.23.182.182:8081/AI_creator_C_list.html</code></td>
+        </tr>
+        <tr>
+            <td>B端剧集审核</td>
+            <td><code>http://10.23.182.182:8081/AI_creator_B_audit_v2.html</code></td>
+        </tr>
+        <tr>
+            <td>B端创作者管理</td>
+            <td><code>http://10.23.182.182:8081/AI_creator_B_creator.html</code></td>
+        </tr>
+    </table>
+    
+    <div class="page-break"></div>
+    
+    <!-- 第八章 -->
+    <h1 id="section8">八、业务规则确认</h1>
+    
+    <h2>8.1 AI创作能力打分标准</h2>
+    
+    <pre>AI创作能力打分 = (平均播放量 + 平均弹幕量×2 + 平均评论量×3 + 平均收藏量×5) / 基准值 × 10</pre>
+    
+    <table>
+        <tr>
+            <th>维度</th>
+            <th>权重</th>
+            <th>说明</th>
+        </tr>
+        <tr><td>播放量</td><td>1x</td><td>基础权重</td></tr>
+        <tr><td>弹幕量</td><td>2x</td><td>互动权重</td></tr>
+        <tr><td>评论量</td><td>3x</td><td>深度互动权重</td></tr>
+        <tr><td>收藏量</td><td>5x</td><td>质量权重</td></tr>
+    </table>
+    
+    <h3>评分等级</h3>
+    <table>
+        <tr>
+            <th>分数段</th>
+            <th>等级</th>
+            <th>说明</th>
+        </tr>
+        <tr><td>8-10分</td><td><span class="tag success">优秀</span></td><td>优先推荐</td></tr>
+        <tr><td>6-7.9分</td><td><span class="tag">良好</span></td><td>正常激励</td></tr>
+        <tr><td>4-5.9分</td><td><span class="tag warning">普通</span></td><td>需关注</td></tr>
+        <tr><td>0-3.9分</td><td><span class="tag danger">需提升</span></td><td>建议优化</td></tr>
+    </table>
+    
+    <h2>8.2 收益计算规则</h2>
+    
+    <p><strong>计算周期：</strong>从稿件审核通过后开始计算，截止到稿件已完结后90天</p>
+    
+    <blockquote>
+        <p><strong>现金收益</strong>（待业务 @Emily Li 最终确认）</p>
+    </blockquote>
+    
+    <ul>
+        <li>1万播放 = 100～300元</li>
+        <li>根据合作方式（独家/首发30天/非独家）对应调整，具体系数待定</li>
+    </ul>
+    
+    <p><strong>创作积分激励规则：</strong>待定（@Emily Li）</p>
+    
+    
+    <h2>8.3 结算周期</h2>
+    
+    <table>
+        <tr>
+            <th>阶段</th>
+            <th>时间</th>
+            <th>状态</th>
+        </tr>
+        <tr><td>待结算</td><td>当月</td><td>数据累计中</td></tr>
+        <tr><td>结算中</td><td>次月9日前</td><td>数据核算</td></tr>
+        <tr><td>已结算</td><td>次月10日</td><td>金额确认（出账日）</td></tr>
+        <tr><td>已打款</td><td>次月15日前</td><td>资金到账（打款日）</td></tr>
+    </table>
+    
+    
+    <h2>8.4 提现规则</h2>
+    <p>遵循<strong>贝壳提现规则</strong>（B站现有提现体系）</p>
+    
+    
+    <h2>8.5 白名单准入</h2>
+    
+    <table>
+        <tr>
+            <th>阶段</th>
+            <th>方式</th>
+        </tr>
+        <tr>
+            <td>本期</td>
+            <td>业务手动录入白名单（运营后台操作）</td>
+        </tr>
+        <tr>
+            <td>二期</td>
+            <td>用户自助提审 + 运营资质审核流程</td>
+        </tr>
+    </table>
+    
+    
+    <h2>8.6 权限系统</h2>
+    <ul>
+        <li>走B站现有权限系统</li>
+        <li>新增"AI创作者运营"权限点</li>
+    </ul>
+    
+    
+    <h2>8.7 数据同步对接</h2>
+    
+    <table>
+        <tr>
+            <th>数据类型</th>
+            <th>研发负责人</th>
+            <th>产品负责人</th>
+            <th>备注</th>
+        </tr>
+        <tr>
+            <td>B站账号登录</td>
+            <td>@萧瑟</td>
+            <td>@小飞侠</td>
+            <td>现有接口</td>
+        </tr>
+        <tr>
+            <td>稿件/合集/播放量/评论量/弹幕量/收藏量</td>
+            <td>@鲸秋</td>
+            <td>@熠桉</td>
+            <td>现有接口</td>
+        </tr>
+    </table>
+    
+    <blockquote>
+        <p><strong>⚠️ 风险点</strong>（待业务确认）</p>
+        <p>播放量数据可能只能做到<strong>小时级别同步</strong>，涉及流量变现金额计算，需确认数据延迟影响</p>
+    </blockquote>
+    
+    <div class="divider"></div>
+    
+    <p style="text-align: center; color: #999; margin-top: 60px;">
+        — 文档结束 —<br><br>
+        版本：v1.1 | 创建：2026-03-23 | 最后更新：2026-03-23
+    </p>
+</body>
+</html>

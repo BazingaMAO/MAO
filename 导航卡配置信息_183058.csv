@@ -1,0 +1,33 @@
+物料ID,参数名,值,说明
+183058,card_id,183058,导航卡唯一标识
+183058,title,2026大年初一联欢,导航卡标题
+183058,type,3,图片导航类型
+183058,desc,-,描述信息
+183058,module_count,4,导航模块数量
+183058,ctime,2025-01-24 12:10:17,创建时间
+183058,mtime,2025-02-13 12:04:11,最后修改时间
+183058,creator,weijiaxing,创建人
+183058,modifier,weijiaxing,修改人
+
+封面配置,参数名,值,说明
+cover,cover_type,2,氛围图类型
+cover,sun_pic,http://i0.hdslb.com/bfs/archive/9c0ebe3e9f12f7984e62952d550be11424c3a9d7.jpg,日间模式封面
+cover,night_pic,http://i0.hdslb.com/bfs/archive/9c0ebe3e9f12f7984e62952d550be11424c3a9d7.jpg,夜间模式封面
+cover,width,0,宽度（自动）
+cover,height,0,高度（自动）
+cover,color_type,0,颜色类型
+cover,color_value,,颜色值
+
+导航项,序号,标题,跳转类型(re_type),跳转链接(re_value),图片URL(pic_url),可删除(deletable)
+模块1,1,嘉宾阵容,1,https://www.bilibili.com/blackboard/era/Ciaayr59UueXX9NP.html?auto_media_playback=1#i3MYxrdiJi,,0
+模块2,2,节目单,1,https://www.bilibili.com/blackboard/era/gogWYZWDWb7xBFd5.html,,0
+模块3,3,节目详情,1,https://www.bilibili.com/bangumi/play/ep2801755,,0
+
+跳转类型说明,re_type,含义,re_value示例
+跳转类型,1,URL链接,https://www.bilibili.com/blackboard/...
+跳转类型,2,视频,视频URL或BVID
+跳转类型,3,专栏,专栏URL或ID
+跳转类型,4,活动,活动页面URL
+跳转类型,5,话题,https://www.bilibili.com/v/topic/detail?topic_id=...
+
+图片URL,封面图,http://i0.hdslb.com/bfs/archive/9c0ebe3e9f12f7984e62952d550be11424c3a9d7.jpg

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>溧阳天目湖亲子游 · 两天一晚</title>
+<style>
+  :root { --primary: #0891b2; --primary-light: #cffafe; --text: #1f2937; --text-light: #6b7280; --bg: #ecfeff; --card: #ffffff; --border: #e5e7eb; --accent: #f59e0b; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
+  .container { max-width: 800px; margin: 0 auto; }
+  .header { background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%); color: white; padding: 40px 30px; border-radius: 16px; margin-bottom: 24px; text-align: center; }
+  .header h1 { font-size: 2rem; margin-bottom: 8px; }
+  .header .subtitle { opacity: 0.9; font-size: 1rem; }
+  .tag { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; margin: 4px; }
+  .info-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .info-card { background: var(--card); padding: 16px; border-radius: 12px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .info-card .label { font-size: 0.75rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .info-card .value { font-size: 1.1rem; font-weight: 600; color: var(--text); }
+  .day-section { background: var(--card); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .day-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 2px solid var(--primary-light); }
+  .day-badge { background: var(--primary); color: white; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; flex-shrink: 0; }
+  .day-title { flex: 1; }
+  .day-title h2 { font-size: 1.25rem; margin-bottom: 4px; }
+  .day-title .theme { color: var(--text-light); font-size: 0.9rem; }
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .activity { position: relative; padding: 16px 0; padding-left: 20px; }
+  .activity::before { content: ''; position: absolute; left: -24px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--primary); border: 2px solid var(--card); }
+  .activity-time { font-size: 0.85rem; color: var(--primary); font-weight: 600; margin-bottom: 4px; }
+  .activity-type { display: inline-block; font-size: 0.7rem; padding: 2px 8px; border-radius: 4px; background: var(--primary-light); color: var(--primary); margin-bottom: 6px; margin-right: 4px; }
+  .activity-name { font-size: 1.05rem; font-weight: 600; margin-bottom: 4px; }
+  .activity-desc { color: var(--text-light); font-size: 0.9rem; }
+  .activity-notes { margin-top: 8px; padding: 8px 12px; background: #fef3c7; border-radius: 8px; font-size: 0.85rem; color: #92400e; }
+  .hotel-card { background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%); border: 2px solid var(--primary); border-radius: 12px; padding: 16px; margin: 12px 0; }
+  .hotel-card h4 { color: var(--primary); margin-bottom: 8px; }
+  .hotel-card ul { list-style: none; font-size: 0.9rem; }
+  .hotel-card li { padding: 2px 0; }
+  .tips-section { background: var(--card); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .tips-section h3 { font-size: 1.1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .tips-section ul { list-style: none; }
+  .tips-section li { padding: 6px 0; padding-left: 20px; position: relative; }
+  .tips-section li::before { content: '•'; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
+  .budget-section { background: var(--card); border-radius: 16px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .budget-section h3 { font-size: 1.1rem; margin-bottom: 16px; }
+  .budget-table { width: 100%; border-collapse: collapse; }
+  .budget-table th, .budget-table td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .budget-table th { color: var(--text-light); font-weight: 500; font-size: 0.9rem; }
+  .budget-table .total { font-weight: 700; font-size: 1.1rem; color: var(--primary); }
+  .notice { background: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-bottom: 20px; font-size: 0.9rem; color: #991b1b; }
+  .highlight { background: #fef9c3; padding: 2px 6px; border-radius: 4px; }
+  @media (max-width: 600px) { .header h1 { font-size: 1.5rem; } .day-header { flex-direction: column; align-items: flex-start; } .info-cards { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>🌿 溧阳天目湖亲子游</h1>
+    <div class="subtitle">两天一晚 · 上海自驾2.5h · 竹海温泉与湖光山色</div>
+    <div style="margin-top:12px">
+      <span class="tag">天目湖</span>
+      <span class="tag">南山竹海</span>
+      <span class="tag">御水温泉</span>
+      <span class="tag">熊猫馆</span>
+    </div>
+  </div>
+
+  <div class="notice">
+    ⚠️ 溧阳<span class="highlight">非传统溯溪目的地</span>，主打竹海+温泉+湖泊。玩水以<strong>酒店温泉/泳池</strong>和<strong>南山竹海溪流</strong>为主。若溯溪是硬需求，建议优先考虑安吉/桐庐。
+  </div>
+
+  <div class="info-cards">
+    <div class="info-card"><div class="label">人数</div><div class="value">7人（5大2小）</div></div>
+    <div class="info-card"><div class="label">天数</div><div class="value">2天1晚</div></div>
+    <div class="info-card"><div class="label">交通</div><div class="value">自驾</div></div>
+    <div class="info-card"><div class="label">节奏</div><div class="value">悠闲亲子</div></div>
+  </div>
+
+  <!-- Day 1 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge">1</div>
+      <div class="day-title">
+        <h2>天目湖游船 + 温泉</h2>
+        <div class="theme">湖光水色 · 竹海温泉</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="activity">
+        <div class="activity-time">07:30 - 10:00</div>
+        <span class="activity-type">交通</span>
+        <div class="activity-name">上海出发 → 溧阳天目湖</div>
+        <div class="activity-desc">自驾约2.5小时。走G2京沪→G42沪蓉高速，溧阳东出口下。</div>
+        <div class="activity-notes">💡 早出发，3岁娃可车上午睡</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">10:00 - 12:30</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">天目湖山水园</div>
+        <div class="activity-desc">乘船游天目湖，上龙兴岛/中国茶岛。岛上步道平缓，适合推车。</div>
+        <div class="activity-notes">🚢 游船约30分钟，娃可接受。龙兴岛上有蝴蝶谷和小动物，适合低龄儿童</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">12:30 - 14:00</div>
+        <span class="activity-type">餐厅</span>
+        <div class="activity-name">天目湖鱼头 / 农家菜</div>
+        <div class="activity-desc">天目湖砂锅鱼头是招牌。景区外餐厅性价比高，选有宝宝椅的。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">14:30 - 17:00</div>
+        <span class="activity-type">酒店</span>
+        <div class="activity-name">入住酒店 + 温泉/泳池</div>
+        <div class="activity-desc">溧阳亲子酒店多带温泉和泳池。御水温泉有儿童戏水池，适合3岁娃。</div>
+        <div class="activity-notes">♨️ 3岁娃泡温泉注意：水温不超过38℃，每次不超过15分钟，多喝水防脱水</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">17:00 - 18:00</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">酒店周边散步 / 南山竹海脚</div>
+        <div class="activity-desc">若住南山竹海附近，可在竹海脚下散步，空气极好。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">18:00 - 19:30</div>
+        <span class="activity-type">餐厅</span>
+        <div class="activity-name">酒店晚餐 / 周边农家</div>
+        <div class="activity-desc">溧阳白芹、乌米饭、雁来蕈是特色。酒店餐厅通常口味适中。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">19:30 - 20:30</div>
+        <span class="activity-type">休闲</span>
+        <div class="activity-name">夜泡温泉 / 酒店设施</div>
+        <div class="activity-desc">晚上泡室外温泉很惬意，但3岁娃建议只在儿童池玩。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 2 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge">2</div>
+      <div class="day-title">
+        <h2>南山竹海 · 熊猫馆</h2>
+        <div class="theme">竹林小火车 · 大熊猫</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="activity">
+        <div class="activity-time">08:00 - 09:30</div>
+        <span class="activity-type">酒店</span>
+        <div class="activity-name">早餐 + 酒店儿童乐园</div>
+        <div class="activity-desc">亲子酒店早餐丰富，儿童餐区可选。饭后让娃在游乐园玩。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">10:00 - 12:30</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">南山竹海</div>
+        <div class="activity-desc">乘地轨小火车上山，看万亩竹海。山顶有熊猫馆（2只大熊猫）。</div>
+        <div class="activity-notes">🐼 <strong>熊猫馆是亮点</strong>：3岁娃看熊猫会很兴奋。地轨小火车本身也是体验，娃喜欢</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">12:30 - 13:30</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">竹海半山腰溪流戏水</div>
+        <div class="activity-desc">南山竹海下山步道旁有山涧溪流，水浅清澈，可短暂踩水。</div>
+        <div class="activity-notes">🌊 溪流在半山腰，需走一小段步道。水凉且石头滑，踩几下即可，注意安全</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">13:30 - 14:30</div>
+        <span class="activity-type">餐厅</span>
+        <div class="activity-name">景区餐厅 / 返程路边</div>
+        <div class="activity-desc">南山竹海景区内有餐厅，或开车到戴埠镇吃。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">14:30 - 17:00</div>
+        <span class="activity-type">交通</span>
+        <div class="activity-name">返程回上海</div>
+        <div class="activity-desc">下午2:30出发，车程2.5h，避开晚高峰。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 酒店推荐 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge" style="background:#f59e0b">🏨</div>
+      <div class="day-title">
+        <h2>酒店推荐</h2>
+        <div class="theme">温泉亲子 · 竹海环绕</div>
+      </div>
+    </div>
+    <div class="hotel-card">
+      <h4>🥇 天目湖御水温泉度假酒店 / 南山竹海客栈</h4>
+      <ul>
+        <li>✅ 御水温泉是华东地区知名温泉，有儿童戏水池</li>
+        <li>✅ 步行到南山竹海景区5分钟，位置绝佳</li>
+        <li>✅ 竹海环绕，空气清新，环境一流</li>
+        <li>⚠️ 五一价格较高（1200-3000/晚），温泉票另购或买套餐</li>
+      </ul>
+    </div>
+    <div class="hotel-card">
+      <h4>🥈 天目湖宾馆 / 涵田度假村</h4>
+      <ul>
+        <li>✅ 位于天目湖畔，湖景房视野好</li>
+        <li>✅ 有温泉/泳池，老牌度假酒店服务稳</li>
+        <li>✅ 到天目湖山水园很近</li>
+        <li>⚠️ 到南山竹海需开车20分钟</li>
+      </ul>
+    </div>
+    <div class="hotel-card">
+      <h4>🥉 溧阳市区酒店：万豪 / 希尔顿</h4>
+      <ul>
+        <li>✅ 连锁品牌标准化，设施新、服务好</li>
+        <li>✅ 价格透明（600-1200/晚）</li>
+        <li>✅ 到景点开车20-30分钟</li>
+        <li>⚠️ 无温泉，需去温泉中心另泡</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 实用贴士 -->
+  <div class="tips-section">
+    <h3>💡 溧阳出行贴士</h3>
+    <ul>
+      <li>溧阳<strong>主打温泉+竹海</strong>，不是传统溯溪地。若孩子特别喜欢玩水，建议安吉/桐庐</li>
+      <li>3岁娃泡温泉：水温38℃以下，每次10-15分钟，多喝水，避免空腹或饭后立即泡</li>
+      <li>南山竹海地轨小火车五一排队可能长，建议8:30景区开门就进</li>
+      <li>天目湖鱼头>3斤才能做砂锅鱼头，两家人刚好够吃</li>
+      <li>溧阳五一气温20-26℃，竹海阴凉带薄外套</li>
+    </ul>
+  </div>
+
+  <!-- 预算 -->
+  <div class="budget-section">
+    <h3>💰 预算参考（7人2天1晚）</h3>
+    <table class="budget-table">
+      <tr><th>项目</th><th>预估金额</th></tr>
+      <tr><td>住宿（1晚×2-3间房）</td><td>1200 - 4500</td></tr>
+      <tr><td>餐饮（4顿）</td><td>1000 - 1800</td></tr>
+      <tr><td>门票（天目湖+南山竹海+温泉）</td><td>800 - 1500</td></tr>
+      <tr><td>油费+高速</td><td>400 - 500</td></tr>
+      <tr class="total"><td>合计</td><td>3400 - 8300</td></tr>
+      <tr><td colspan="2" style="font-size:0.85rem;color:var(--text-light);padding-top:8px">* 门票较多（游船+景区+温泉），是预算中较大项</td></tr>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>

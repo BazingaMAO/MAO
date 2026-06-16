@@ -1,0 +1,60 @@
+{
+  "deleted": 0,
+  "title": "HBO电视剧",
+  "jump_info": {
+    "re_type": 1,
+    "re_value": "https://www.bilibili.com/blackboard/dynamic/315047"
+  },
+  "type": "",
+  "card_sub_type": 2,
+  "id": 187399,
+  "extra_info": {
+    "portly_params": null,
+    "group_params": {
+      "group_content": [
+        {
+          "child_value_int": 46681,
+          "child_value": "46681",
+          "child_type": 9
+        },
+        {
+          "child_value_int": 45660,
+          "child_value": "45660",
+          "child_type": 9
+        },
+        {
+          "child_value_int": 45860,
+          "child_value": "45860",
+          "child_type": 9
+        },
+        {
+          "child_value_int": 45566,
+          "child_value": "45566",
+          "child_type": 9
+        },
+        {
+          "child_value_int": 47471,
+          "child_value": "47471",
+          "child_type": 9
+        },
+        {
+          "child_value_int": 47295,
+          "child_value": "47295",
+          "child_type": 9
+        },
+        {
+          "child_value_int": 47469,
+          "child_value": "47469",
+          "child_type": 9
+        }
+      ],
+      "group_title": "HBO电视剧",
+      "group_structured_select": 1,
+      "group_max_show_row": 1
+    }
+  },
+  "ctime": 1772973576,
+  "mtime": 1772973576,
+  "c_uname": "chenmingxin",
+  "m_uname": "chenmingxin"
+}

@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI创作中心 - 登录</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #fff;
+            min-height: 100vh;
+        }
+        
+        /* 顶部导航 */
+        .header {
+            background: #fff;
+            padding: 0 40px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #18191c;
+        }
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: #00b5e5;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+        .nav-link {
+            font-size: 14px;
+            color: #61666d;
+            text-decoration: none;
+        }
+        .nav-link:hover {
+            color: #00b5e5;
+        }
+        
+        /* Banner区域 - 使用CSS背景 */
+        .banner {
+            width: 100%;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 0;
+        }
+        .banner-img {
+            width: 100%;
+            max-width: 900px;
+            height: auto;
+            object-fit: contain;
+        }
+        
+        /* 主要内容 */
+        .main-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 40px 40px;
+            text-align: center;
+        }
+        .welcome-title {
+            font-size: 36px;
+            font-weight: 600;
+            color: #18191c;
+            margin-bottom: 16px;
+        }
+        .welcome-subtitle {
+            font-size: 18px;
+            color: #9499a0;
+            margin-bottom: 40px;
+        }
+        
+        /* 登录按钮 */
+        .login-btn {
+            width: 100%;
+            max-width: 360px;
+            padding: 16px 40px;
+            background: #00b5e5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 48px;
+        }
+        .login-btn:hover {
+            background: #00a1d6;
+        }
+        
+        /* 分割线 */
+        .divider {
+            height: 1px;
+            background: #e3e5e7;
+            margin: 0 0 32px;
+        }
+        
+        /* 协议区域 */
+        .agreement-section {
+            text-align: center;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .agreement-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #18191c;
+            line-height: 1.6;
+            text-align: left;
+            white-space: nowrap;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .agreement-text {
+            font-size: 14px;
+            color: #61666d;
+            line-height: 1.6;
+            text-align: left;
+            padding-left: 24px;
+            white-space: nowrap;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .agreement-checkbox {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: #00b5e5;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+        .agreement-link {
+            color: #00b5e5;
+            text-decoration: none;
+        }
+                .agreement-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* 登录弹窗样式 - 参考B站 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.show {
+            display: flex;
+        }
+        .login-modal {
+            background: white;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 720px;
+            min-height: 480px;
+            position: relative;
+            display: flex;
+            overflow: hidden;
+            animation: modalIn 0.3s ease;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #999;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+        .modal-close:hover {
+            color: #333;
+        }
+        
+        /* 左侧二维码区域 */
+        .qr-section {
+            width: 280px;
+            background: #f8f9fa;
+            padding: 40px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-right: 1px solid #f0f0f0;
+        }
+        .qr-title {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 24px;
+        }
+        .qr-box {
+            width: 180px;
+            height: 180px;
+            background: white;
+            border: 1px solid #e8e8e8;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .qr-placeholder {
+            font-size: 120px;
+            color: #333;
+        }
+        .qr-tips {
+            text-align: center;
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+        .qr-tips a {
+            color: #00b5e5;
+            text-decoration: none;
+        }
+        
+        /* 右侧登录表单 */
+        .login-section {
+            flex: 1;
+            padding: 40px 48px;
+            position: relative;
+        }
+        .login-tabs {
+            display: flex;
+            gap: 32px;
+            margin-bottom: 32px;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 12px;
+        }
+        .login-tab {
+            font-size: 16px;
+            color: #666;
+            cursor: pointer;
+            padding-bottom: 12px;
+            margin-bottom: -13px;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        .login-tab.active {
+            color: #00b5e5;
+            border-bottom-color: #00b5e5;
+        }
+        .login-tab:hover {
+            color: #00b5e5;
+        }
+        
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .form-item {
+            position: relative;
+        }
+        .form-item input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .form-item input:focus {
+            outline: none;
+            border-color: #00b5e5;
+        }
+        .form-item .input-label {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 14px;
+            pointer-events: none;
+            transition: all 0.2s;
+        }
+        .form-item input:focus + .input-label,
+        .form-item input:not(:placeholder-shown) + .input-label {
+            top: -8px;
+            font-size: 12px;
+            background: white;
+            padding: 0 4px;
+            color: #00b5e5;
+        }
+        .password-item {
+            position: relative;
+        }
+        .password-item input {
+            padding-right: 100px;
+        }
+        .eye-icon {
+            position: absolute;
+            right: 80px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #999;
+            font-size: 14px;
+        }
+        .forgot-link {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #00b5e5;
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+        
+        .login-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .btn-register {
+            flex: 1;
+            padding: 12px 24px;
+            border: 1px solid #e0e0e0;
+            background: white;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-register:hover {
+            border-color: #00b5e5;
+            color: #00b5e5;
+        }
+        .btn-login-submit {
+            flex: 1;
+            padding: 12px 24px;
+            background: #00b5e5;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            color: white;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-login-submit:hover {
+            background: #00a1d6;
+        }
+        
+        .other-login {
+            margin-top: 24px;
+            text-align: center;
+        }
+        .other-login-title {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 16px;
+        }
+        .other-login-methods {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+        }
+        .login-method {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .login-method:hover {
+            opacity: 0.8;
+        }
+        .method-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        .method-icon.wechat {
+            background: #07c160;
+        }
+        .method-icon.weibo {
+            background: #ff8200;
+        }
+        .method-icon.qq {
+            background: #12b7f5;
+        }
+        .method-name {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .login-agreement {
+            position: absolute;
+            bottom: 16px;
+            left: 48px;
+            right: 48px;
+            font-size: 12px;
+            color: #999;
+            text-align: center;
+            line-height: 1.6;
+        }
+        .login-agreement a {
+            color: #00b5e5;
+            text-decoration: none;
+        }
+        .login-agreement a:hover {
+            text-decoration: underline;
+        }
+        
+        /* 看板娘装饰 */
+        .mascot-left, .mascot-right {
+            position: absolute;
+            bottom: 0;
+            width: 80px;
+            height: 80px;
+            font-size: 60px;
+            opacity: 0.8;
+        }
+        .mascot-left {
+            left: 0;
+        }
+        .mascot-right {
+            right: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .login-modal {
+                flex-direction: column;
+                max-width: 400px;
+            }
+            .qr-section {
+                width: 100%;
+                padding: 24px;
+                border-right: none;
+                border-bottom: 1px solid #f0f0f0;
+            }
+            .login-section {
+                padding: 24px;
+            }
+            .mascot-left, .mascot-right {
+                display: none;
+            }
+        }
+        
+        /* 响应式：小屏幕允许换行 */
+        @media (max-width: 768px) {
+            .agreement-row {
+                white-space: normal;
+            }
+            .agreement-text {
+                white-space: normal;
+            }
+        }
+        
+        /* 页脚 */
+        .footer {
+            padding: 24px;
+            text-align: center;
+            border-top: 1px solid #f0f0f0;
+            margin-top: 40px;
+        }
+        .footer-text {
+            font-size: 12px;
+            color: #9499a0;
+        }
+        
+        /* Toast提示样式 */
+        .toast {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: #52c41a;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 10000;
+            white-space: nowrap;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        .toast.error {
+            background: #ff4d4f;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="logo">
+            <img src="images/biliicon.png" alt="logo" style="width: 24px; height: 24px; border-radius: 6px;">
+            <span>AI动画创作中心</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#" class="nav-link">帮助中心</a>
+            <a href="#" class="nav-link">创作公约</a>
+        </nav>
+    </header>
+    
+    <!-- Banner -->
+    <div class="banner">
+        <img class="banner-img" src="images/banner.png" alt="">
+    </div>
+    
+    <!-- 主要内容 -->
+    <div class="main-content">
+        <h1 class="welcome-title">欢迎来到AI创作中心</h1>
+        <p class="welcome-subtitle">文艺复兴2.0，从B站开始</p>
+        
+        <button class="login-btn" onclick="bilibiliLogin()">立即登录</button>
+        
+        <div class="divider"></div>
+        
+        <div class="agreement-section">
+            <div class="agreement-row">
+                <input type="checkbox" class="agreement-checkbox" id="agreement1">
+                <label for="agreement1">同意 <a href="#" class="agreement-link">《AI动画创作中心用户使用协议》</a> 和 <a href="#" class="agreement-link">《AI动画创作中心隐私政策》</a></label>
+            </div>
+            
+            <div class="agreement-text">
+                同意AI动画创作中心获取您哔哩哔哩账号的身份认证相关信息，完成本平台账号实名认证，您已阅读并同意 <a href="#" class="agreement-link">《AI动画创作中心认证授权协议》</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p class="footer-text">© 2026 Bilibili AI动画创作中心 版权所有</p>
+    </footer>
+    
+    <!-- B站登录弹窗 -->
+    <div id="loginModal" class="modal-overlay">
+        <div class="login-modal">
+            <button class="modal-close" onclick="closeLoginModal()">×</button>
+            
+            <!-- 左侧二维码 -->
+            <div class="qr-section">
+                <div class="qr-title">扫描二维码登录</div>
+                <div class="qr-box">
+                    <div class="qr-placeholder">▣</div>
+                </div>
+                <div class="qr-tips">
+                    请使用 <a href="#">哔哩哔哩客户端</a><br>
+                    扫码登录或扫码下载APP
+                </div>
+            </div>
+            
+            <!-- 右侧登录表单 -->
+            <div class="login-section">
+                <div class="login-tabs">
+                    <div class="login-tab active" onclick="switchTab('password')">密码登录</div>
+                    <div class="login-tab" onclick="switchTab('sms')">短信登录</div>
+                </div>
+                
+                <div class="login-form" id="passwordForm">
+                    <div class="form-item">
+                        <input type="text" id="account" placeholder=" " value="bili_33871955378">
+                        <span class="input-label">账号</span>
+                    </div>
+                    <div class="form-item password-item">
+                        <input type="password" id="password" placeholder=" " value="••••••••••••">
+                        <span class="input-label">密码</span>
+                        <span class="eye-icon">👁</span>
+                        <a href="#" class="forgot-link">忘记密码？</a>
+                    </div>
+                    
+                    <div class="login-actions">
+                        <button class="btn-register">注册</button>
+                        <button class="btn-login-submit" onclick="handleLogin()">登录</button>
+                    </div>
+                </div>
+                
+                <div class="login-form" id="smsForm" style="display: none;">
+                    <div class="form-item">
+                        <input type="text" placeholder=" " value="+86 138****8888">
+                        <span class="input-label">手机号</span>
+                    </div>
+                    <div class="form-item password-item">
+                        <input type="text" placeholder=" ">
+                        <span class="input-label">验证码</span>
+                        <a href="#" class="forgot-link" style="color: #00b5e5;">获取验证码</a>
+                    </div>
+                    
+                    <div class="login-actions">
+                        <button class="btn-register">注册</button>
+                        <button class="btn-login-submit" onclick="handleLogin()">登录</button>
+                    </div>
+                </div>
+                
+                <div class="other-login">
+                    <div class="other-login-title">其他方式登录</div>
+                    <div class="other-login-methods">
+                        <div class="login-method">
+                            <div class="method-icon wechat">💬</div>
+                            <span class="method-name">微信登录</span>
+                        </div>
+                        <div class="login-method">
+                            <div class="method-icon weibo">🔴</div>
+                            <span class="method-name">微博登录</span>
+                        </div>
+                        <div class="login-method">
+                            <div class="method-icon qq">💧</div>
+                            <span class="method-name">QQ登录</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="login-agreement">
+                    未注册过哔哩哔哩的手机号，我们将自动帮你注册账号<br>
+                    登录或完成注册即代表你同意 <a href="#">用户协议</a> 和 <a href="#">隐私政策</a>
+                </div>
+                
+                <!-- 看板娘装饰 -->
+                <div class="mascot-left">👧</div>
+                <div class="mascot-right">👧</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function bilibiliLogin() {
+            const agreed1 = document.getElementById('agreement1').checked;
+            if (!agreed1) {
+                showToast('请先勾选协议', 'error');
+                return;
+            }
+            document.getElementById('loginModal').classList.add('show');
+        }
+        
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('show');
+        }
+        
+        function switchTab(type) {
+            const tabs = document.querySelectorAll('.login-tab');
+            const passwordForm = document.getElementById('passwordForm');
+            const smsForm = document.getElementById('smsForm');
+            
+            if (type === 'password') {
+                tabs[0].classList.add('active');
+                tabs[1].classList.remove('active');
+                passwordForm.style.display = 'flex';
+                smsForm.style.display = 'none';
+            } else {
+                tabs[0].classList.remove('active');
+                tabs[1].classList.add('active');
+                passwordForm.style.display = 'none';
+                smsForm.style.display = 'flex';
+            }
+        }
+        
+        function handleLogin() {
+            // 获取当前输入的账号（用于演示，实际应从登录接口返回）
+            const currentUid = document.getElementById('passwordAccount')?.value || 
+                              document.getElementById('smsPhone')?.value || '12345678';
+            
+            // 白名单核验
+            if (!whitelist.includes(currentUid)) {
+                showToast('❌平台内测中，开放后才可登录哦～', 'error');
+                return;
+            }
+            
+            // 白名单用户，登录成功
+            showToast('登录成功！');
+            setTimeout(() => {
+                closeLoginModal();
+                window.location.href = 'AI_creator_C_apply.html';
+            }, 1000);
+        }
+        
+        // 白名单数据（模拟）
+        const whitelist = ['12345678', '23456789', '34567890', '45678901', '56789012'];
+        
+        // Toast提示
+        function showToast(message, type = 'success') {
+            const existingToast = document.querySelector('.toast');
+            if (existingToast) existingToast.remove();
+            
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+        
+        // 点击遮罩关闭
+        document.getElementById('loginModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLoginModal();
+            }
+        });
+    </script>
+</body>
+</html>

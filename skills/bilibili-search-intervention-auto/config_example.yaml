@@ -1,0 +1,108 @@
+# 项目配置示例
+# 复制此文件到 config/project.yaml 并修改
+
+project:
+  name: "哔哩哔哩大年初一联欢会"
+  short_name: "笑晚"
+  level: "S+"
+  official_uid: "xxx"  # 官方账号UID
+  series_id: "137216"   # 剧集页ID
+
+time:
+  # 预热期: 1月27日 10:00 ~ 2月17日 18:29:59
+  preheat_start: "2026-01-27 10:00:00"
+  live_start: "2026-02-17 18:30:00"
+  
+  # 直播期: 2月17日 18:30 ~ 22:30
+  live_end: "2026-02-17 22:30:00"
+  
+  # 点播期: 2月17日 22:30:01 ~ 3月17日 23:59:59
+  vod_end: "2026-03-17 23:59:59"
+
+# 卡片配置
+cards:
+  # 预热期特殊小卡
+  - name: "笑晚预热预约卡"
+    type: "alienation"
+    material: "preheat_card"  # 对应 materials/preheat_card.jpg
+    jump_url: "https://www.bilibili.com/blackboard/activity-xxx.html"
+    theme_color: "#1f082f"
+    phase: "preheat"
+  
+  # 直播期特殊小卡
+  - name: "笑晚直播间卡"
+    type: "alienation"
+    material: "live_card"
+    jump_url: "https://live.bilibili.com/xxx"
+    theme_color: "#1f082f"
+    phase: "live"
+  
+  # 导航卡
+  - name: "笑晚导航卡"
+    type: "navigation"
+    material: "nav_bg"
+    tabs:
+      - title: "专题页"
+        url: "https://www.bilibili.com/blackboard/xxx.html"
+        icon: ""
+      - title: "征稿活动"
+        url: "https://www.bilibili.com/blackboard/activity-xxx.html"
+        icon: ""
+      - title: "艺人阵容"
+        url: "https://www.bilibili.com/blackboard/xxx.html"
+        icon: ""
+
+# 搜索干预配置
+interventions:
+  # 项目词
+  - word_type: "项目词"
+    queries: "笑晚;2026笑晚;b站笑晚;哔哩哔哩笑晚;bilibili笑晚;2026年笑晚;笑晚2026;大年初一联欢会;2026大年初一联欢会;b站大年初一联欢会;哔哩哔哩大年初一联欢会"
+    phases:
+      preheat:
+        app:
+          - pos: "rk1"
+            card: 183048  # 顶bar氛围图ID
+          - pos: "rk3"
+            card: "up主"  # 使用官方up主卡
+        web:
+          - pos: "rk1"
+            card: "preheat_card"  # 引用cards中的名称
+      live:
+        app:
+          - pos: "rk1"
+            card: 183050
+          - pos: "rk3"
+            card: "up主"
+        web:
+          - pos: "rk1"
+            card: "live_card"
+      vod:
+        app:
+          - pos: "rk1"
+            card: 183051
+          - pos: "rk4"
+            card: "up主"
+  
+  # 单品词示例
+  - word_type: "单品-节目名1"
+    queries: "2026笑晚 节目名1;笑晚 节目名1;节目名1"
+    phases:
+      preheat:
+        app:
+          - pos: "rk1"
+            card: "video_item1_preview"
+      live:
+        app:
+          - pos: "rk1"
+            card: "video_item1_live"
+      vod:
+        app:
+          - pos: "rk1"
+            card: "video_item1_vod"
+
+# 物料ID映射（已有物料，无需上传）
+existing_materials:
+  topbar_preheat: 183048
+  topbar_live: 183050
+  topbar_vod: 183051
+  pgc_card: 137216

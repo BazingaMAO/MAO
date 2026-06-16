@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>异化卡物料配置参考表</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+            background: #f5f7fa;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+        
+        .legend-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        
+        .required { background: #ff6b6b; }
+        .optional { background: #4ecdc4; }
+        .conditional { background: #ffe66d; }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        }
+        
+        .card-header {
+            padding: 16px 20px;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .topbar .card-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .atmosphere .card-header { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .countdown .card-header { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        
+        .card-type {
+            font-size: 12px;
+            opacity: 0.9;
+            padding: 4px 10px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+        }
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        .specs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .spec {
+            background: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #555;
+        }
+        
+        .spec-label {
+            color: #999;
+            margin-right: 6px;
+        }
+        
+        .param-section {
+            margin-bottom: 20px;
+        }
+        
+        .param-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .param-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .param {
+            display: flex;
+            align-items: center;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        
+        .param:hover {
+            background: #f8f9fa;
+        }
+        
+        .param-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+        
+        .param-name {
+            font-weight: 500;
+            color: #333;
+            min-width: 140px;
+        }
+        
+        .param-type {
+            color: #888;
+            font-size: 12px;
+            margin-left: auto;
+            font-family: monospace;
+        }
+        
+        .param-desc {
+            color: #666;
+            font-size: 12px;
+            margin-left: 22px;
+            margin-top: 4px;
+        }
+        
+        .required .param-indicator { background: #ff6b6b; }
+        .optional .param-indicator { background: #4ecdc4; }
+        .conditional .param-indicator { background: #ffe66d; }
+        
+        .required { background: #fff5f5; }
+        .optional { background: #f0fffd; }
+        .conditional { background: #fffef0; }
+        
+        .content-types {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 24px;
+            margin-top: 30px;
+        }
+        
+        .content-types h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        
+        th {
+            background: #f8f9fa;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #555;
+            border-bottom: 2px solid #eee;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: top;
+        }
+        
+        tr:hover {
+            background: #fafafa;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .badge-20 { background: #e3f2fd; color: #1976d2; }
+        .badge-16 { background: #fce4ec; color: #c2185b; }
+        .badge-29 { background: #e8f5e9; color: #388e3c; }
+        .badge-14 { background: #fff3e0; color: #e65100; }
+        .badge-18 { background: #f3e5f5; color: #7b1fa2; }
+        .badge-6 { background: #e0f2f1; color: #00796b; }
+        .badge-32 { background: #ede7f6; color: #512da8; }
+        .badge-33 { background: #fbe9e7; color: #bf360c; }
+        .badge-17 { background: #eceff1; color: #455a64; }
+        
+        .example-box {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 20px;
+            font-family: monospace;
+            font-size: 13px;
+            overflow-x: auto;
+        }
+        
+        .example-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #555;
+            font-family: -apple-system, sans-serif;
+        }
+        
+        @media (max-width: 768px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .legend {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            table {
+                font-size: 12px;
+            }
+            
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 异化卡物料配置参考表</h1>
+        <p class="subtitle">快速识别各类型物料所需配置参数</p>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-box required"></div>
+                <span>必填参数</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-box optional"></div>
+                <span>可选参数</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-box conditional"></div>
+                <span>条件必填</span>
+            </div>
+        </div>
+        
+        <div class="card-grid">
+            <!-- 顶Bar卡片 -->
+            <div class="card topbar">
+                <div class="card-header">
+                    <span>📱 顶Bar（不占高）</span>
+                    <span class="card-type">cover_type: 2</span>
+                </div>
+                <div class="card-body">
+                    <div class="specs">
+                        <div class="spec"><span class="spec-label">尺寸:</span>1920×540</div>
+                        <div class="spec"><span class="spec-label">位置:</span>搜索结果页顶部</div>
+                    </div>
+                    
+                    <div class="param-section">
+                        <div class="param-title">基础配置</div>
+                        <div class="param-list">
+                            <div class="param required">
+                                <div class="param-indicator"></div>
+                                <span class="param-name">title</span>
+                                <span class="param-type">string</span>
+                            </div>
+                            <div class="param required">
+                                <div class="param-indicator"></div>
+                                <span class="param-name">cover_pic_url</span>
+                                <span class="param-type">string</span>
+                            </div>
+                            <div class="param required">
+                                <div class="param-indicator"></div>
+                                <span class="param-name">theme_color</span>
+                                <span class="param-type">#RRGGBB</span>
+                            </div>
+                            <div class="param optional">
+                                <div class="param-indicator"></div>
+                                <span class="param-name">jump_url</span>
+                                <span class="param-type">string</span>
+                            </div>
+                            <div class="param optional">
+                                <div class="param-indicator"></div>
+                                <span class="param-name">is_jump</span>
+                                <span class="param-type">0/1</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="param-section">
+                        <div class="param-title">内容区（可选）</div>
+                        <div class="param-list">
+                            <div class="param optional">
+                                <div class="param-indicator"></div>
+                                <span class="param-name">content[]</span>
+                                <span class="param-type">array</span>
+                            </div>
+                            <div class="param-desc">• child_type: 20/16/14/29/33</div>
+                            <div class="param-desc">• 最多5个模块</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 氛围图卡片 -->
+            <div class="card atmosphere">
+                <div class="card-header">
+                    <span>🖼️ 氛围图（占高）</span>
+                    <span class="card-type">cover_type: 1</span>
+                </div>
+                <div class="card-body">
+                    <div class="specs">
+                        <div class="spec"><span class="spec-label">尺寸:</span>1920×738</div>
+                        <div class="spec"><span class="spec-label">位置:</span>搜索结果页中部</div>
+                    </div>
+                    
+                    <div class="param-section">
+                        <div class="param-title">基础配置</div>
+                        <div class="param-list">
+                            <div class="param required">
+                                <div class="param-indicator"></div>
+                                <span class="param-name">title</span>
+                                <span class="param-type">string</span>
+                            </div>
+                            <div class="param required">
+                                <div class="param-indicator"></div>
+                                <span class="param-name">cover_pic_url</span>
+                                <span class="param-type">string</span>
+                            </div>
+                            <div class="param required">
+                                <div class="param-indicator"></div>
+                                <span class="param-name">theme_color</span>
+                                <span class="param-type">#RRGGBB</span>
+                            </div>
+                            <div class="param optional">
+                                <div class="param-indicator"></div>
+                                <span class="param-name">jump_url</span>
+                                <span class="param-type">string</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="param-section">
+                        <div class="param-title">内容区（可选）</div>
+                        <div class="param-list">
+                            <div class="param optional">
+                                <div class="param-indicator"></div>
+                                <span class="param-name">content[]</span>
+                                <span class="param-type">array</span>
+                            </div>
+                            <div class="param-desc">• child_type: 20/16/14/29/33</div>
+                            <div class="param-desc">• 配合fold_mode折叠</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 倒计时卡片 -->
+            <div class="card countdown">
+                <div class="card-header">
+                    <span>⏰ 倒计时</span>
+                    <span class="card-type">cover_type: 3</span>
+                </div>
+                <div class="card-body">
+                    <div class="specs">
+                        <div class="spec"><span class="spec-label">尺寸:</span>1920×738/816</div>
+                        <div class="spec"><span class="spec-label">功能:</span>倒计时+预约</div>
+                    </div>
+                    
+                    <div class="param-section">
+                        <div class="param-title">基础配置</div>
+                        <div class="param-list">
+                            <div class="param required">
+                                <div class="param-indicator"></div>
+                                <span class="param-name">title</span>
+                                <span class="param-type">string</span>
+                            </div>
+                            <div class="param required">
+                                <div class="param-indicator"></div>
+                                <span class="param-name">cover_pic_url</span>
+                                <span class="param-type">string</span>
+                            </div>
+                            <div class="param required">
+                                <div class="param-indicator"></div>
+                                <span class="param-name">theme_color</span>
+                                <span class="param-type">#RRGGBB</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="param-section">
+                        <div class="param-title">倒计时配置 ⭐</div>
+                        <div class="param-list">
+                            <div class="param required">
+                                <div class="param-indicator"></div>
+                                <span class="param-name">countdown_time</span>
+                                <span class="param-type">timestamp</span>
+                            </div>
+                            <div class="param required">
+                                <div class="param-indicator"></div>
+                                <span class="param-name">button_type</span>
+                                <span class="param-type">1/2/3</span>
+                            </div>
+                            <div class="param conditional">
+                                <div class="param-indicator"></div>
+                                <span class="param-name">reserve_type</span>
+                                <span class="param-type">1/2</span>
+                            </div>
+                            <div class="param conditional">
+                                <div class="param-indicator"></div>
+                                <span class="param-name">reserve_value</span>
+                                <span class="param-type">room_id</span>
+                            </div>
+                            <div class="param optional">
+                                <div class="param-indicator"></div>
+                                <span class="param-name">countdown_num_color</span>
+                                <span class="param-type">#CF070A</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="param-section">
+                        <div class="param-title">内容区（可选）</div>
+                        <div class="param-list">
+                            <div class="param optional">
+                                <div class="param-indicator"></div>
+                                <span class="param-name">content[]</span>
+                                <span class="param-type">array</span>
+                            </div>
+                            <div class="param-desc">• 常见: 预约/二创/官方/往届/话题</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 内容区子类型表格 -->
+        <div class="content-types">
+            <h2>📋 内容区子类型（child_type）速查表</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>类型</th>
+                        <th>名称</th>
+                        <th>child_value</th>
+                        <th>获取方式</th>
+                        <th>常用样式</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-20">20</span></td>
+                        <td><strong>卡片/模块</strong></td>
+                        <td>卡片ID</td>
+                        <td>管理后台-卡片管理</td>
+                        <td>默认样式</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-16">16</span></td>
+                        <td><strong>专题/活动</strong></td>
+                        <td>活动ID</td>
+                        <td>管理后台-活动中心</td>
+                        <td>title_style=2, game_style=1</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-29">29</span></td>
+                        <td><strong>合集</strong></td>
+                        <td>合集ID</td>
+                        <td>APP分享合集链接</td>
+                        <td>game_style=1</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-14">14</span></td>
+                        <td><strong>视频/稿件</strong></td>
+                        <td>aid (av号)</td>
+                        <td>BV号转aid</td>
+                        <td>hang_style=1</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-18">18</span></td>
+                        <td><strong>OGV/剧集</strong></td>
+                        <td>剧集ID</td>
+                        <td>OGV管理系统</td>
+                        <td>title_style=2, game_style=1</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-6">6</span></td>
+                        <td><strong>论坛/社区</strong></td>
+                        <td>小站ID</td>
+                        <td>管理后台-论坛管理</td>
+                        <td>game_style=2</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-32">32</span></td>
+                        <td><strong>游戏小站</strong></td>
+                        <td>小站ID</td>
+                        <td>管理后台-游戏小站</td>
+                        <td>game_style=1</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-33">33</span></td>
+                        <td><strong>其他/自定义</strong></td>
+                        <td>自定义ID</td>
+                        <td>业务定义</td>
+                        <td>game_style=1</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-17">17</span></td>
+                        <td><strong>特殊内容</strong></td>
+                        <td>待确认</td>
+                        <td>-</td>
+                        <td>title_style=2</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="example-box">
+                <div class="example-title">💡 常用配置组合示例</div>
+<pre>// 倒计时+5模块（春晚典型配置）
+{
+  "cover_type": 3,
+  "content": [
+    {"child_type": 20, "child_value": "直播间ID"},    // 预约直播
+    {"child_type": 16, "child_value": "活动ID"},      // 二创投稿
+    {"child_type": 29, "child_value": "合集ID"},      // 官方合集
+    {"child_type": 14, "child_value": "视频aid"},     // 往届视频
+    {"child_type": 33, "child_value": "话题ID"}       // 讨论话题
+  ]
+}</pre>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

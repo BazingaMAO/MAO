@@ -1,0 +1,19 @@
+{
+  "description": "微信小游戏项目",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": false,
+    "minified": false,
+    "newFeature": true
+  },
+  "appid": "wx0000000000000000",
+  "projectname": "minigame",
+  "libVersion": "3.0.0",
+  "simulatorType": "wechat",
+  "simulatorPluginLibVersion": {},
+  "condition": {}
+}

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>千岛湖亲子游 · 两天一晚</title>
+<style>
+  :root { --primary: #0284c7; --primary-light: #e0f2fe; --text: #1f2937; --text-light: #6b7280; --bg: #f0f9ff; --card: #ffffff; --border: #e5e7eb; --accent: #f59e0b; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
+  .container { max-width: 800px; margin: 0 auto; }
+  .header { background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: white; padding: 40px 30px; border-radius: 16px; margin-bottom: 24px; text-align: center; }
+  .header h1 { font-size: 2rem; margin-bottom: 8px; }
+  .header .subtitle { opacity: 0.9; font-size: 1rem; }
+  .tag { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; margin: 4px; }
+  .info-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .info-card { background: var(--card); padding: 16px; border-radius: 12px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .info-card .label { font-size: 0.75rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .info-card .value { font-size: 1.1rem; font-weight: 600; color: var(--text); }
+  .day-section { background: var(--card); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .day-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 2px solid var(--primary-light); }
+  .day-badge { background: var(--primary); color: white; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; flex-shrink: 0; }
+  .day-title { flex: 1; }
+  .day-title h2 { font-size: 1.25rem; margin-bottom: 4px; }
+  .day-title .theme { color: var(--text-light); font-size: 0.9rem; }
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .activity { position: relative; padding: 16px 0; padding-left: 20px; }
+  .activity::before { content: ''; position: absolute; left: -24px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--primary); border: 2px solid var(--card); }
+  .activity-time { font-size: 0.85rem; color: var(--primary); font-weight: 600; margin-bottom: 4px; }
+  .activity-type { display: inline-block; font-size: 0.7rem; padding: 2px 8px; border-radius: 4px; background: var(--primary-light); color: var(--primary); margin-bottom: 6px; margin-right: 4px; }
+  .activity-name { font-size: 1.05rem; font-weight: 600; margin-bottom: 4px; }
+  .activity-desc { color: var(--text-light); font-size: 0.9rem; }
+  .activity-notes { margin-top: 8px; padding: 8px 12px; background: #fef3c7; border-radius: 8px; font-size: 0.85rem; color: #92400e; }
+  .hotel-card { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border: 2px solid var(--primary); border-radius: 12px; padding: 16px; margin: 12px 0; }
+  .hotel-card h4 { color: var(--primary); margin-bottom: 8px; }
+  .hotel-card ul { list-style: none; font-size: 0.9rem; }
+  .hotel-card li { padding: 2px 0; }
+  .tips-section { background: var(--card); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .tips-section h3 { font-size: 1.1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .tips-section ul { list-style: none; }
+  .tips-section li { padding: 6px 0; padding-left: 20px; position: relative; }
+  .tips-section li::before { content: '•'; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
+  .budget-section { background: var(--card); border-radius: 16px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .budget-section h3 { font-size: 1.1rem; margin-bottom: 16px; }
+  .budget-table { width: 100%; border-collapse: collapse; }
+  .budget-table th, .budget-table td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .budget-table th { color: var(--text-light); font-weight: 500; font-size: 0.9rem; }
+  .budget-table .total { font-weight: 700; font-size: 1.1rem; color: var(--primary); }
+  .notice { background: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-bottom: 20px; font-size: 0.9rem; color: #991b1b; }
+  .highlight { background: #fef9c3; padding: 2px 6px; border-radius: 4px; }
+  @media (max-width: 600px) { .header h1 { font-size: 1.5rem; } .day-header { flex-direction: column; align-items: flex-start; } .info-cards { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>🏝️ 千岛湖亲子游</h1>
+    <div class="subtitle">两天一晚 · 上海自驾3h · 湖光岛影</div>
+    <div style="margin-top:12px">
+      <span class="tag">湖光山色</span>
+      <span class="tag">游船登岛</span>
+      <span class="tag">漂流/皮划艇</span>
+      <span class="tag">鱼头美食</span>
+    </div>
+  </div>
+
+  <div class="notice">
+    ⚠️ 千岛湖距上海<span class="highlight">约3小时车程</span>，是本次推荐中<strong>最远</strong>的目的地。若孩子不耐久坐，建议优先考虑2h内的安吉/桐庐/莫干山。
+  </div>
+
+  <div class="info-cards">
+    <div class="info-card"><div class="label">人数</div><div class="value">7人（5大2小）</div></div>
+    <div class="info-card"><div class="label">天数</div><div class="value">2天1晚</div></div>
+    <div class="info-card"><div class="label">交通</div><div class="value">自驾</div></div>
+    <div class="info-card"><div class="label">节奏</div><div class="value">悠闲亲子</div></div>
+  </div>
+
+  <!-- Day 1 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge">1</div>
+      <div class="day-title">
+        <h2>游船登岛 + 湖边戏水</h2>
+        <div class="theme">湖中岛屿 · 水上乐园</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="activity">
+        <div class="activity-time">07:00 - 10:00</div>
+        <span class="activity-type">交通</span>
+        <div class="activity-name">上海出发 → 千岛湖</div>
+        <div class="activity-desc">自驾约3小时。走G60沪昆→G25长深高速，千岛湖出口下。</div>
+        <div class="activity-notes">💡 3小时车程对3岁娃是挑战，建议早出发让娃在车上补觉，备足零食和绘本</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">10:00 - 12:30</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">千岛湖中心湖区游船</div>
+        <div class="activity-desc">乘船游览月光岛/梅峰岛。梅峰岛可俯瞰千岛全景，有缆车（省力）。</div>
+        <div class="activity-notes">🚢 游船约4-5小时（含上岛），3岁娃可能坐不住。建议只选<strong>月光岛</strong>（近、有鱼乐桥可喂鱼）</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">12:30 - 13:30</div>
+        <span class="activity-type">餐厅</span>
+        <div class="activity-name">岛上简餐 / 鱼头汤</div>
+        <div class="activity-desc">岛上餐厅少且贵，建议自带干粮，或下船后在码头附近吃鱼头。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">14:00 - 16:00</div>
+        <span class="activity-type">酒店</span>
+        <div class="activity-name">入住酒店 + 泳池/水上乐园</div>
+        <div class="activity-desc">千岛湖亲子酒店多带泳池或小型水上乐园，下午让娃尽情玩水。</div>
+        <div class="activity-notes">🏊 推荐选有儿童戏水池的酒店，部分酒店有沙滩区可挖沙</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">16:00 - 17:30</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">湖边散步 / 酒店沙滩挖沙</div>
+        <div class="activity-desc">千岛湖部分酒店有私有湖滩，可挖沙、踩水（湖水浅滩区）。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">17:30 - 19:00</div>
+        <span class="activity-type">餐厅</span>
+        <div class="activity-name">千岛湖鱼头宴</div>
+        <div class="activity-desc">来千岛湖必吃鱼头。两家人可点一整只（8-10斤），一鱼两吃。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">19:30 - 20:30</div>
+        <span class="activity-type">休闲</span>
+        <div class="activity-name">湖边夜景 / 酒店休息</div>
+        <div class="activity-desc">千岛湖镇夜景不错，或就在酒店露台看湖景吹风。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 2 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge">2</div>
+      <div class="day-title">
+        <h2>皮划艇/漂流 · 返程</h2>
+        <div class="theme">水上运动 · 最后放电</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="activity">
+        <div class="activity-time">08:00 - 09:30</div>
+        <span class="activity-type">酒店</span>
+        <div class="activity-name">早餐 + 酒店设施</div>
+        <div class="activity-desc">亲子酒店早餐丰富，饭后在儿童乐园/泳池再玩一会儿。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">10:00 - 12:00</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">九龙溪漂流（平缓段）/ 皮划艇体验</div>
+        <div class="activity-desc">九龙溪有亲子平缓漂流段（非激流），大人带娃同船。或选皮划艇基地。</div>
+        <div class="activity-notes">🚣 <strong>3岁娃选亲子漂流</strong>：穿救生衣，大人抱娃同船，水流极缓。或选酒店皮划艇（更可控）</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">12:00 - 13:30</div>
+        <span class="activity-type">餐厅</span>
+        <div class="activity-name">农家菜 / 千岛湖镇午餐</div>
+        <div class="activity-desc">农家土鸡、时令蔬菜。清淡口味，适合孩子。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">13:30 - 14:30</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">湖边最后休息 / 买特产</div>
+        <div class="activity-desc">千岛湖有机鱼、鱼干、茶叶是特产。或在湖边再散步半小时。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">14:30 - 17:30</div>
+        <span class="activity-type">交通</span>
+        <div class="activity-name">返程回上海</div>
+        <div class="activity-desc">下午2:30出发，车程3h。娃可在车上午睡。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 酒店推荐 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge" style="background:#f59e0b">🏨</div>
+      <div class="day-title">
+        <h2>酒店推荐</h2>
+        <div class="theme">湖景亲子 · 沙滩泳池</div>
+      </div>
+    </div>
+    <div class="hotel-card">
+      <h4>🥇 千岛湖洲际度假酒店 / 希尔顿</h4>
+      <ul>
+        <li>✅ 一线湖景，有私家湖滩（可挖沙、踩水）</li>
+        <li>✅ 室内外泳池、儿童乐园、亲子活动丰富</li>
+        <li>✅ 酒店有帆船/皮划艇体验</li>
+        <li>⚠️ 价格高（1500-4000/晚），五一需提前很久订</li>
+      </ul>
+    </div>
+    <div class="hotel-card">
+      <h4>🥈 千岛湖开元度假村 / 温馨岛蝶来</h4>
+      <ul>
+        <li>✅ 老牌亲子酒店，水乐园+儿童乐园配套成熟</li>
+        <li>✅ 温馨岛是独立小岛，安静私密</li>
+        <li>✅ 性价比高（800-2000/晚）</li>
+        <li>⚠️ 设施略老旧，但服务稳定</li>
+      </ul>
+    </div>
+    <div class="hotel-card">
+      <h4>🥉 千岛湖镇连锁：全季/亚朵</h4>
+      <ul>
+        <li>✅ 镇上吃饭方便，餐饮选择多</li>
+        <li>✅ 价格便宜（400-800/晚）</li>
+        <li>✅ 到码头/景区开车10分钟</li>
+        <li>⚠️ 无湖景和亲子设施，偏商务</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 实用贴士 -->
+  <div class="tips-section">
+    <h3>💡 千岛湖出行贴士</h3>
+    <ul>
+      <li>千岛湖<strong>3小时车程</strong>是硬伤，3岁娃可能坐不住。建议早出发，或中途建德服务区休息</li>
+      <li>游船对3岁娃偏长（4-5小时），建议只玩月光岛，或放弃游船改湖边玩水</li>
+      <li>湖边"踩水"不是溯溪，是湖水浅滩区，需注意安全且水质不如溪流</li>
+      <li>千岛湖鱼头>8斤才能做整只，两家人刚好。一鱼两吃（鱼头汤+鱼尾红烧）</li>
+      <li>若时间充裕（3天2晚），千岛湖体验会好很多，2天1晚略赶</li>
+    </ul>
+  </div>
+
+  <!-- 预算 -->
+  <div class="budget-section">
+    <h3>💰 预算参考（7人2天1晚）</h3>
+    <table class="budget-table">
+      <tr><th>项目</th><th>预估金额</th></tr>
+      <tr><td>住宿（1晚×2-3间房）</td><td>1200 - 6000</td></tr>
+      <tr><td>餐饮（4顿）</td><td>1200 - 2000</td></tr>
+      <tr><td>门票（游船+漂流/皮划艇）</td><td>800 - 1500</td></tr>
+      <tr><td>油费+高速</td><td>500 - 650</td></tr>
+      <tr class="total"><td>合计</td><td>3700 - 10150</td></tr>
+      <tr><td colspan="2" style="font-size:0.85rem;color:var(--text-light);padding-top:8px">* 高端酒店（洲际/希尔顿）会大幅拉高预算</td></tr>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>

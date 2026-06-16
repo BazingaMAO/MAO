@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI创作者入驻 - 个人实名认证</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+            background: linear-gradient(135deg, #00a1d6 0%, #00b5e5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        .container {
+            background: rgba(255,255,255,0.98);
+            border-radius: 24px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.4);
+            width: 100%;
+            max-width: 640px;
+            padding: 48px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #999;
+            line-height: 1.6;
+        }
+        
+        /* 分组标题 */
+        .section-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin: 32px 0 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+        
+        /* 表单项 */
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .form-label {
+            width: 120px;
+            font-size: 14px;
+            color: #666;
+            flex-shrink: 0;
+        }
+        .form-label .required {
+            color: #ff4d4f;
+            margin-right: 4px;
+        }
+        .form-input-wrapper {
+            flex: 1;
+        }
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #e8e8e8;
+            border-radius: 8px;
+            font-size: 15px;
+            background: #fafafa;
+            transition: all 0.3s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #00b5e5;
+            background: #fff;
+        }
+        .form-input::placeholder {
+            color: #bbb;
+        }
+        
+        /* 地址选择 */
+        .address-row {
+            margin-bottom: 12px;
+        }
+        .address-row:last-child {
+            margin-bottom: 0;
+        }
+        
+        /* 身份证上传 */
+        .idcard-upload {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .upload-area {
+            border: 2px dashed #e0e0e0;
+            border-radius: 12px;
+            padding: 32px 20px;
+            text-align: center;
+            cursor: pointer;
+            background: #fafafa;
+            transition: all 0.3s;
+        }
+        .upload-area:hover {
+            border-color: #00b5e5;
+            background: #f0f9ff;
+        }
+        .upload-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+        .upload-text {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+        .upload-hint {
+            font-size: 12px;
+            color: #999;
+        }
+        
+        /* 底部操作区 */
+        .footer-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid #f0f0f0;
+        }
+        .agreement {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+        .agreement input {
+            width: 18px;
+            height: 18px;
+            accent-color: #00b5e5;
+        }
+        .agreement a {
+            color: #00b5e5;
+            text-decoration: none;
+        }
+        .submit-btn {
+            padding: 12px 40px;
+            background: linear-gradient(135deg, #00b5e5 0%, #00a1d6 100%);
+            color: white;
+            border: none;
+            border-radius: 24px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,181,229,0.4);
+        }
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* 返回按钮 */
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            font-size: 14px;
+            cursor: pointer;
+            margin-bottom: 24px;
+            width: fit-content;
+        }
+        .back-btn:hover {
+            color: #00b5e5;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 32px 24px;
+            }
+            .form-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .form-label {
+                width: 100%;
+                margin-bottom: 8px;
+            }
+            .form-input-wrapper {
+                width: 100%;
+            }
+            .footer-actions {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            .submit-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="back-btn" onclick="history.back()">
+            <span>←</span>
+            <span>返回</span>
+        </div>
+        
+        <div class="header">
+            <h1 class="title">个人实名认证</h1>
+            <p class="subtitle">请先完成认证，认证信息仅用于合同签约、提现等，我们会对此严格保密</p>
+        </div>
+        
+        <form>
+            <!-- 个人信息 -->
+            <h2 class="section-title">个人信息</h2>
+            
+            <div class="form-row">
+                <label class="form-label"><span class="required">*</span>真实姓名</label>
+                <div class="form-input-wrapper">
+                    <input type="text" class="form-input" placeholder="请输入真实姓名">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <label class="form-label"><span class="required">*</span>身份证号</label>
+                <div class="form-input-wrapper">
+                    <input type="text" class="form-input" placeholder="请输入身份证号">
+                </div>
+            </div>
+            
+            <!-- 联系方式 -->
+            <h2 class="section-title">联系方式</h2>
+            
+            <div class="form-row">
+                <label class="form-label"><span class="required">*</span>手机号</label>
+                <div class="form-input-wrapper">
+                    <input type="tel" class="form-input" placeholder="请输入手机号">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <label class="form-label">联系邮箱</label>
+                <div class="form-input-wrapper">
+                    <input type="email" class="form-input" placeholder="请输入邮箱（选填）">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <label class="form-label"><span class="required">*</span>联系地址</label>
+                <div class="form-input-wrapper">
+                    <div class="address-row">
+                        <input type="text" class="form-input" placeholder="请选择省市" style="cursor: pointer;">
+                    </div>
+                    <div class="address-row">
+                        <input type="text" class="form-input" placeholder="请输入详细地址，如街道、门牌号">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 收款信息 -->
+            <h2 class="section-title">收款信息（选填）</h2>
+            
+            <div class="form-row">
+                <label class="form-label">收款账号名称</label>
+                <div class="form-input-wrapper">
+                    <input type="text" class="form-input" placeholder="请先输入真实姓名">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <label class="form-label">开户行</label>
+                <div class="form-input-wrapper">
+                    <input type="text" class="form-input" placeholder="请输入开户行名称" style="cursor: pointer;">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <label class="form-label">银行账号</label>
+                <div class="form-input-wrapper">
+                    <input type="text" class="form-input" placeholder="请输入银行账号">
+                </div>
+            </div>
+            
+            <!-- 底部操作 -->
+            <div class="footer-actions">
+                <label class="agreement">
+                    <input type="checkbox">
+                    <span>我已经阅读并同意<a href="#">《实名认证服务协议》</a></span>
+                </label>
+                
+                <button type="button" class="submit-btn" onclick="submitForm()">提交</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
+
+<script>
+    function submitForm() {
+        window.location.href = 'AI_creator_step2.html';
+    }
+</script>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+body { margin: 0; background: #fff; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; }
+#chart { width: 1000px; height: 650px; }
+</style>
+</head>
+<body>
+<canvas id="chart" width="1000" height="650"></canvas>
+<script>
+var canvas = document.getElementById('chart');
+var ctx = canvas.getContext('2d');
+
+// 画布尺寸
+var W = 1000, H = 650;
+var padLeft = 80, padRight = 50, padTop = 90, padBottom = 80;
+var chartW = W - padLeft - padRight;
+var chartH = H - padTop - padBottom;
+
+// 坐标范围
+var xMax = 100;  // 万分钟
+var yMax = 350;  // 万元
+
+function x2px(x) { return padLeft + (x / xMax) * chartW; }
+function y2px(y) { return padTop + chartH - (y / yMax) * chartH; }
+
+// 清空背景
+ctx.fillStyle = '#ffffff';
+ctx.fillRect(0, 0, W, H);
+
+// 标题
+ctx.fillStyle = '#333';
+ctx.font = 'bold 18px "PingFang SC", sans-serif';
+ctx.textAlign = 'center';
+ctx.fillText('短剧/漫剧平台 万播收益对比（基于当前结算规则）', W/2, 35);
+
+// 图例
+var legends = [
+  { name: '红果（全版权仿真人，系数120）', color: '#e74c3c' },
+  { name: '红果（非全版权2D，系数40）', color: '#e74c3c', dash: true },
+  { name: '火龙×腾讯（独家双平台）', color: '#3498db' },
+  { name: '爱奇艺（独家70%收入分账）', color: '#2ecc71' },
+  { name: '腾讯动漫（基础稿费+低分成）', color: '#f39c12' }
+];
+
+var legendY = 55;
+legends.forEach(function(l, i) {
+  var lx = 60 + i * 190;
+  ctx.beginPath();
+  if (l.dash) {
+    ctx.setLineDash([6, 4]);
+  } else {
+    ctx.setLineDash([]);
+  }
+  ctx.strokeStyle = l.color;
+  ctx.lineWidth = 2;
+  ctx.moveTo(lx, legendY);
+  ctx.lineTo(lx + 25, legendY);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = '#333';
+  ctx.font = '11px sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(l.name, lx + 30, legendY + 4);
+});
+
+// 绘制网格
+ctx.strokeStyle = '#eee';
+ctx.lineWidth = 1;
+for (var i = 0; i <= 10; i++) {
+  var x = padLeft + (i / 10) * chartW;
+  ctx.beginPath();
+  ctx.moveTo(x, padTop);
+  ctx.lineTo(x, padTop + chartH);
+  ctx.stroke();
+  
+  var y = padTop + (i / 10) * chartH;
+  ctx.beginPath();
+  ctx.moveTo(padLeft, y);
+  ctx.lineTo(padLeft + chartW, y);
+  ctx.stroke();
+}
+
+// 坐标轴
+ctx.strokeStyle = '#333';
+ctx.lineWidth = 2;
+ctx.beginPath();
+ctx.moveTo(padLeft, padTop);
+ctx.lineTo(padLeft, padTop + chartH);
+ctx.lineTo(padLeft + chartW, padTop + chartH);
+ctx.stroke();
+
+// X轴标签
+ctx.fillStyle = '#333';
+ctx.font = '12px sans-serif';
+ctx.textAlign = 'center';
+for (var i = 0; i <= 10; i++) {
+  var val = i * 10;
+  ctx.fillText(val, x2px(val), padTop + chartH + 20);
+}
+ctx.font = '13px sans-serif';
+ctx.fillText('有效观看时长（万分钟）', padLeft + chartW/2, padTop + chartH + 45);
+
+// Y轴标签
+ctx.textAlign = 'right';
+ctx.font = '12px sans-serif';
+for (var i = 0; i <= 7; i++) {
+  var val = i * 50;
+  ctx.fillText(val, padLeft - 10, y2px(val) + 4);
+}
+ctx.save();
+ctx.translate(25, padTop + chartH/2);
+ctx.rotate(-Math.PI/2);
+ctx.textAlign = 'center';
+ctx.font = '13px sans-serif';
+ctx.fillText('作者收益（万元）', 0, 0);
+ctx.restore();
+
+// 绘制曲线
+function drawLine(coeff, base, color, dash) {
+  ctx.beginPath();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = dash ? 2 : 3;
+  if (dash) ctx.setLineDash([8, 5]);
+  else ctx.setLineDash([]);
+  
+  for (var x = 0; x <= xMax; x += 1) {
+    var y = coeff * x + base;
+    if (y > yMax) y = yMax;
+    var px = x2px(x);
+    var py = y2px(y);
+    if (x === 0) ctx.moveTo(px, py);
+    else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+// 绘制数据
+// 红果 全版权仿真人: 120x + 50
+drawLine(120, 50, '#e74c3c', false);
+// 红果 非全版权2D: 40x + 20
+drawLine(40, 20, '#e74c3c', true);
+// 火龙×腾讯: 80x + 100
+drawLine(80, 100, '#3498db', false);
+// 爱奇艺: 35x + 0
+drawLine(35, 0, '#2ecc71', false);
+// 腾讯动漫: 8x + 15
+drawLine(8, 15, '#f39c12', false);
+
+// 标注截距点
+function drawDot(x, y, color, label) {
+  var px = x2px(x);
+  var py = y2px(y);
+  ctx.beginPath();
+  ctx.fillStyle = color;
+  ctx.arc(px, py, 5, 0, Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle = '#333';
+  ctx.font = '10px sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(label, px + 8, py - 5);
+}
+
+drawDot(0, 50, '#e74c3c', '红果S+保底 50万');
+drawDot(0, 100, '#3498db', '火龙S+保底 100万');
+
+// 标注50万分钟处的虚线
+var x50 = x2px(50);
+ctx.strokeStyle = '#999';
+ctx.lineWidth = 1;
+ctx.setLineDash([4, 4]);
+ctx.beginPath();
+ctx.moveTo(x50, padTop);
+ctx.lineTo(x50, padTop + chartH);
+ctx.stroke();
+ctx.setLineDash([]);
+
+// 标注说明文字
+ctx.fillStyle = '#666';
+ctx.font = '10px sans-serif';
+ctx.textAlign = 'left';
+var noteY = padTop + chartH + 55;
+ctx.fillText('说明：', 60, noteY);
+ctx.fillText('• 斜率 = 类型系数 × 版权系数 × 平台基础单价', 60, noteY + 14);
+ctx.fillText('• 截距 = 保底金额（有保底政策的平台）', 60, noteY + 28);
+ctx.fillText('• 红果系数最高（全版权仿真人=120），但单价由平台动态确定', 60, noteY + 42);
+ctx.fillText('• 爱奇艺2026年起不再设固定单价，改为收入分账；腾讯动漫以固定稿费为主', 60, noteY + 56);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI创作者后台 - 资质审核（二期）</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+            background: #f5f6fa;
+            min-height: 100vh;
+        }
+        
+        /* 顶部导航 */
+        .header {
+            background: #fff;
+            padding: 0 20px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e3e5e7;
+        }
+        .logo { 
+            font-size: 18px; 
+            font-weight: 600; 
+            color: #18191c;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo img {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+        .nav-link {
+            font-size: 14px;
+            color: #61666d;
+            text-decoration: none;
+        }
+        .nav-link:hover {
+            color: #00a1d6;
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .avatar {
+            width: 36px; 
+            height: 36px;
+            border-radius: 50%;
+            background: #fff;
+            border: 1px solid #e3e5e7;
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            overflow: hidden;
+        }
+        .avatar img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+        .username {
+            font-size: 14px;
+            color: #18191c;
+        }
+        
+        /* 主内容区 */
+        .main-content {
+            padding: 88px 24px 24px;
+            background: #f1f2f3;
+            min-height: 100vh;
+        }
+        
+        /* 页面标题 */
+        .page-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 24px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* 主卡片 */
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            padding: 32px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .card-header {
+            margin-bottom: 32px;
+        }
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .card-desc {
+            font-size: 14px;
+            color: #999;
+        }
+        
+        /* 提示框 */
+        .tips-box {
+            background: #f0f9ff;
+            border: 1px solid #bae7ff;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 32px;
+        }
+        .tips-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #00a1d6;
+            margin-bottom: 8px;
+        }
+        .tips-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .tips-list li {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 4px;
+            padding-left: 16px;
+            position: relative;
+        }
+        .tips-list li::before {
+            content: '•';
+            position: absolute;
+            left: 4px;
+            color: #00a1d6;
+        }
+        
+        /* 表单样式 */
+        .form-section {
+            margin-bottom: 32px;
+        }
+        .form-section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .form-row {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            flex: 1;
+        }
+        .form-group.full-width {
+            width: 100%;
+            flex: none;
+        }
+        .form-label {
+            display: block;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .form-label .required {
+            color: #ff4d4f;
+            margin-left: 4px;
+        }
+        .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #00b5e5;
+        }
+        .form-input::placeholder {
+            color: #bbb;
+        }
+        
+        /* 文件上传 */
+        .upload-section {
+            margin-bottom: 24px;
+        }
+        .upload-label {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 12px;
+            display: block;
+            font-weight: 500;
+        }
+        .upload-label .required {
+            color: #ff4d4f;
+            margin-left: 4px;
+        }
+        .upload-area {
+            border: 2px dashed #e0e0e0;
+            border-radius: 8px;
+            padding: 32px 20px;
+            text-align: center;
+            cursor: pointer;
+            background: #fafafa;
+            transition: all 0.3s;
+        }
+        .upload-area:hover {
+            border-color: #00b5e5;
+            background: #f0f9ff;
+        }
+        .upload-area.dragover {
+            border-color: #00b5e5;
+            background: #e6f7ff;
+        }
+        .upload-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+        .upload-text {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+        .upload-hint {
+            font-size: 12px;
+            color: #999;
+        }
+        .file-input {
+            display: none;
+        }
+        
+        /* 已上传文件 */
+        .file-list {
+            margin-top: 12px;
+        }
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+        .file-icon {
+            font-size: 24px;
+        }
+        .file-info {
+            flex: 1;
+        }
+        .file-name {
+            font-size: 14px;
+            color: #333;
+        }
+        .file-size {
+            font-size: 12px;
+            color: #999;
+        }
+        .file-remove {
+            color: #999;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 4px;
+        }
+        .file-remove:hover {
+            color: #ff4d4f;
+        }
+        
+        /* 底部操作 */
+        .submit-section {
+            display: flex;
+            justify-content: flex-end;
+            gap: 16px;
+            margin-top: 40px;
+            padding-top: 32px;
+            border-top: 1px solid #f0f0f0;
+        }
+        .btn {
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: #00b5e5;
+            color: white;
+        }
+        .btn-primary:hover:not(:disabled) {
+            background: #00a1d6;
+        }
+        .btn-primary:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .btn-default {
+            background: white;
+            color: #666;
+            border: 1px solid #e0e0e0;
+        }
+        .btn-default:hover {
+            border-color: #00b5e5;
+            color: #00b5e5;
+        }
+        
+        /* 状态提示 */
+        .status-box {
+            background: #f6ffed;
+            border: 1px solid #b7eb8f;
+            border-radius: 12px;
+            padding: 48px 32px;
+            text-align: center;
+            display: none;
+        }
+        .status-box.pending {
+            background: #fffbe6;
+            border-color: #ffe58f;
+            display: block;
+        }
+        .status-box.rejected {
+            background: #fff2f0;
+            border-color: #ffccc7;
+            display: block;
+        }
+        .status-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+        .status-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #52c41a;
+            margin-bottom: 8px;
+        }
+        .status-box.pending .status-title {
+            color: #fa8c16;
+        }
+        .status-box.rejected .status-title {
+            color: #ff4d4f;
+        }
+        .status-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .reject-reason {
+            background: rgba(255,255,255,0.8);
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px auto 0;
+            text-align: left;
+            max-width: 500px;
+        }
+        .reject-reason-title {
+            font-size: 13px;
+            color: #ff4d4f;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .reject-reason-text {
+            font-size: 13px;
+            color: #666;
+        }
+        .resubmit-btn {
+            margin-top: 20px;
+            padding: 12px 40px;
+            background: #00b5e5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .resubmit-btn:hover {
+            background: #00a1d6;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row { flex-direction: column; gap: 16px; }
+            .submit-section { flex-direction: column; }
+            .btn { width: 100%; }
+            .card { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="logo">
+            <img src="images/biliicon.png" alt="logo" style="width: 24px; height: 24px; border-radius: 6px;">
+            <span>短动画开放平台</span>
+        </div>
+        <div class="user-info">
+            <nav class="nav-links">
+                <a href="#" class="nav-link">帮助中心</a>
+                <a href="#" class="nav-link">创作公约</a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">
+                    <img src="images/biliicon.png" alt="avatar">
+                </div>
+                <span class="username">garbtest001</span>
+            </div>
+        </div>
+    </header>
+    
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <h1 class="page-title">资质审核</h1>
+        
+        <!-- 主卡片 -->
+        <div class="card">
+            <!-- 状态提示 -->
+            <div class="status-box" id="statusBox">
+                <div class="status-icon" id="statusIcon">⏳</div>
+                <div class="status-title" id="statusTitle">审核中</div>
+                <div class="status-desc" id="statusDesc">您的资质审核申请已提交，预计 3-5 个工作日内完成审核</div>
+                <div class="reject-reason" id="rejectReasonBox" style="display: none;">
+                    <div class="reject-reason-title">驳回原因</div>
+                    <div class="reject-reason-text" id="rejectReasonText">-</div>
+                </div>
+                <button class="resubmit-btn" id="resubmitBtn" onclick="showForm()" style="display: none;">重新提交</button>
+            </div>
+            
+            <!-- 填写表单 -->
+            <div id="qualificationForm">
+                <div class="card-header">
+                    <div class="card-title">提交创作者资质</div>
+                    <div class="card-desc">请提交相关材料，通过审核后即可申请剧集激励</div>
+                </div>
+                
+                <!-- 提示信息 -->
+                <div class="tips-box">
+                    <div class="tips-title">📋 提交要求</div>
+                    <ul class="tips-list">
+                        <li>剧本大纲：支持 PDF、Word 格式，文件大小不超过 20MB</li>
+                        <li>人设美术：支持 JPG、PNG 格式，图片清晰，大小不超过 10MB</li>
+                        <li>联系方式需真实有效，便于运营人员与您沟通</li>
+                    </ul>
+                </div>
+                
+                <!-- 联系方式 -->
+                <div class="form-section">
+                    <div class="form-section-title">联系方式</div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">手机号 <span class="required">*</span></label>
+                            <input type="tel" class="form-input" id="phoneInput" placeholder="请输入手机号">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">微信号 <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="wechatInput" placeholder="请输入微信号">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label class="form-label">样片链接 <span class="required">*</span></label>
+                            <input type="text" class="form-input" id="workLinkInput" placeholder="请输入B站样片链接，如 https://www.bilibili.com/video/BVxxxxx">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 剧本大纲上传 -->
+                <div class="form-section">
+                    <div class="form-section-title">剧本大纲 <span class="required">*</span></div>
+
+                    <div class="upload-area" onclick="document.getElementById('scriptFile').click()" ondrop="handleDrop(event, 'script')" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                        <div class="upload-icon">📄</div>
+                        <div class="upload-text">点击或拖拽上传剧本大纲</div>
+                        <div class="upload-hint">支持 PDF、Word 格式，不超过 20MB</div>
+                    </div>
+                    <input type="file" class="file-input" id="scriptFile" accept=".pdf,.doc,.docx" onchange="handleFileSelect(event, 'script')">
+                    <div class="file-list" id="scriptFileList"></div>
+                </div>
+                
+                <!-- 人设美术上传 -->
+                <div class="form-section">
+                    <div class="form-section-title">人设美术材料 <span class="required">*</span></div>
+
+                    <div class="upload-area" onclick="document.getElementById('characterFile').click()" ondrop="handleDrop(event, 'character')" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                        <div class="upload-icon">🖼️</div>
+                        <div class="upload-text">点击或拖拽上传人设美术</div>
+                        <div class="upload-hint">支持 JPG、PNG 格式，不超过 10MB</div>
+                    </div>
+                    <input type="file" class="file-input" id="characterFile" accept="image/jpeg,image/png" onchange="handleFileSelect(event, 'character')">
+                    <div class="file-list" id="characterFileList"></div>
+                </div>
+                
+                <!-- 底部操作 -->
+                <div class="submit-section">
+                    <button type="button" class="btn btn-default" onclick="saveDraft()">保存草稿</button>
+                    <button type="button" class="btn btn-primary" onclick="submitQualification()">提交审核</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        // 文件存储
+        let uploadedFiles = {
+            script: null,
+            character: null
+        };
+        
+        // 审核状态（模拟）
+        let qualStatus = localStorage.getItem('qualificationStatus') || 'none';
+        
+        // 页面加载时检查状态
+        window.onload = function() {
+            // 检查是否强制显示表单（URL参数 ?clear=1）
+            if (window.location.search.includes('clear=1')) {
+                localStorage.removeItem('qualificationStatus');
+                localStorage.removeItem('qualificationDraft');
+            }
+            
+            if (qualStatus === 'pending') {
+                showStatus('pending');
+            } else if (qualStatus === 'rejected') {
+                showStatus('rejected');
+            } else if (qualStatus === 'approved') {
+                // 已通过，跳转到首页
+                window.location.href = 'AI_creator_C_apply.html';
+            } else {
+                // 恢复草稿
+                const draft = localStorage.getItem('qualificationDraft');
+                if (draft) {
+                    const data = JSON.parse(draft);
+                    if (data.phone) document.getElementById('phoneInput').value = data.phone;
+                    if (data.wechat) document.getElementById('wechatInput').value = data.wechat;
+                    if (data.workLink) document.getElementById('workLinkInput').value = data.workLink;
+                }
+            }
+        };
+        
+        // 拖拽处理
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('dragover');
+        }
+        
+        function handleDragLeave(e) {
+            e.currentTarget.classList.remove('dragover');
+        }
+        
+        function handleDrop(e, type) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                processFile(files[0], type);
+            }
+        }
+        
+        // 文件选择处理
+        function handleFileSelect(e, type) {
+            const file = e.target.files[0];
+            if (file) {
+                processFile(file, type);
+            }
+        }
+        
+        // 处理文件
+        function processFile(file, type) {
+            if (type === 'script') {
+                const validTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+                if (!validTypes.includes(file.type) && !file.name.match(/\.(pdf|doc|docx)$/i)) {
+                    alert('请上传 PDF 或 Word 格式的文件');
+                    return;
+                }
+                if (file.size > 20 * 1024 * 1024) {
+                    alert('文件大小不能超过 20MB');
+                    return;
+                }
+            } else if (type === 'character') {
+                if (!file.type.startsWith('image/') && !file.name.match(/\.(jpg|jpeg|png)$/i)) {
+                    alert('请上传 JPG 或 PNG 格式的图片');
+                    return;
+                }
+                if (file.size > 10 * 1024 * 1024) {
+                    alert('图片大小不能超过 10MB');
+                    return;
+                }
+            }
+            
+            uploadedFiles[type] = file;
+            renderFileList(type);
+        }
+        
+        // 渲染文件列表
+        function renderFileList(type) {
+            const file = uploadedFiles[type];
+            const container = document.getElementById(type + 'FileList');
+            
+            if (!file) {
+                container.innerHTML = '';
+                return;
+            }
+            
+            const icon = type === 'script' ? '📄' : '🖼️';
+            const size = (file.size / 1024 / 1024).toFixed(2) + ' MB';
+            
+            container.innerHTML = `
+                <div class="file-item">
+                    <span class="file-icon">${icon}</span>
+                    <div class="file-info">
+                        <div class="file-name">${file.name}</div>
+                        <div class="file-size">${size}</div>
+                    </div>
+                    <span class="file-remove" onclick="removeFile('${type}')">×</span>
+                </div>
+            `;
+        }
+        
+        // 移除文件
+        function removeFile(type) {
+            uploadedFiles[type] = null;
+            renderFileList(type);
+            document.getElementById(type + 'File').value = '';
+        }
+        
+        // 保存草稿
+        function saveDraft() {
+            const phone = document.getElementById('phoneInput').value;
+            const wechat = document.getElementById('wechatInput').value;
+            const workLink = document.getElementById('workLinkInput').value;
+            
+            const draft = {
+                phone: phone,
+                wechat: wechat,
+                workLink: workLink,
+                scriptFileName: uploadedFiles.script?.name || null,
+                characterFileName: uploadedFiles.character?.name || null
+            };
+            
+            localStorage.setItem('qualificationDraft', JSON.stringify(draft));
+            alert('草稿已保存');
+        }
+        
+        // 提交审核
+        function submitQualification() {
+            const phone = document.getElementById('phoneInput').value.trim();
+            const wechat = document.getElementById('wechatInput').value.trim();
+            const workLink = document.getElementById('workLinkInput').value.trim();
+
+            // 校验所有必填项
+            if (!phone) {
+                alert('请输入手机号');
+                return;
+            }
+            if (!/^1\d{10}$/.test(phone)) {
+                alert('请输入正确的手机号');
+                return;
+            }
+            if (!wechat) {
+                alert('请输入微信号');
+                return;
+            }
+            if (!workLink) {
+                alert('请输入样片链接');
+                return;
+            }
+            if (!uploadedFiles.script) {
+                alert('请上传剧本大纲');
+                return;
+            }
+            if (!uploadedFiles.character) {
+                alert('请上传人设美术材料');
+                return;
+            }
+            
+            // 保存状态
+            localStorage.setItem('qualificationStatus', 'pending');
+            localStorage.setItem('qualificationData', JSON.stringify({
+                phone: phone,
+                wechat: wechat,
+                workLink: workLink,
+                scriptFile: uploadedFiles.script?.name || '',
+                characterFile: uploadedFiles.character?.name || ''
+            }));
+            
+            showStatus('pending');
+        }
+        
+        // 显示状态
+        function showStatus(status) {
+            const form = document.getElementById('qualificationForm');
+            const statusBox = document.getElementById('statusBox');
+            const statusIcon = document.getElementById('statusIcon');
+            const statusTitle = document.getElementById('statusTitle');
+            const statusDesc = document.getElementById('statusDesc');
+            const rejectReasonBox = document.getElementById('rejectReasonBox');
+            const resubmitBtn = document.getElementById('resubmitBtn');
+            
+            form.style.display = 'none';
+            statusBox.style.display = 'block';
+            statusBox.className = 'status-box ' + status;
+            
+            if (status === 'pending') {
+                statusIcon.textContent = '⏳';
+                statusTitle.textContent = '审核中';
+                statusDesc.textContent = '您的资质审核申请已提交，预计 3-5 个工作日内完成审核';
+                rejectReasonBox.style.display = 'none';
+                resubmitBtn.style.display = 'none';
+            } else if (status === 'rejected') {
+                statusIcon.textContent = '❌';
+                statusTitle.textContent = '审核未通过';
+                statusDesc.textContent = '您的资质审核未通过，请查看驳回原因并重新提交';
+                rejectReasonBox.style.display = 'block';
+                document.getElementById('rejectReasonText').textContent = localStorage.getItem('qualificationRejectReason') || '材料不符合要求';
+                resubmitBtn.style.display = 'inline-block';
+            }
+        }
+        
+        // 显示表单（重新提交）
+        function showForm() {
+            document.getElementById('qualificationForm').style.display = 'block';
+            document.getElementById('statusBox').style.display = 'none';
+            localStorage.removeItem('qualificationStatus');
+        }
+    </script>
+</body>
+</html>

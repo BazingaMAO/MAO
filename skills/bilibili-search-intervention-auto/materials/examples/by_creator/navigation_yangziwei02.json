@@ -1,0 +1,200 @@
+{
+  "creator": "yangziwei02",
+  "material_type": "navigation",
+  "fetch_time": "2026-03-16T17:36:20.665340",
+  "count": 4,
+  "items": [
+    {
+      "card_id": 162347,
+      "type": 3,
+      "title": "萌战公示期",
+      "desc": "",
+      "cover": {
+        "cover_type": 5,
+        "sun_pic": "",
+        "night_pic": "",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1754454841,
+      "mtime": 1756356134,
+      "c_uname": "yangziwei02",
+      "m_uname": "yangziwei02",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "冠军公示",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/jQ8lQ7PHbp32izw3.html?scrollIntoView=iwllX8SGvi",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/6027ecef28d4f65afd61ac045317478b6e87f6bf.png"
+          },
+          {
+            "title": "投票回顾",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/PRbjuZD1xSTq4hh4.html",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/74471a76e19b7348a4acbe07cf6bab10c5cfe79e.png"
+          },
+          {
+            "title": "参与讨论",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/v/topic/detail?topic_id=1314041",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/041e8a3b670c80da5fd9805f3684b02aff191061.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 158009,
+      "type": 3,
+      "title": "萌战节点卡导航",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/49b17a9aecc65710e545b0ac5e7b1e1ffeb67c0a.png",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/49b17a9aecc65710e545b0ac5e7b1e1ffeb67c0a.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1750838237,
+      "mtime": 1751978592,
+      "c_uname": "yangziwei02",
+      "m_uname": "qiyunxin",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "分组投票",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/7DBE7xJEPRIuH99N.html",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "应援活动",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/jQ8lQ7PHbp32izw3.html?scrollIntoView=i7YCbjxpVW",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "参与讨论",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/v/topic/detail?topic_id=1314041",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 158007,
+      "type": 3,
+      "title": "萌战金刚位导航卡",
+      "desc": "",
+      "cover": {
+        "cover_type": 5,
+        "sun_pic": "",
+        "night_pic": "",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1750838141,
+      "mtime": 1752582659,
+      "c_uname": "yangziwei02",
+      "m_uname": "yangziwei02",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "分组投票",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/7DBE7xJEPRIuH99N.html",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/a0ce03d5b462c8cbfd9ef84e453a00dc89a0e8b7.png"
+          },
+          {
+            "title": "应援活动",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/jQ8lQ7PHbp32izw3.html?scrollIntoView=i7YCbjxpVW",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/74471a76e19b7348a4acbe07cf6bab10c5cfe79e.png"
+          },
+          {
+            "title": "参与讨论",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/v/topic/detail?topic_id=1314041",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/041e8a3b670c80da5fd9805f3684b02aff191061.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 157922,
+      "type": 3,
+      "title": "萌战预热期导航卡",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/49b17a9aecc65710e545b0ac5e7b1e1ffeb67c0a.png",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/49b17a9aecc65710e545b0ac5e7b1e1ffeb67c0a.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1750763097,
+      "mtime": 1750910621,
+      "c_uname": "yangziwei02",
+      "m_uname": "yangziwei02",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "预约活动",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/7DBE7xJEPRIuH99N.html",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/6027ecef28d4f65afd61ac045317478b6e87f6bf.png"
+          },
+          {
+            "title": "有奖应援",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/jQ8lQ7PHbp32izw3.html?scrollIntoView=iFRwFLfBTZ",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/74471a76e19b7348a4acbe07cf6bab10c5cfe79e.png"
+          },
+          {
+            "title": "参与讨论",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/v/topic/detail?topic_id=1314041",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/041e8a3b670c80da5fd9805f3684b02aff191061.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    }
+  ]
+}

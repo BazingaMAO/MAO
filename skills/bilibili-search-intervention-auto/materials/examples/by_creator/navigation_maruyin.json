@@ -1,0 +1,97 @@
+{
+  "creator": "maruyin",
+  "material_type": "navigation",
+  "fetch_time": "2026-03-16T17:39:35.792856",
+  "count": 2,
+  "items": [
+    {
+      "card_id": 151593,
+      "type": 3,
+      "title": "25纪录片开放周正式",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "https://i0.hdslb.com/bfs/legacy/40f24e80d88e9c5c4a2ac71e471dc6bbff6b30f6.png",
+        "night_pic": "https://i0.hdslb.com/bfs/legacy/40f24e80d88e9c5c4a2ac71e471dc6bbff6b30f6.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1746013227,
+      "mtime": 1746172607,
+      "c_uname": "maruyin",
+      "m_uname": "maruyin",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "纪录片全免费",
+            "re_type": 1,
+            "re_value": "bilibili://pgc/module/doc-index",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "学分兑换",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/982qJwDvgL4zQwvF.html?msource=sousuo",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "万元征稿",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/2ayS4Kxcr4r2Zi58.html",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 151584,
+      "type": 3,
+      "title": "2025纪录片开放周",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "https://i0.hdslb.com/bfs/legacy/40f24e80d88e9c5c4a2ac71e471dc6bbff6b30f6.png",
+        "night_pic": "https://i0.hdslb.com/bfs/legacy/40f24e80d88e9c5c4a2ac71e471dc6bbff6b30f6.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1746008009,
+      "mtime": 1746011429,
+      "c_uname": "maruyin",
+      "m_uname": "maruyin",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "万元征稿活动",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/2ayS4Kxcr4r2Zi58.html",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "第二课堂片单",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/list/sl81726?navhide=1",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    }
+  ]
+}

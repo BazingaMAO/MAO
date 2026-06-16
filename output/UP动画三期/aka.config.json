@@ -1,0 +1,15 @@
+{
+  "app_id": "9gcvbijiw3kw",
+  "app_name": "UP动画剧场公告",
+  "project_name": "up-animation-platform",
+  "publish": {
+    "git": "optional",
+    "first_publish": {
+      "completed": true,
+      "tags": [
+        "内容展示",
+        "文档"
+      ]
+    }
+  }
+}

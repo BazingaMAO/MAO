@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI创作者后台 - 结算管理</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+            background: #f5f6fa;
+            min-height: 100vh;
+        }
+        
+        /* 顶部导航 - B站风格 */
+        .header {
+            background: #fff;
+            padding: 0 20px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e3e5e7;
+        }
+        .logo { 
+            font-size: 18px; 
+            font-weight: 600; 
+            color: #18191c;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo-icon {
+            font-size: 24px;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+        .nav-link {
+            font-size: 14px;
+            color: #61666d;
+            text-decoration: none;
+        }
+        .nav-link:hover {
+            color: #00a1d6;
+        }
+        .header-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9499a0;
+            font-size: 20px;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+        .header-icon:hover {
+            background: #f1f2f3;
+            color: #00a1d6;
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .avatar {
+            width: 36px; 
+            height: 36px;
+            border-radius: 50%;
+            background: #fff;
+            border: 1px solid #e3e5e7;
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            overflow: hidden;
+        }
+        .avatar img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+        .username {
+            font-size: 14px;
+            color: #18191c;
+        }
+        
+        /* 布局容器 */
+        .layout-container {
+            display: flex;
+            padding-top: 64px;
+            min-height: 100vh;
+        }
+        
+        /* 左侧边栏 - B站风格 */
+        .sidebar {
+            width: 200px;
+            background: #fff;
+            border-right: 1px solid #e3e5e7;
+            position: fixed;
+            left: 0;
+            top: 64px;
+            bottom: 0;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+        
+        /* 投稿按钮 */
+        .publish-btn-wrapper {
+            padding: 0 16px 20px;
+        }
+        .publish-btn {
+            width: 100%;
+            padding: 12px 20px;
+            background: #00a1d6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        .publish-btn:hover {
+            background: #008fc1;
+        }
+        
+        /* 菜单 */
+        .menu {
+            list-style: none;
+            padding: 0;
+        }
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: #61666d;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 2px 8px;
+            border-radius: 6px;
+        }
+        .menu-item:hover {
+            background: #f1f2f3;
+            color: #18191c;
+        }
+        .menu-item.active {
+            background: #e8f6fc;
+            color: #00a1d6;
+            font-weight: 500;
+        }
+        .menu-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        
+        /* 主内容区 */
+        .main-content {
+            flex: 1;
+            margin-left: 200px;
+            padding: 24px;
+            background: #f1f2f3;
+            min-height: calc(100vh - 64px);
+        }
+        
+        /* 页面标题 */
+        .page-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 24px;
+        }
+        
+        /* Tab标签 */
+        .tabs {
+            display: flex;
+            gap: 32px;
+            border-bottom: 1px solid #e8e8e8;
+            margin-bottom: 16px;
+        }
+        .tab {
+            padding: 12px 0;
+            font-size: 15px;
+            color: #666;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.2s;
+        }
+        .tab:hover {
+            color: #00b5e5;
+        }
+        .tab.active {
+            color: #00b5e5;
+            font-weight: 500;
+        }
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #00b5e5;
+        }
+        
+        /* 说明文字 */
+        .notice {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+        
+        /* 主卡片 */
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            padding: 24px;
+        }
+        
+        /* 卡片头部 */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .card-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        /* 搜索和操作区 */
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .search-box {
+            position: relative;
+        }
+        .search-box input {
+            width: 240px;
+            padding: 10px 40px 10px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #333;
+        }
+        .search-box input::placeholder {
+            color: #bbb;
+        }
+        .search-box input:focus {
+            outline: none;
+            border-color: #00b5e5;
+        }
+        .search-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #bbb;
+            font-size: 16px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: #00b5e5;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #00a1d6;
+        }
+        .btn-outline {
+            background: white;
+            border: 1px solid #00b5e5;
+            color: #00b5e5;
+        }
+        .btn-outline:hover {
+            background: #e6f7ff;
+        }
+        
+        /* 表格 */
+        .table-container {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            background: #fafafa;
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 500;
+            color: #666;
+            font-size: 14px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #f5f5f5;
+            font-size: 14px;
+            color: #333;
+        }
+        tr:hover { background: #fafafa; }
+        
+        .amount {
+            color: #333;
+            font-weight: 500;
+        }
+        .status-paid {
+            color: #52c41a;
+        }
+        .status-pending {
+            color: #fa8c16;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main-content { margin-left: 0; }
+            .card-header { flex-direction: column; align-items: flex-start; }
+            .header-actions { width: 100%; flex-wrap: wrap; }
+            .search-box input { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="logo">
+            <img src="images/biliicon.png" alt="logo" style="width: 24px; height: 24px; border-radius: 6px;">
+            <span>AI动画创作中心</span>
+        </div>
+        <div class="user-info">
+            <nav class="nav-links">
+                <a href="#" class="nav-link">帮助中心</a>
+                <a href="#" class="nav-link">创作公约</a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">
+                    <img src="images/biliicon.png" alt="avatar">
+                </div>
+                <span class="username">garbtest001</span>
+            </div>
+        </div>
+    </header>
+    
+    <!-- 布局容器 -->
+    <div class="layout-container">
+        <!-- 左侧边栏 -->
+        <aside class="sidebar">
+            <!-- 发布作品按钮 -->
+            <div class="publish-btn-wrapper">
+                <button class="publish-btn" onclick="window.open('https://member.bilibili.com/platform/upload/video/frame', '_blank')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    发布作品
+                </button>
+            </div>
+            
+            <!-- 菜单 -->
+            <ul class="menu">
+                <li class="menu-item" onclick="window.location.href='AI_creator_C_apply.html'">
+                    <span class="menu-icon">🏠</span>
+                    <span>首页</span>
+                </li>
+                
+                <li class="menu-item" onclick="window.location.href='AI_creator_C_list.html'">
+                    <span class="menu-icon">📊</span>
+                    <span>数据中心</span>
+                </li>
+                
+                <li class="menu-item active">
+                    <span class="menu-icon">💰</span>
+                    <span>结算管理</span>
+                </li>
+                
+                <li class="menu-item" onclick="window.location.href='AI_creator_account.html'">
+                    <span class="menu-icon">⚙️</span>
+                    <span>账号管理（本期不做）</span>
+                </li>
+            </ul>
+        </aside>
+        
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <h1 class="page-title">结算中心</h1>
+            
+            <!-- 说明文字 -->
+            <p class="notice">平台于每月20日生成上月账单，每月21日将收入款项打入bilibili贝壳账户，提现相关以贝壳提现规则为准。</p>
+            
+            <!-- 主卡片 -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">账单列表·共10条</div>
+                    <div class="header-actions">
+                        <div class="search-box">
+                            <input type="text" placeholder="搜索商品名称">
+                            <span class="search-icon">🔍</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>账期</th>
+                                <th>商品名称</th>
+                                <th>出账日</th>
+                                <th>激励金额（元）</th>
+                                <th>创作积分</th>
+                                <th>账单状态</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2026-02/</td>
+                                <td>AI动画合集-科幻系列（3集）<br><span style="color: #999; font-size: 12px;">合集ID: 123456789</span></td>
+                                <td>2026-03-20</td>
+                                <td class="amount">2.67</td>
+                                <td>53</td>
+                                <td class="status-paid">已打款</td>
+                            </tr>
+                            <tr>
+                                <td>2026-02/</td>
+                                <td>治愈系AI动画-小猫系列（4集）<br><span style="color: #999; font-size: 12px;">合集ID: 987654321</span></td>
+                                <td>2026-03-20</td>
+                                <td class="amount">3.45</td>
+                                <td>69</td>
+                                <td class="status-paid">已打款</td>
+                            </tr>
+                            <tr>
+                                <td>2026-01/</td>
+                                <td>AI动画合集-科幻系列（3集）<br><span style="color: #999; font-size: 12px;">合集ID: 123456789</span></td>
+                                <td>2026-02-20</td>
+                                <td class="amount">2.97</td>
+                                <td>59</td>
+                                <td class="status-paid">已打款</td>
+                            </tr>
+                            <tr>
+                                <td>2026-01/</td>
+                                <td>古风AI动画-武侠系列（2集）<br><span style="color: #999; font-size: 12px;">合集ID: 456789123</span></td>
+                                <td>2026-02-20</td>
+                                <td class="amount">1.89</td>
+                                <td>38</td>
+                                <td class="status-paid">已打款</td>
+                            </tr>
+                            <tr>
+                                <td>2026-01/</td>
+                                <td>美食动画-料理之道（3集）<br><span style="color: #999; font-size: 12px;">合集ID: 369258147</span></td>
+                                <td>2026-02-20</td>
+                                <td class="amount">2.15</td>
+                                <td>43</td>
+                                <td class="status-paid">已打款</td>
+                            </tr>
+                            <tr>
+                                <td>2025-12/</td>
+                                <td>AI动画合集-古风系列（5集）<br><span style="color: #999; font-size: 12px;">合集ID: 456789123</span></td>
+                                <td>2026-01-20</td>
+                                <td class="amount">1.47</td>
+                                <td>29</td>
+                                <td class="status-paid">已打款</td>
+                            </tr>
+                            <tr>
+                                <td>2025-12/</td>
+                                <td>治愈系-森林小动物（2集）<br><span style="color: #999; font-size: 12px;">合集ID: 159753456</span></td>
+                                <td>2026-01-20</td>
+                                <td class="amount">0.98</td>
+                                <td>20</td>
+                                <td class="status-paid">已打款</td>
+                            </tr>
+                            <tr>
+                                <td>2025-11/</td>
+                                <td>科幻短剧-时间旅行者（3集）<br><span style="color: #999; font-size: 12px;">合集ID: 852963741</span></td>
+                                <td>2025-12-20</td>
+                                <td class="amount">3.21</td>
+                                <td>64</td>
+                                <td class="status-paid">已打款</td>
+                            </tr>
+                            <tr>
+                                <td>2025-11/</td>
+                                <td>运动竞技-热血篮球（4集）<br><span style="color: #999; font-size: 12px;">合集ID: 147258369</span></td>
+                                <td>2025-12-20</td>
+                                <td class="amount">2.89</td>
+                                <td>58</td>
+                                <td class="status-paid">已打款</td>
+                            </tr>
+                            <tr>
+                                <td>2025-10/</td>
+                                <td>音乐MV-节奏狂想曲（5集）<br><span style="color: #999; font-size: 12px;">合集ID: 963852741</span></td>
+                                <td>2025-11-20</td>
+                                <td class="amount">4.56</td>
+                                <td>91</td>
+                                <td class="status-paid">已打款</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        // Tab切换功能（预留）
+        function switchTab(element, type) {
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            element.classList.add('active');
+        }
+    </script>
+</body>
+</html>

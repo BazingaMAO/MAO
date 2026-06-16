@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UP主签约流程 - 改版前后对比（简化版）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        .flow-box {
+            border: 2px solid #374151;
+            background: #fff;
+            border-radius: 8px;
+            padding: 14px;
+            text-align: center;
+            position: relative;
+        }
+        .flow-box::after {
+            content: '↓';
+            position: absolute;
+            bottom: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            color: #9ca3af;
+            font-weight: bold;
+        }
+        .flow-box.last::after { display: none; }
+        .flow-box.green { background: #f0fdf4; border-color: #16a34a; }
+        .flow-box.blue { background: #eff6ff; border-color: #2563eb; }
+        .flow-box.yellow { background: #fefce8; border-color: #ca8a04; }
+        .flow-box.purple { background: #faf5ff; border-color: #9333ea; }
+
+        .sub-box {
+            border: 1.5px dashed #9ca3af;
+            background: #f9fafb;
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-size: 12px;
+            color: #4b5563;
+        }
+
+        .vs-badge {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            background: #111827;
+            color: #fff;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 5px 14px;
+            border-radius: 0 0 8px 8px;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen py-8">
+    <div class="max-w-5xl mx-auto px-4">
+        <!-- 标题 -->
+        <div class="text-center mb-8">
+            <h1 class="text-2xl font-bold text-gray-900 mb-1">UP主签约流程</h1>
+            <p class="text-gray-500">改版前后对比（简化版）</p>
+        </div>
+
+        <!-- 对比主体 -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 relative">
+            <div class="vs-badge">VS</div>
+
+            <div class="grid grid-cols-2 divide-x divide-gray-200">
+                <!-- 左边：老版本 -->
+                <div class="p-5">
+                    <div class="text-center mb-5">
+                        <span class="inline-block bg-gray-100 text-gray-700 text-sm font-semibold px-4 py-1.5 rounded-full">⬅️ 老版本</span>
+                    </div>
+
+                    <div class="space-y-4 max-w-sm mx-auto">
+                        <div class="flow-box">
+                            <div class="text-xs text-gray-400 mb-1">步骤 1</div>
+                            <div class="font-semibold text-gray-900 text-sm">运营1v1对接UP主</div>
+                        </div>
+
+                        <div class="flow-box">
+                            <div class="text-xs text-gray-400 mb-1">步骤 2</div>
+                            <div class="font-semibold text-gray-900 text-sm">发送短剧投稿备案SOP文档</div>
+                        </div>
+
+                        <div class="flow-box yellow">
+                            <div class="text-xs text-gray-400 mb-1">步骤 3</div>
+                            <div class="font-semibold text-yellow-900 text-sm">UP走短剧备案投稿链路</div>
+                        </div>
+
+                        <div class="flow-box">
+                            <div class="text-xs text-gray-400 mb-1">步骤 4</div>
+                            <div class="font-semibold text-gray-900 text-sm">运营确认UP完成投稿+备案</div>
+                        </div>
+
+                        <div class="flow-box">
+                            <div class="text-xs text-gray-400 mb-1">步骤 5</div>
+                            <div class="font-semibold text-gray-900 text-sm">引导UP登录「UP动画开放平台」</div>
+                        </div>
+
+                        <div class="flow-box">
+                            <div class="text-xs text-gray-400 mb-1">步骤 6</div>
+                            <div class="font-semibold text-gray-900 text-sm">选择已投稿作品，申请加入激励</div>
+                        </div>
+
+                        <div class="flow-box purple">
+                            <div class="text-xs text-gray-400 mb-1">步骤 7</div>
+                            <div class="font-semibold text-purple-900 text-sm">运营审核</div>
+                        </div>
+
+                        <div class="flow-box">
+                            <div class="text-xs text-gray-400 mb-1">步骤 8</div>
+                            <div class="font-semibold text-gray-900 text-sm">运营联系UP获取频道展示物料</div>
+                        </div>
+
+                        <div class="flow-box green last">
+                            <div class="text-xs text-gray-400 mb-1">步骤 9</div>
+                            <div class="font-semibold text-green-900 text-sm">获得「UP动画剧场」收益</div>
+                        </div>
+                    </div>
+
+                    <!-- 老版本数据和结算 -->
+                    <div class="mt-6 pt-4 border-t border-gray-200">
+                        <div class="text-center text-xs text-gray-400 mb-3 uppercase tracking-wider">【数据和结算】</div>
+                        <div class="space-y-2">
+                            <div class="border-2 border-gray-300 bg-gray-50 rounded-lg p-3 text-center">
+                                <div class="text-sm font-semibold text-gray-800">创作中心：稿件数据</div>
+                            </div>
+                            <div class="border-2 border-gray-300 bg-gray-50 rounded-lg p-3 text-center">
+                                <div class="text-sm font-semibold text-gray-800">UP开放平台：收益 + 账单</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右边：改版后 -->
+                <div class="p-5">
+                    <div class="text-center mb-5">
+                        <span class="inline-block bg-blue-100 text-blue-700 text-sm font-semibold px-4 py-1.5 rounded-full">改版后 ➡️</span>
+                    </div>
+
+                    <div class="space-y-4 max-w-sm mx-auto">
+                        <div class="flow-box blue">
+                            <div class="text-xs text-gray-400 mb-1">步骤 1</div>
+                            <div class="font-semibold text-blue-900 text-sm">创作中心「UP动画投稿」，上传稿件/合集</div>
+                        </div>
+
+                        <div class="flow-box yellow">
+                            <div class="text-xs text-gray-400 mb-1">步骤 2</div>
+                            <div class="font-semibold text-yellow-900 text-sm">达标稿件，即可申请签约</div>
+                        </div>
+
+                        <div class="flow-box purple">
+                            <div class="text-xs text-gray-400 mb-1">步骤 3</div>
+                            <div class="font-semibold text-purple-900 text-sm">运营审核通过</div>
+                        </div>
+
+                        <div class="flow-box">
+                            <div class="text-xs text-gray-400 mb-1">步骤 4</div>
+                            <div class="font-semibold text-gray-900 text-sm">签署合同</div>
+                        </div>
+
+                        <div class="flow-box green last">
+                            <div class="text-xs text-gray-400 mb-1">步骤 5</div>
+                            <div class="font-semibold text-green-900 text-sm">获得「UP动画剧场」收益</div>
+                        </div>
+                    </div>
+
+                    <!-- 改版后数据和结算 -->
+                    <div class="mt-6 pt-4 border-t border-gray-200">
+                        <div class="text-center text-xs text-gray-400 mb-3 uppercase tracking-wider">【数据和结算】</div>
+                        <div class="border-2 border-green-300 bg-green-50 rounded-lg p-3 text-center">
+                            <div class="text-sm font-semibold text-green-800">创作中心一站式查看</div>
+                            <div class="text-xs text-green-600">数据 + 收益 + 账单</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部对比总结 -->
+        <div class="grid grid-cols-2 gap-4 mt-6">
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+                <h3 class="font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                    <span>⚠️</span> 老版本痛点
+                </h3>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li class="flex items-start gap-2">
+                        <span class="text-red-400 mt-0.5">•</span>
+                        <span>运营人工1v1对接，效率低</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-red-400 mt-0.5">•</span>
+                        <span>存量/新增稿件分流处理，流程复杂</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-red-400 mt-0.5">•</span>
+                        <span>短剧投稿链路上，短剧业务干扰信息多，UP主操作门槛高</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-red-400 mt-0.5">•</span>
+                        <span>流程分散：备案投稿 + 开放平台 + 物料上传</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-red-400 mt-0.5">•</span>
+                        <span>无线上签约，仅靠勾选协议，无实际法律效益</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-red-400 mt-0.5">•</span>
+                        <span>结算跨平台：创作中心 + UP动画开放平台</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+                <h3 class="font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                    <span>✅</span> 改版后优化
+                </h3>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li class="flex items-start gap-2">
+                        <span class="text-green-400 mt-0.5">•</span>
+                        <span>UP主自助投稿，减少运营人工介入</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-green-400 mt-0.5">•</span>
+                        <span>统一投稿入口，不再区分存量/新增</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-green-400 mt-0.5">•</span>
+                        <span>投稿链路精简，无短剧业务干扰信息</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-green-400 mt-0.5">•</span>
+                        <span>投稿+签约一体化，流程集中</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-green-400 mt-0.5">•</span>
+                        <span>线上电子签约，合规有保障</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-green-400 mt-0.5">•</span>
+                        <span>创作中心统一收口，无需跨平台</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

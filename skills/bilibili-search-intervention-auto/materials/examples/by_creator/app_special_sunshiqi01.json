@@ -1,0 +1,42 @@
+{
+  "creator": "sunshiqi01",
+  "material_type": "app_special",
+  "fetch_time": "2026-03-16T17:17:46.252233",
+  "count": 1,
+  "items": [
+    {
+      "id": 164660,
+      "card": 1,
+      "title": "听说黑色很有韵味？",
+      "re_type": 2,
+      "re_value": "116068655896388",
+      "desc": "2026拜年纪",
+      "corner": "",
+      "info": "",
+      "size": "",
+      "cover": "https://i0.hdslb.com/bfs/legacy/9f66cfcb00e0bba0491df64bc24ab6b90997e185.jpg",
+      "scover": "",
+      "gifcover": "",
+      "bgcover": "",
+      "reason": "",
+      "tab_uri": "",
+      "power_text": "",
+      "power_type": "0",
+      "power_color_pic": "",
+      "power_color_txt": "",
+      "power_icon": "",
+      "power_pic_sun": "",
+      "power_pic_night": "",
+      "width": 0,
+      "height": 0,
+      "url": "",
+      "reserve_id": 0,
+      "person": "sunshiqi01",
+      "ctime": "2026-02-19 14:54:45",
+      "mtime": "2026-02-19 14:54:45",
+      "uid": 25050,
+      "bvid": "BV1QHZ7B5E4J",
+      "re_info": null
+    }
+  ]
+}

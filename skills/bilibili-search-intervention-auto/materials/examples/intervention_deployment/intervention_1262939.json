@@ -1,0 +1,87 @@
+{
+  "spread_id": 1262939,
+  "card_type": 6,
+  "start_time": "2026-03-13 17:21:14",
+  "end_time": "2026-12-01 10:00:00",
+  "operator_id": 29536,
+  "operator_name": "jiangshiqi01",
+  "article_id": "154484",
+  "card_id": 0,
+  "title": "北大刘淼副教授带你从头学俄语 零基础掌握俄语听力",
+  "img_url": "",
+  "redirect_url": "",
+  "valid_status": 1,
+  "deliver_status": 1,
+  "del_status": 0,
+  "apply_reason": "",
+  "position": 2,
+  "is_cycle": 0,
+  "check": 4,
+  "card": 1,
+  "rec_reason": "",
+  "search_group": "main_search",
+  "platform": 1,
+  "plan_id": 0,
+  "group_id": 796,
+  "group_name": "春华",
+  "labels": [
+    "13"
+  ],
+  "refuse_reason": "",
+  "comet_process_id": "",
+  "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+  "plat_ver": [
+    {
+      "plat": "0",
+      "conditions": "gt",
+      "build": "5210020"
+    },
+    {
+      "plat": "1",
+      "conditions": "gt",
+      "build": "6510"
+    }
+  ],
+  "queries": [
+    "俄语入门听力"
+  ],
+  "extra_info": {
+    "show_more": 1,
+    "show_title": "",
+    "jump_entrance": 0,
+    "button_name": "",
+    "title": "",
+    "img_url": "",
+    "re_type": 0,
+    "re_value": "",
+    "wiki": {
+      "corner_type": 0,
+      "corner_text": "",
+      "corner_sun_url": "",
+      "corner_night_url": "",
+      "corner_height": 0,
+      "corner_width": 0
+    },
+    "card_id": 0,
+    "business_group": "",
+    "card_style": 0,
+    "inline_avid": 0,
+    "is_hide_title": 0,
+    "media_list_type": 0,
+    "is_display_comments": false,
+    "comment_ids": null,
+    "business_group_id": 796
+  },
+  "uid": "29536",
+  "cover_info": {
+    "cover": ""
+  },
+  "bvid": "",
+  "state": "",
+  "exp_state": 0,
+  "exp_start_time": "0001-01-01 00:00:00",
+  "exp_end_time": "0001-01-01 00:00:00",
+  "name": "",
+  "silence": 0,
+  "follower": 0
+}

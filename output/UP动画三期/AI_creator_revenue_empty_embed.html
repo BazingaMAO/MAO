@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UP动画开放平台 - 收益看板</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+            background: #f5f6fa;
+            min-height: 100vh;
+        }
+        .main-content {
+            flex: 1;
+            padding: 24px;
+            background: #f5f6fa;
+        }
+
+        /* ─── 收益看板 ─── */
+        .stats-section { margin-bottom: 10px; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            padding: 10px;
+            border: 1px solid #e3e5e7;
+        }
+        .stat-label {
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+        .stat-label-row {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 4px;
+            font-size: 11px;
+            color: #666;
+        }
+        .stat-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+        }
+        .stat-compare {
+            font-size: 10px;
+            margin-top: 2px;
+        }
+        .stat-link {
+            color: #00a1d6;
+            text-decoration: none;
+        }
+        .stat-link:hover {
+            text-decoration: underline;
+        }
+        .help-icon {
+            width: 12px;
+            height: 12px;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+        .help-icon:hover {
+            opacity: 1;
+        }
+        .card-header {
+            padding: 10px 16px;
+            border-bottom: 1px solid #f1f2f3;
+        }
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #18191c;
+        }
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            padding: 16px 20px;
+            margin-bottom: 12px;
+        }
+        .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 24px; text-align: center; background: #fafafa; border-radius: 8px; border: 1px dashed #e3e5e7; }
+        .empty-title { font-size: 14px; color: #9499a0; margin-bottom: 20px; }
+
+        /* ─── 遇到问题浮标 ─── */
+        .help-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+        .help-float-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: #fff;
+            border: 1px solid #e3e5e7;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.2s;
+        }
+        .help-float-btn:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+        .help-float-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1.5px solid #9499a0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #9499a0;
+            font-weight: 600;
+        }
+        .help-float-text {
+            font-size: 13px;
+            color: #61666d;
+        }
+        .help-float-menu {
+            display: none;
+            flex-direction: column;
+            background: #fff;
+            border: 1px solid #e3e5e7;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            overflow: hidden;
+            min-width: 240px;
+        }
+        .help-float:hover .help-float-menu {
+            display: flex;
+        }
+        .help-float-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            text-decoration: none;
+            transition: background 0.15s;
+            border-bottom: 1px solid #f1f2f3;
+        }
+        .help-float-item:last-child {
+            border-bottom: none;
+        }
+        .help-float-item:hover {
+            background: #f5f6fa;
+        }
+        .help-float-item-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #f0f9ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .help-float-item-body {
+            flex: 1;
+            min-width: 0;
+        }
+        .help-float-item-title {
+            font-size: 14px;
+            color: #18191c;
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+        .help-float-item-desc {
+            font-size: 12px;
+            color: #9499a0;
+        }
+        .help-float-item-arrow {
+            font-size: 18px;
+            color: #c9ccd0;
+            line-height: 1;
+        }
+
+        /* ═══ 移动端适配 ═══ */
+        @media (max-width: 768px) {
+            .main-content { padding: 12px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .stat-card { padding: 10px; }
+            .stat-value { font-size: 16px; }
+            .card { padding: 12px; border-radius: 10px; margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <main class="main-content">
+        <!-- 统计卡片 -->
+        <div class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">本月预估收益</div>
+                    <div class="stat-value">¥0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">激励剧集数</div>
+                    <div class="stat-value">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">累计更新集数</div>
+                    <div class="stat-value">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">累计激励收益</div>
+                    <div class="stat-value">¥0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label-row">
+                        <span>累计激励积分</span>
+                        <span style="cursor:pointer;color:#9499a0;font-size:12px;" onclick="showPointsModal()">?</span>
+                    </div>
+                    <div class="stat-value">0</div>
+                    <div class="stat-compare"><a href="https://updream.bilibili.com/" target="_blank" class="stat-link">AI创作助手updream</a></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主卡片 - 空态 -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">我的合集收益</h2>
+            </div>
+
+            <div class="empty-state" style="padding: 40px 16px;">
+                <div style="font-size: 40px; margin-bottom: 8px;">💰</div>
+                <div style="font-size: 15px; font-weight: 600; color: #18191c; margin-bottom: 4px;">暂无签约收益</div>
+                <div style="font-size: 12px; color: #9499a0; margin-bottom: 16px; max-width: 360px;">
+                    完成合集签约后，即可获得平台激励收益。<br>
+                    了解签约收益详情，开启你的创作变现之旅。
+                </div>
+                <button class="btn" style="padding: 8px 24px; background: #00A1D6; color: white; border: none; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer;">签约收益</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- 遇到问题浮标 -->
+    <div class="help-float">
+        <div class="help-float-btn">
+            <span class="help-float-icon">?</span>
+            <span class="help-float-text">遇到问题</span>
+        </div>
+        <div class="help-float-menu">
+            <a href="#" class="help-float-item">
+                <div class="help-float-item-icon">📝</div>
+                <div class="help-float-item-body">
+                    <div class="help-float-item-title">问题反馈</div>
+                    <div class="help-float-item-desc">期待您的反馈与建议</div>
+                </div>
+                <div class="help-float-item-arrow">›</div>
+            </a>
+            <a href="#" class="help-float-item">
+                <div class="help-float-item-icon">📖</div>
+                <div class="help-float-item-body">
+                    <div class="help-float-item-title">帮助中心</div>
+                    <div class="help-float-item-desc">进入帮助中心查找问题</div>
+                </div>
+                <div class="help-float-item-arrow">›</div>
+            </a>
+            <a href="#" class="help-float-item">
+                <div class="help-float-item-icon">🎧</div>
+                <div class="help-float-item-body">
+                    <div class="help-float-item-title">人工客服</div>
+                    <div class="help-float-item-desc">咨询人工智能姬</div>
+                </div>
+                <div class="help-float-item-arrow">›</div>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function showPointsModal() {
+            alert('累计激励积分说明');
+        }
+    </script>
+</body>
+</html>

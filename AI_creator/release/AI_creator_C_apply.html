@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI创作者后台 - 首页</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+            background: #f5f6fa;
+            min-height: 100vh;
+        }
+        
+        /* 顶部导航 - B站风格 */
+        .header {
+            background: #fff;
+            padding: 0 20px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e3e5e7;
+        }
+        .logo { 
+            font-size: 18px; 
+            font-weight: 600; 
+            color: #18191c;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo img {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+        }
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+        .header-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #61666d;
+            font-size: 14px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .header-nav-item:hover {
+            color: #00a1d6;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+        .nav-link {
+            font-size: 14px;
+            color: #61666d;
+            text-decoration: none;
+        }
+        .nav-link:hover {
+            color: #00a1d6;
+        }
+        .header-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9499a0;
+            font-size: 20px;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+        .header-icon:hover {
+            background: #f1f2f3;
+            color: #00a1d6;
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .avatar {
+            width: 36px; 
+            height: 36px;
+            border-radius: 50%;
+            background: #fff;
+            border: 1px solid #e3e5e7;
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            overflow: hidden;
+        }
+        .avatar img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+        .username {
+            font-size: 14px;
+            color: #18191c;
+        }
+        
+        /* 布局容器 */
+        .layout-container {
+            display: flex;
+            padding-top: 56px;
+            min-height: 100vh;
+        }
+        
+        /* 左侧边栏 - B站风格 */
+        .sidebar {
+            width: 200px;
+            background: #fff;
+            border-right: 1px solid #e3e5e7;
+            position: fixed;
+            left: 0;
+            top: 64px;
+            bottom: 0;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+        
+        /* 投稿按钮 */
+        .publish-btn-wrapper {
+            padding: 0 16px 20px;
+        }
+        .publish-btn {
+            width: 100%;
+            padding: 12px 20px;
+            background: #00a1d6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        .publish-btn:hover {
+            background: #008fc1;
+        }
+        
+        /* 菜单 */
+        .menu {
+            list-style: none;
+            padding: 0;
+        }
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: #61666d;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 2px 8px;
+            border-radius: 6px;
+        }
+        .menu-item:hover {
+            background: #f1f2f3;
+            color: #18191c;
+        }
+        .menu-item.active {
+            background: #e8f6fc;
+            color: #00a1d6;
+            font-weight: 500;
+        }
+        .menu-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        
+        /* 主内容区 */
+        .main-content {
+            flex: 1;
+            margin-left: 200px;
+            padding: 24px;
+            background: #f1f2f3;
+            min-height: calc(100vh - 64px);
+        }
+        
+        /* 统计卡片 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .stat-label {
+            font-size: 13px;
+            color: #9499a0;
+            margin-bottom: 8px;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: 600;
+            color: #18191c;
+            margin-bottom: 4px;
+        }
+        .stat-change {
+            font-size: 12px;
+            color: #52c41a;
+        }
+        .stat-value.blue {
+            color: #00a1d6;
+        }
+        .stat-subtext {
+            font-size: 12px;
+            color: #52c41a;
+        }
+        
+        /* 主卡片 */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #18191c;
+            margin-bottom: 20px;
+        }
+        .card-title-sub {
+            font-size: 13px;
+            font-weight: normal;
+            color: #9499a0;
+            margin-top: 8px;
+            margin-left: 0;
+        }
+        
+        /* 筛选区域 */
+        .filter-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        /* 筛选标签 */
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 8px 16px;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            color: #61666d;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .tab-btn:hover {
+            background: #f1f2f3;
+            color: #18191c;
+        }
+        .tab-btn.active {
+            background: white;
+            color: #00a1d6;
+        }
+        
+        /* 搜索框 */
+        .search-box {
+            flex: 1;
+            max-width: 300px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 8px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #999;
+        }
+        .search-box input::placeholder {
+            color: #bbb;
+        }
+        .search-box input:focus {
+            outline: none;
+            border-color: #00b5e5;
+        }
+        
+        /* 稿件列表 */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+        }
+        .video-card {
+            border: 1px solid #e3e5e7;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            background: white;
+        }
+        .video-card:hover {
+            border-color: #00a1d6;
+            box-shadow: 0 4px 12px rgba(0,161,214,0.1);
+        }
+        .video-card.selected {
+            border-color: #00a1d6;
+            box-shadow: 0 0 0 2px rgba(0,161,214,0.2);
+        }
+        .video-card.selected::before {
+            content: "";
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 20px;
+            height: 20px;
+            background: #00a1d6;
+            border-radius: 50%;
+            z-index: 2;
+        }
+        .video-card.selected::after {
+            content: "✓";
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 20px;
+            height: 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            z-index: 3;
+        }
+        .video-cover {
+            width: 100%;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            position: relative;
+        }
+        .video-cover.purple {
+            background: #e3e5e7;
+        }
+        .video-cover.pink {
+            background: #e3e5e7;
+        }
+        .video-cover.blue {
+            background: #e3e5e7;
+        }
+        .video-cover.yellow {
+            background: #e3e5e7;
+        }
+        .video-cover.cyan {
+            background: #e3e5e7;
+        }
+        .video-cover.orange {
+            background: #e3e5e7;
+        }
+        .video-info {
+            padding: 12px;
+        }
+        .video-title {
+            font-size: 13px;
+            color: #18191c;
+            margin-bottom: 8px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 36px;
+        }
+        .video-stats {
+            display: flex;
+            gap: 12px;
+            font-size: 12px;
+            color: #9499a0;
+            margin-bottom: 8px;
+        }
+        .video-stat {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .video-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+        }
+        .status-eligible {
+            background: #e8f6fc;
+            color: #00a1d6;
+        }
+        .video-card.disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        .video-card.disabled:hover {
+            border-color: #e3e5e7;
+            box-shadow: none;
+        }
+        .status-applied {
+            background: #f1f2f3;
+            color: #9499a0;
+        }
+        
+        /* 合作方式标签 */
+        .coop-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            margin-top: 6px;
+        }
+        .coop-type.first {
+            background: #fff7e6;
+            color: #fa8c16;
+        }
+        .coop-type.exclusive {
+            background: #e8f6fc;
+            color: #00a1d6;
+        }
+        .coop-type.non-exclusive {
+            background: #f1f2f3;
+            color: #61666d;
+        }
+        
+        /* 弹窗样式 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.show {
+            display: flex;
+        }
+        .modal-container {
+            background: white;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 480px;
+            padding: 32px;
+            position: relative;
+            animation: modalIn 0.3s ease;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #999;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-close:hover {
+            color: #333;
+        }
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 24px;
+        }
+        .video-preview {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        .video-preview-thumb {
+            width: 120px;
+            height: 68px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            flex-shrink: 0;
+        }
+        .video-preview-info {
+            flex: 1;
+        }
+        .video-preview-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .coop-options {
+            margin-bottom: 24px;
+        }
+        .coop-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 12px;
+        }
+        .coop-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        .coop-btn {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        .coop-btn:hover {
+            border-color: #00b5e5;
+            color: #00b5e5;
+        }
+        .coop-btn.selected {
+            border-color: #00b5e5;
+            background: #e6f7ff;
+            color: #00b5e5;
+            font-weight: 500;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+        }
+        .modal-btn {
+            flex: 1;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        .modal-btn-secondary {
+            background: #f5f5f5;
+            color: #666;
+        }
+        .modal-btn-secondary:hover {
+            background: #e8e8e8;
+        }
+        .modal-btn-primary {
+            background: #00b5e5;
+            color: white;
+        }
+        .modal-btn-primary:hover {
+            background: #00a1d6;
+        }
+        .modal-btn-primary:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        /* 底部操作栏 */
+        .bottom-bar {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 99;
+        }
+        .btn-primary {
+            padding: 12px 40px;
+            background: #00b5e5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-primary:hover {
+            background: #00a1d6;
+        }
+        
+        @media (max-width: 1400px) {
+            .video-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+        @media (max-width: 1200px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .video-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 900px) {
+            .video-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main-content { margin-left: 0; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .video-grid { grid-template-columns: 1fr; }
+        }
+        
+        /* 排序按钮 */
+        .sort-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .sort-btn {
+            padding: 6px 12px;
+            border: 1px solid #e0e0e0;
+            background: white;
+            font-size: 13px;
+            color: #666;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        .sort-btn:hover {
+            border-color: #00b5e5;
+            color: #00b5e5;
+        }
+        
+        /* 已申请列表样式 */
+        .applied-list {
+            display: none;
+        }
+        .applied-list.show {
+            display: block;
+        }
+        .applied-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+        }
+        .applied-table th {
+            background: #f1f2f3;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 500;
+            color: #9499a0;
+            font-size: 13px;
+            border-bottom: 1px solid #e3e5e7;
+        }
+        .applied-table td {
+            padding: 16px;
+            border-bottom: 1px solid #f1f2f3;
+            font-size: 13px;
+            color: #18191c;
+        }
+        .applied-table tr:hover {
+            background: #f6f7f8;
+        }
+        .applied-table tr.has-videos:hover {
+            background: white;
+        }
+        .collection-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .collection-thumb-small {
+            width: 60px;
+            height: 34px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .collection-title-small {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 4px;
+        }
+        .collection-meta {
+            font-size: 12px;
+            color: #999;
+        }
+        .status-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            background: transparent;
+        }
+        .status-tag::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+        .status-pending { 
+            color: #fa8c16;
+        }
+        .status-pending::before {
+            background: #fa8c16;
+        }
+        .status-approved { 
+            color: #52c41a;
+        }
+        .status-approved::before {
+            background: #52c41a;
+        }
+        .status-rejected { 
+            color: #ff4d4f;
+        }
+        .status-rejected::before {
+            background: #ff4d4f;
+        }
+        .status-mixed {
+            color: #fa8c16;
+        }
+        .status-mixed::before {
+            background: #fa8c16;
+        }
+        .reject-reason {
+            max-width: 200px;
+            color: #ff4d4f;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        /* 展开行样式 */
+        .video-expand-row {
+            display: none;
+            background: #fafafa;
+        }
+        .video-expand-row.show {
+            display: table-row;
+        }
+        .video-expand-cell {
+            padding: 0 !important;
+        }
+        .video-list {
+            padding: 12px 16px 16px 88px;
+        }
+        .video-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            gap: 16px;
+        }
+        .video-item:last-child {
+            border-bottom: none;
+        }
+        .video-item-thumb {
+            width: 80px;
+            height: 45px;
+            background: #e3e5e7;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .video-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .video-item-title {
+            font-size: 13px;
+            color: #18191c;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .video-item-bv {
+            font-size: 12px;
+            color: #9499a0;
+        }
+        .video-item-status {
+            width: 80px;
+            text-align: center;
+        }
+        .video-item-reason {
+            width: 150px;
+            font-size: 12px;
+            color: #ff4d4f;
+            line-height: 1.4;
+        }
+        .expand-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: #00a1d6;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .expand-btn:hover {
+            color: #008fc1;
+        }
+        .expand-icon {
+            transition: transform 0.2s;
+        }
+        .expand-btn.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+        .video-count {
+            color: #9499a0;
+            font-size: 12px;
+            margin-left: 4px;
+        }
+        .btn-small {
+            padding: 6px 14px;
+            font-size: 13px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+        .btn-edit {
+            background: #00b5e5;
+            color: white;
+        }
+        .btn-edit:hover {
+            background: #00a1d6;
+        }
+        .btn-reapply {
+            background: #ff4d4f;
+            color: white;
+        }
+        .btn-reapply:hover {
+            background: #ff7875;
+        }
+        .btn-view {
+            background: #f5f5f5;
+            color: #666;
+        }
+        .btn-view:hover {
+            background: #e8e8e8;
+        }
+        
+        /* 编辑弹窗 */
+        .edit-modal-container {
+            background: white;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 480px;
+            padding: 32px;
+            position: relative;
+        }
+        
+        /* 查看详情弹窗 */
+        .view-modal-container {
+            background: white;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 420px;
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+        .view-preview {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #f0f0f0;
+            margin-bottom: 20px;
+        }
+        .view-thumb {
+            width: 80px;
+            height: 45px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+        .view-info {
+            flex: 1;
+        }
+        .view-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+        .view-oid {
+            font-size: 13px;
+            color: #999;
+        }
+        .view-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #52c41a;
+            background: #f6ffed;
+            margin-top: 8px;
+        }
+        .view-details {
+            padding: 0 0 20px;
+        }
+        .view-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        .view-item:last-child {
+            border-bottom: none;
+        }
+        .view-label {
+            font-size: 14px;
+            color: #666;
+        }
+        .view-value {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+        }
+        .view-actions {
+            display: flex;
+            justify-content: center;
+            padding-top: 4px;
+        }
+        .view-btn {
+            padding: 10px 40px;
+            background: #f5f5f5;
+            color: #666;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .view-btn:hover {
+            background: #e8e8e8;
+        }
+        .toast {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: #00b5e5;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        /* ===== 签约规则引导页 ===== */
+        .contract-guide {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        .contract-guide.show {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .guide-header {
+            text-align: center;
+            padding: 32px 0 24px;
+        }
+        .guide-header h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #18191c;
+            margin-bottom: 8px;
+        }
+        .guide-header p {
+            font-size: 14px;
+            color: #9499a0;
+        }
+        .guide-section {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+        .guide-section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #18191c;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .guide-section-title .icon {
+            width: 28px;
+            height: 28px;
+            background: #e8f6fc;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        .guide-desc {
+            font-size: 14px;
+            color: #61666d;
+            line-height: 1.8;
+        }
+        .guide-desc p {
+            margin-bottom: 8px;
+        }
+        .guide-desc ul {
+            margin: 0;
+            padding-left: 20px;
+            color: #61666d;
+        }
+        .guide-desc ul li {
+            margin-bottom: 6px;
+            line-height: 1.7;
+        }
+        .guide-desc .highlight {
+            color: #00a1d6;
+            font-weight: 500;
+        }
+        /* 流程步骤 */
+        .flow-steps {
+            display: flex;
+            gap: 12px;
+            padding: 8px 0;
+        }
+        .flow-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        .flow-step::after {
+            content: "";
+            position: absolute;
+            top: 20px;
+            right: -12px;
+            width: 12px;
+            height: 2px;
+            background: #e3e5e7;
+        }
+        .flow-step:last-child::after {
+            display: none;
+        }
+        .flow-step-num {
+            width: 40px;
+            height: 40px;
+            background: #e8f6fc;
+            color: #00a1d6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0 auto 10px;
+        }
+        .flow-step-title {
+            font-size: 13px;
+            font-weight: 500;
+            color: #18191c;
+            margin-bottom: 4px;
+        }
+        .flow-step-desc {
+            font-size: 12px;
+            color: #9499a0;
+            line-height: 1.4;
+        }
+        /* 我知道了按钮 */
+        .guide-action {
+            text-align: center;
+            padding: 24px 0 8px;
+        }
+        .btn-know {
+            padding: 12px 48px;
+            background: #00a1d6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-know:hover {
+            background: #008fc1;
+        }
+        /* 签约状态标签 */
+        .status-contract {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .status-contract-unsigned {
+            background: #f1f2f3;
+            color: #9499a0;
+        }
+        .status-contract-eligible {
+            background: #e8f6fc;
+            color: #00a1d6;
+        }
+        .status-contract-eval {
+            background: #fff7e6;
+            color: #fa8c16;
+        }
+        .status-contract-signing {
+            background: #e6f7ff;
+            color: #1890ff;
+        }
+        .status-contract-signed {
+            background: #f6ffed;
+            color: #52c41a;
+        }
+        .status-contract-terminated {
+            background: #fff1f0;
+            color: #ff4d4f;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="logo">
+            <img src="images/biliicon.png" alt="logo" style="width: 24px; height: 24px; border-radius: 6px;">
+            <span>AI动画创作中心</span>
+        </div>
+        <div class="user-info">
+            <nav class="nav-links">
+                <a href="#" class="nav-link">帮助中心</a>
+                <a href="#" class="nav-link">创作公约</a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">
+                    <img src="images/biliicon.png" alt="avatar">
+                </div>
+                <span class="username">garbtest001</span>
+            </div>
+        </div>
+    </header>
+    
+    <!-- 布局容器 -->
+    <div class="layout-container">
+        <!-- 左侧边栏 -->
+        <aside class="sidebar">
+            <!-- 发布作品按钮 -->
+            <div class="publish-btn-wrapper">
+                <button class="publish-btn" onclick="window.open('https://member.bilibili.com/platform/upload/video/frame', '_blank')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    发布作品
+                </button>
+            </div>
+            
+            <!-- 菜单 -->
+            <ul class="menu">
+                <li class="menu-item active" onclick="window.location.href='AI_creator_C_apply.html'">
+                    <span class="menu-icon">🏠</span>
+                    <span>首页</span>
+                </li>
+                
+                <li class="menu-item" onclick="window.location.href='AI_creator_C_list.html'">
+                    <span class="menu-icon">📊</span>
+                    <span>数据中心</span>
+                </li>
+                
+                <li class="menu-item" onclick="window.location.href='AI_creator_settlement.html'">
+                    <span class="menu-icon">💰</span>
+                    <span>结算中心（本期不做）</span>
+                </li>
+                
+                <li class="menu-item" onclick="window.location.href='AI_creator_account.html'">
+                    <span class="menu-icon">⚙️</span>
+                    <span>账号管理（本期不做）</span>
+                </li>
+            </ul>
+        </aside>
+        
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 主卡片 -->
+            <div class="card">
+                <h2 class="card-title">
+                    选择剧集（合集）加入激励计划
+                    <div class="card-title-sub" style="display: block; margin-top: 8px; margin-left: 0;">激励剧集的准入门槛：创建合集，且合集下时长 ≥ 3分钟的稿件。温馨提示：集数≥3集才能解锁提现喔～</div>
+                </h2>
+                
+                <div class="filter-row">
+                    <div class="filter-tabs">
+                        <button class="tab-btn active" onclick="switchTab('all')">全部(18)</button>
+                        <button class="tab-btn" onclick="switchTab('contract')">签约管理</button>
+                    </div>
+                </div>
+                
+                <!-- 稿件列表 - 卡片视图（所有剧集） -->
+                <div class="video-grid" id="videoGrid">
+                    <div class="video-card" data-id="1" onclick="openCoopModal(this)">
+                        <div class="video-cover purple">🎬</div>
+                        <div class="video-info">
+                            <div class="video-title">AI动画：未来都市的黎明，赛博朋克风格短片</div>
+                            <div class="video-stats">
+                                <span class="video-stat">▶ 12.5万</span>
+                                <span class="video-stat">💬 856</span>
+                                <span class="video-stat">📝 328</span>
+                            </div>
+                            <span class="video-status status-eligible">可申请</span>
+                            <span class="coop-type" id="coop-1" style="display:none;"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-id="2" onclick="openCoopModal(this)">
+                        <div class="video-cover pink">🎨</div>
+                        <div class="video-info">
+                            <div class="video-title">治愈系AI动画：小猫的奇幻冒险</div>
+                            <div class="video-stats">
+                                <span class="video-stat">▶ 8.3万</span>
+                                <span class="video-stat">💬 624</span>
+                                <span class="video-stat">📝 215</span>
+                            </div>
+                            <span class="video-status status-eligible">可申请</span>
+                            <span class="coop-type" id="coop-2" style="display:none;"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card disabled" data-id="3">
+                        <div class="video-cover blue">🌊</div>
+                        <div class="video-info">
+                            <div class="video-title">古风AI动画：江湖侠客行，水墨风格</div>
+                            <div class="video-stats">
+                                <span class="video-stat">▶ 25.6万</span>
+                                <span class="video-stat">💬 2,356</span>
+                                <span class="video-stat">📝 891</span>
+                            </div>
+                            <span class="video-status status-applied">已申请</span>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-id="4" onclick="openCoopModal(this)">
+                        <div class="video-cover yellow">🌸</div>
+                        <div class="video-info">
+                            <div class="video-title">科幻AI动画：星际穿越之旅</div>
+                            <div class="video-stats">
+                                <span class="video-stat">▶ 6.8万</span>
+                                <span class="video-stat">💬 428</span>
+                                <span class="video-stat">📝 156</span>
+                            </div>
+                            <span class="video-status status-eligible">可申请</span>
+                            <span class="coop-type" id="coop-4" style="display:none;"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-id="5" onclick="openCoopModal(this)">
+                        <div class="video-cover cyan">🌙</div>
+                        <div class="video-info">
+                            <div class="video-title">AI动画：梦境中的童话世界</div>
+                            <div class="video-stats">
+                                <span class="video-stat">▶ 3.2万</span>
+                                <span class="video-stat">💬 198</span>
+                                <span class="video-stat">📝 67</span>
+                            </div>
+                            <span class="video-status status-eligible">可申请</span>
+                            <span class="coop-type" id="coop-5" style="display:none;"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-id="6" onclick="openCoopModal(this)">
+                        <div class="video-cover orange">🍂</div>
+                        <div class="video-info">
+                            <div class="video-title">秋意浓：AI生成的唯美风景短片</div>
+                            <div class="video-stats">
+                                <span class="video-stat">▶ 15.2万</span>
+                                <span class="video-stat">💬 1,128</span>
+                                <span class="video-stat">📝 456</span>
+                            </div>
+                            <span class="video-status status-eligible">可申请</span>
+                            <span class="coop-type" id="coop-6" style="display:none;"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card disabled" data-id="7">
+                        <div class="video-cover purple">🚀</div>
+                        <div class="video-info">
+                            <div class="video-title">赛博朋克：霓虹都市</div>
+                            <div class="video-stats">
+                                <span class="video-stat">▶ 9.8万</span>
+                                <span class="video-stat">💬 532</span>
+                                <span class="video-stat">📝 189</span>
+                            </div>
+                            <span class="video-status status-applied">已申请</span>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-id="8" onclick="openCoopModal(this)">
+                        <div class="video-cover pink">🐱</div>
+                        <div class="video-info">
+                            <div class="video-title">萌宠日常：小猫的一天</div>
+                            <div class="video-stats">
+                                <span class="video-stat">▶ 11.2万</span>
+                                <span class="video-stat">💬 745</span>
+                                <span class="video-stat">📝 298</span>
+                            </div>
+                            <span class="video-status status-eligible">可申请</span>
+                            <span class="coop-type" id="coop-8" style="display:none;"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-id="9" onclick="openCoopModal(this)">
+                        <div class="video-cover blue">⚔️</div>
+                        <div class="video-info">
+                            <div class="video-title">水墨江湖：剑客行</div>
+                            <div class="video-stats">
+                                <span class="video-stat">▶ 18.5万</span>
+                                <span class="video-stat">💬 1,234</span>
+                                <span class="video-stat">📝 567</span>
+                            </div>
+                            <span class="video-status status-eligible">可申请</span>
+                            <span class="coop-type" id="coop-9" style="display:none;"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-id="10" onclick="openCoopModal(this)">
+                        <div class="video-cover yellow">🚀</div>
+                        <div class="video-info">
+                            <div class="video-title">星际探险：未知星球</div>
+                            <div class="video-stats">
+                                <span class="video-stat">▶ 7.9万</span>
+                                <span class="video-stat">💬 445</span>
+                                <span class="video-stat">📝 178</span>
+                            </div>
+                            <span class="video-status status-eligible">可申请</span>
+                            <span class="coop-type" id="coop-10" style="display:none;"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card disabled" data-id="11">
+                        <div class="video-cover cyan">🦌</div>
+                        <div class="video-info">
+                            <div class="video-title">治愈系：森林小动物</div>
+                            <div class="video-stats">
+                                <span class="video-stat">▶ 5.6万</span>
+                                <span class="video-stat">💬 312</span>
+                                <span class="video-stat">📝 98</span>
+                            </div>
+                            <span class="video-status status-applied">已申请</span>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-id="12" onclick="openCoopModal(this)">
+                        <div class="video-cover orange">⏰</div>
+                        <div class="video-info">
+                            <div class="video-title">科幻短剧：时间旅行者</div>
+                            <div class="video-stats">
+                                <span class="video-stat">▶ 14.3万</span>
+                                <span class="video-stat">💬 876</span>
+                                <span class="video-stat">📝 432</span>
+                            </div>
+                            <span class="video-status status-eligible">可申请</span>
+                            <span class="coop-type" id="coop-12" style="display:none;"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-id="13" onclick="openCoopModal(this)">
+                        <div class="video-cover purple">🍜</div>
+                        <div class="video-info">
+                            <div class="video-title">美食动画：料理之道</div>
+                            <div class="video-stats">
+                                <span class="video-stat">▶ 10.1万</span>
+                                <span class="video-stat">💬 654</span>
+                                <span class="video-stat">📝 287</span>
+                            </div>
+                            <span class="video-status status-eligible">可申请</span>
+                            <span class="coop-type" id="coop-13" style="display:none;"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-id="14" onclick="openCoopModal(this)">
+                        <div class="video-cover pink">🔍</div>
+                        <div class="video-info">
+                            <div class="video-title">悬疑推理：午夜谜案</div>
+                            <div class="video-stats">
+                                <span class="video-stat">▶ 13.7万</span>
+                                <span class="video-stat">💬 923</span>
+                                <span class="video-stat">📝 456</span>
+                            </div>
+                            <span class="video-status status-eligible">可申请</span>
+                            <span class="coop-type" id="coop-14" style="display:none;"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card disabled" data-id="15">
+                        <div class="video-cover blue">🔮</div>
+                        <div class="video-info">
+                            <div class="video-title">奇幻冒险：魔法学院</div>
+                            <div class="video-stats">
+                                <span class="video-stat">▶ 22.1万</span>
+                                <span class="video-stat">💬 1,567</span>
+                                <span class="video-stat">📝 789</span>
+                            </div>
+                            <span class="video-status status-applied">已申请</span>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-id="16" onclick="openCoopModal(this)">
+                        <div class="video-cover yellow">🏀</div>
+                        <div class="video-info">
+                            <div class="video-title">运动竞技：热血篮球</div>
+                            <div class="video-stats">
+                                <span class="video-stat">▶ 16.8万</span>
+                                <span class="video-stat">💬 1,123</span>
+                                <span class="video-stat">📝 534</span>
+                            </div>
+                            <span class="video-status status-eligible">可申请</span>
+                            <span class="coop-type" id="coop-16" style="display:none;"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-id="17" onclick="openCoopModal(this)">
+                        <div class="video-cover cyan">🎵</div>
+                        <div class="video-info">
+                            <div class="video-title">音乐MV：节奏狂想曲</div>
+                            <div class="video-stats">
+                                <span class="video-stat">▶ 19.5万</span>
+                                <span class="video-stat">💬 1,432</span>
+                                <span class="video-stat">📝 678</span>
+                            </div>
+                            <span class="video-status status-eligible">可申请</span>
+                            <span class="coop-type" id="coop-17" style="display:none;"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-id="18" onclick="openCoopModal(this)">
+                        <div class="video-cover orange">🌋</div>
+                        <div class="video-info">
+                            <div class="video-title">自然奇观：火山探险</div>
+                            <div class="video-stats">
+                                <span class="video-stat">▶ 8.7万</span>
+                                <span class="video-stat">💬 423</span>
+                                <span class="video-stat">📝 156</span>
+                            </div>
+                            <span class="video-status status-eligible">可申请</span>
+                            <span class="coop-type" id="coop-18" style="display:none;"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 签约规则引导页 -->
+                <div class="contract-guide" id="contractGuide">
+                    <div class="guide-header">
+                        <h3>🎯 成为UP签约导演</h3>
+                        <p>签约后即可享受激励收益，开启你的创作变现之旅</p>
+                    </div>
+                    
+                    <div class="guide-section">
+                        <div class="guide-section-title">
+                            <span class="icon">📋</span>
+                            <span>签约说明</span>
+                        </div>
+                        <div class="guide-desc">
+                            <p>UP签约导演激励计划面向AI动画创作者开放，只要你满足以下条件即可申请签约：</p>
+                            <ul>
+                                <li>创建<span class="highlight">合集</span>，且合集下包含至少<span class="highlight">3集</span>稿件</li>
+                                <li>单集稿件时长需<span class="highlight">≥ 3分钟</span></li>
+                                <li>作品需为AI生成或AI辅助创作的动画内容</li>
+                                <li>内容符合平台创作公约，无违规记录</li>
+                            </ul>
+                            <p style="margin-top: 12px;">签约成功后，你的剧集将根据播放量、互动量等数据获得<span class="highlight">激励收益</span>。收益数据可在「收益看板」中查看，账单明细在「账单明细」中查询。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="guide-section">
+                        <div class="guide-section-title">
+                            <span class="icon">🔄</span>
+                            <span>签约流程</span>
+                        </div>
+                        <div class="flow-steps">
+                            <div class="flow-step">
+                                <div class="flow-step-num">1</div>
+                                <div class="flow-step-title">选择剧集</div>
+                                <div class="flow-step-desc">在「全部」Tab中选择符合条件的合集</div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="flow-step-num">2</div>
+                                <div class="flow-step-title">提交申请</div>
+                                <div class="flow-step-desc">填写合作方式与更新状态</div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="flow-step-num">3</div>
+                                <div class="flow-step-title">线上签约</div>
+                                <div class="flow-step-desc">实名认证、合同预览、电子签名</div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="flow-step-num">4</div>
+                                <div class="flow-step-title">平台审核</div>
+                                <div class="flow-step-desc">平台对剧集质量进行审核评估</div>
+                            </div>
+                            <div class="flow-step">
+                                <div class="flow-step-num">5</div>
+                                <div class="flow-step-title">签约成功</div>
+                                <div class="flow-step-desc">审核通过，开始获得激励收益</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="guide-action">
+                        <button class="btn-know" onclick="dismissContractGuide()">我知道了</button>
+                    </div>
+                </div>
+                
+                <!-- 签约管理列表 -->
+                <div class="applied-list" id="appliedList">
+                    <table class="applied-table">
+                        <thead>
+                            <tr>
+                                <th>剧集信息</th>
+                                <th>合作方式</th>
+                                <th>更新状态</th>
+                                <th>申请日期</th>
+                                <th>剧集状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appliedTableBody">
+                            <!-- 动态填充 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- 底部占位 -->
+            <div style="height: 80px;"></div>
+        </main>
+    </div>
+    
+    <!-- 合作方式选择弹窗 -->
+    <div class="modal-overlay" id="coopModal">
+        <div class="modal-container">
+            <button class="modal-close" onclick="closeCoopModal()">×</button>
+            <h3 class="modal-title">选择合作方式</h3>
+            
+            <div class="video-preview" id="modalPreview">
+                <div class="video-preview-thumb purple" id="modalThumb">🎬</div>
+                <div class="video-preview-info">
+                    <div class="video-preview-title" id="modalTitle"></div>
+                </div>
+            </div>
+            
+            <div class="coop-options">
+                <div class="coop-label">合作方式 <span style="color: #999; font-size: 12px; font-weight: normal;">（单剧集只能选择一次合作方式，不支持修改哦～）</span></div>
+                <div class="coop-buttons" id="coopTypeButtons">
+                    <button class="coop-btn" data-value="exclusive" onclick="selectCoopType('exclusive', '独家', this)">独家</button>
+                    <button class="coop-btn" data-value="first30" onclick="selectCoopType('first30', '首发30天', this)">首发30天</button>
+                    <button class="coop-btn" data-value="non-exclusive" onclick="selectCoopType('non-exclusive', '非独家', this)">非独家</button>
+                </div>
+            </div>
+            
+            <div class="coop-options">
+                <div class="coop-label">更新状态</div>
+                <div class="coop-buttons" id="updateStatusButtons">
+                    <button class="coop-btn" data-value="ongoing" onclick="selectUpdateStatus('ongoing', '连载中', this)">连载中</button>
+                    <button class="coop-btn" data-value="completed" onclick="selectUpdateStatus('completed', '已完结', this)">已完结</button>
+                </div>
+            </div>
+            
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-secondary" onclick="closeCoopModal()">取消</button>
+                <button class="modal-btn modal-btn-primary" id="confirmBtn" onclick="confirmCoopType()" disabled>确认</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 查看已通过详情弹窗 -->
+    <div class="modal-overlay" id="viewModal">
+        <div class="view-modal-container">
+            <button class="modal-close" onclick="closeViewModal()">×</button>
+            
+            <div class="view-preview">
+                <div class="view-thumb" id="viewThumb">🎬</div>
+                <div class="view-info">
+                    <div class="view-title" id="viewTitle"></div>
+                    <div class="view-oid" id="viewOid"></div>
+                    <div class="view-status-badge">✓ 已通过</div>
+                </div>
+            </div>
+            
+            <div class="view-details">
+                <div class="view-item">
+                    <span class="view-label">合作方式</span>
+                    <span class="view-value" id="viewCoopType"></span>
+                </div>
+                <div class="view-item">
+                    <span class="view-label">更新状态</span>
+                    <span class="view-value" id="viewUpdateStatus"></span>
+                </div>
+                <div class="view-item">
+                    <span class="view-label">申请日期</span>
+                    <span class="view-value" id="viewApplyDate"></span>
+                </div>
+            </div>
+            
+            <div class="view-actions">
+                <button class="view-btn" onclick="closeViewModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 查看稿件弹窗 -->
+    <div class="modal-overlay" id="videosModal">
+        <div class="videos-modal-container" style="background: white; border-radius: 16px; width: 100%; max-width: 600px; padding: 32px; position: relative; max-height: 80vh; overflow-y: auto;">
+            <button class="modal-close" onclick="closeVideosModal()">×</button>
+            <h3 class="modal-title">稿件列表</h3>
+            <div class="videos-list" id="videosListContent" style="margin-top: 20px;">
+                <!-- 动态填充 -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- 底部操作栏 -->
+    <div class="bottom-bar">
+        <button class="btn-primary" onclick="submit()">提交申请</button>
+    </div>
+    
+    <script>
+        let selectedVideos = {};
+        let currentVideoId = null;
+        let currentCoopType = null;
+        let currentCoopName = null;
+        let currentUpdateStatus = null;
+        let currentUpdateStatusName = null;
+        let sortDesc = true; // true = 降序(最新在前), false = 升序
+        
+        // 已申请列表数据
+// 已申请列表数据 - 支持稿件维度审核状态
+        const appliedData = [
+            {
+                id: 'app1',
+                title: '未来都市科幻系列',
+                thumb: '#e3e5e7',
+                emoji: '🎬',
+                oid: '123456789',
+                coopType: '独家',
+                updateStatus: '连载中',
+                applyDate: '2026-03-20',
+                status: 'mixed',
+                videos: [
+                    { title: '第一集：黎明前的黑暗', bv: 'BV1xx411c7mD', status: 'approved', rejectReason: '' },
+                    { title: '第二集：城市觉醒', bv: 'BV1xx411c7mE', status: 'approved', rejectReason: '' },
+                    { title: '第三集：新的开始', bv: 'BV1xx411c7mF', status: 'pending', rejectReason: '' }
+                ]
+            },
+            {
+                id: 'app2',
+                title: '治愈系小猫系列',
+                thumb: '#e3e5e7',
+                emoji: '🎨',
+                oid: '987654321',
+                coopType: '首发30天',
+                updateStatus: '连载中',
+                applyDate: '2026-03-18',
+                status: 'approved',
+                videos: [
+                    { title: '第一集：遇见小猫', bv: 'BV2yy411c7mD', status: 'approved', rejectReason: '' },
+                    { title: '第二集：奇幻森林', bv: 'BV2yy411c7mE', status: 'approved', rejectReason: '' },
+                    { title: '第三集：回家的路', bv: 'BV2yy411c7mF', status: 'approved', rejectReason: '' }
+                ]
+            },
+            {
+                id: 'app3',
+                title: '古风武侠系列',
+                thumb: '#e3e5e7',
+                emoji: '🌊',
+                oid: '456789123',
+                coopType: '非独家',
+                updateStatus: '已完结',
+                applyDate: '2026-03-15',
+                status: 'rejected',
+                videos: [
+                    { title: '第一集：初入江湖', bv: 'BV3zz411c7mD', status: 'rejected', rejectReason: '制作粗糙，画面质量不符合激励计划要求' },
+                    { title: '第二集：剑意初成', bv: 'BV3zz411c7mE', status: 'rejected', rejectReason: '制作粗糙，画面质量不符合激励计划要求' },
+                    { title: '第三集：侠义心肠', bv: 'BV3zz411c7mF', status: 'rejected', rejectReason: '制作粗糙，画面质量不符合激励计划要求' }
+                ]
+            },
+            {
+                id: 'app4',
+                title: 'AI动画：梦境中的童话世界',
+                thumb: '#e3e5e7',
+                emoji: '🌙',
+                oid: '789123456',
+                coopType: '独家',
+                updateStatus: '连载中',
+                applyDate: '2026-03-10',
+                status: 'mixed',
+                videos: [
+                    { title: '第一集：梦境入口', bv: 'BV4aa411c7mD', status: 'approved', rejectReason: '' },
+                    { title: '第二集：魔法城堡', bv: 'BV4aa411c7mE', status: 'rejected', rejectReason: '叙事逻辑存在硬伤，剧情推进不自然' },
+                    { title: '第三集：公主与龙', bv: 'BV4aa411c7mF', status: 'pending', rejectReason: '' }
+                ]
+            }
+        ];
+        let currentEditId = null;
+        let isReapply = false;
+
+        // 切换标签
+        function switchTab(tab) {
+            const allBtn = document.querySelectorAll('.tab-btn')[0];
+            const contractBtn = document.querySelectorAll('.tab-btn')[1];
+            const videoGrid = document.getElementById('videoGrid');
+            const contractGuide = document.getElementById('contractGuide');
+            const appliedList = document.getElementById('appliedList');
+            const bottomBar = document.querySelector('.bottom-bar');
+
+            if (tab === 'all') {
+                allBtn.classList.add('active');
+                contractBtn.classList.remove('active');
+                videoGrid.style.display = 'grid';
+                contractGuide.classList.remove('show');
+                appliedList.classList.remove('show');
+                bottomBar.style.display = 'block';
+            } else {
+                allBtn.classList.remove('active');
+                contractBtn.classList.add('active');
+                videoGrid.style.display = 'none';
+                bottomBar.style.display = 'none';
+                
+                // 首次进入签约管理，展示规则引导页
+                const hasSeenGuide = localStorage.getItem('contractGuideSeen');
+                if (!hasSeenGuide) {
+                    contractGuide.classList.add('show');
+                    appliedList.classList.remove('show');
+                } else {
+                    contractGuide.classList.remove('show');
+                    appliedList.classList.add('show');
+                    renderAppliedList();
+                }
+            }
+        }
+        
+        // 关闭签约规则引导页
+        function dismissContractGuide() {
+            localStorage.setItem('contractGuideSeen', 'true');
+            document.getElementById('contractGuide').classList.remove('show');
+            document.getElementById('appliedList').classList.add('show');
+            renderAppliedList();
+        }
+
+        // 渲染已申请列表
+        function renderAppliedList() {
+            const tbody = document.getElementById('appliedTableBody');
+            tbody.innerHTML = appliedData.map(item => {
+                // C端优先级：部分已驳回 > 部分待审核 > 部分已通过
+                const collectionStatus = calculateCollectionStatus_C(item.videos);
+                const status = collectionStatus;
+                
+                // 只保留查看稿件按钮
+                let actionBtn = `<button class="btn-small btn-view" onclick="showVideosModal('${item.id}')">查看稿件</button>`;
+
+                return `
+                    <tr class="has-videos">
+                        <td>
+                            <div class="collection-info">
+                                <div class="collection-thumb-small" style="background: ${item.thumb}; color: white;">${item.emoji}</div>
+                                <div>
+                                    <div class="collection-title-small">${item.title}</div>
+                                    <div class="collection-meta">合集ID: ${item.oid}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>${item.coopType}</td>
+                        <td>${item.updateStatus}</td>
+                        <td>${item.applyDate}</td>
+                        <td>
+                            <span class="status-tag ${status.class}">${status.text}</span>
+                        </td>
+                        <td>${actionBtn}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // 展开/收起稿件列表
+        function toggleVideos(id, btn) {
+            const row = document.getElementById('videos-' + id);
+            row.classList.toggle('show');
+            btn.classList.toggle('expanded');
+        }
+
+        // C端：计算合集状态
+        // 优先级：部分已驳回 > 部分待审核 > 部分已通过
+        function calculateCollectionStatus_C(videos) {
+            const total = videos.length;
+            const approvedCount = videos.filter(v => v.status === 'approved').length;
+            const rejectedCount = videos.filter(v => v.status === 'rejected').length;
+            const pendingCount = videos.filter(v => v.status === 'pending').length;
+
+            // 全部统一状态
+            if (approvedCount === total) {
+                return { text: '全部已通过', class: 'status-approved' };
+            }
+            if (rejectedCount === total) {
+                return { text: '全部已驳回', class: 'status-rejected' };
+            }
+            if (pendingCount === total) {
+                return { text: '全部待审核', class: 'status-pending' };
+            }
+
+            // 混合状态 - C端优先级
+            if (rejectedCount > 0) {
+                return { text: '部分已驳回', class: 'status-rejected' };
+            }
+            if (pendingCount > 0) {
+                return { text: '部分待审核', class: 'status-pending' };
+            }
+            if (approvedCount > 0) {
+                return { text: '部分已通过', class: 'status-approved' };
+            }
+
+            return { text: '全部待审核', class: 'status-pending' };
+        }
+
+        // 显示稿件列表弹窗
+        function showVideosModal(id) {
+            const item = appliedData.find(d => d.id === id);
+            if (!item) return;
+
+            const statusMap = {
+                'pending': { text: '待审核', class: 'status-pending' },
+                'approved': { text: '已通过', class: 'status-approved' },
+                'rejected': { text: '已驳回', class: 'status-rejected' }
+            };
+
+            // 生成稿件列表HTML
+            const videosHtml = item.videos.map((video, index) => {
+                const videoStatus = statusMap[video.status];
+                // 仅被驳回的稿件支持重新申请
+                const reapplyBtn = video.status === 'rejected' ? 
+                    `<button class="btn-small btn-reapply" onclick="reapplyVideo('${item.id}', ${index})" style="margin-left: 8px;">重新申请</button>` : '';
+                return `
+                    <div class="video-item" style="display: flex; align-items: center; padding: 16px 0; border-bottom: 1px solid #f0f0f0; gap: 16px;">
+                        <div class="video-item-thumb" style="width: 100px; height: 56px; background: ${item.thumb}; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0;">${item.emoji}</div>
+                        <div class="video-item-info" style="flex: 1; min-width: 0;">
+                            <div class="video-item-title" style="font-size: 14px; color: #18191c; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${video.title}</div>
+                            <div class="video-item-bv" style="font-size: 12px; color: #9499a0;">${video.bv}</div>
+                        </div>
+                        <div class="video-item-status" style="text-align: center;">
+                            <span class="status-tag ${videoStatus.class}" style="font-size: 12px;">${videoStatus.text}</span>
+                        </div>
+                        ${video.rejectReason ? `<div class="video-item-reason" style="width: 150px; font-size: 12px; color: #ff4d4f; line-height: 1.4;">${video.rejectReason}</div>` : ''}
+                        ${reapplyBtn}
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('videosListContent').innerHTML = videosHtml;
+            document.getElementById('videosModal').classList.add('show');
+        }
+
+        // 关闭稿件列表弹窗
+        function closeVideosModal() {
+            document.getElementById('videosModal').classList.remove('show');
+        }
+
+        // 单个稿件重新申请
+        function reapplyVideo(itemId, videoIndex) {
+            const item = appliedData.find(d => d.id === itemId);
+            if (!item || !item.videos[videoIndex]) return;
+            
+            const video = item.videos[videoIndex];
+            
+            // 将稿件状态改为待审核
+            video.status = 'pending';
+            video.rejectReason = '';
+            
+            // 更新合集状态
+            const allApproved = item.videos.every(v => v.status === 'approved');
+            const allRejected = item.videos.every(v => v.status === 'rejected');
+            const allPending = item.videos.every(v => v.status === 'pending');
+            const hasRejected = item.videos.some(v => v.status === 'rejected');
+            const hasPending = item.videos.some(v => v.status === 'pending');
+            
+            if (allApproved) {
+                item.status = 'approved';
+            } else if (allRejected) {
+                item.status = 'rejected';
+            } else if (allPending) {
+                item.status = 'pending';
+            } else {
+                item.status = 'mixed';
+            }
+            
+            // 更新申请日期
+            item.applyDate = new Date().toISOString().split('T')[0];
+            
+            showToast(`"${video.title}" 重新申请已提交`);
+            
+            // 刷新列表和弹窗
+            renderAppliedList();
+            closeVideosModal();
+        }
+
+        // 点击遮罩关闭稿件弹窗
+        document.getElementById('videosModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeVideosModal();
+            }
+        });
+
+        // 编辑已申请
+        function editApplied(id, reapply) {
+            currentEditId = id;
+            isReapply = reapply;
+            const item = appliedData.find(d => d.id === id);
+            if (!item) return;
+
+            // 重置弹窗
+            document.querySelectorAll('.coop-btn').forEach(btn => btn.classList.remove('selected'));
+            currentCoopType = null;
+            currentCoopName = null;
+            currentUpdateStatus = null;
+            currentUpdateStatusName = null;
+            document.getElementById('confirmBtn').disabled = true;
+
+            // 设置标题
+            document.getElementById('modalTitle').textContent = item.title;
+            const modalThumb = document.getElementById('modalThumb');
+            modalThumb.style.background = item.thumb;
+            modalThumb.textContent = item.emoji;
+
+            // 预选中当前值
+            const coopButtons = document.querySelectorAll('#coopTypeButtons .coop-btn');
+            coopButtons.forEach(btn => {
+                if (btn.textContent === item.coopType) {
+                    btn.classList.add('selected');
+                    currentCoopType = btn.dataset.value;
+                    currentCoopName = item.coopType;
+                }
+            });
+
+            const statusButtons = document.querySelectorAll('#updateStatusButtons .coop-btn');
+            statusButtons.forEach(btn => {
+                if (btn.textContent === item.updateStatus) {
+                    btn.classList.add('selected');
+                    currentUpdateStatus = btn.dataset.value;
+                    currentUpdateStatusName = item.updateStatus;
+                }
+            });
+
+            if (currentCoopType && currentUpdateStatus) {
+                document.getElementById('confirmBtn').disabled = false;
+            }
+
+            // 修改弹窗标题
+            document.querySelector('#coopModal .modal-title').textContent = isReapply ? '重新申请' : '编辑申请';
+            document.getElementById('coopModal').classList.add('show');
+        }
+
+        // 查看已通过
+        function viewApplied(id) {
+            const item = appliedData.find(d => d.id === id);
+            if (!item) return;
+            
+            // 填充查看弹窗
+            document.getElementById('viewThumb').style.background = item.thumb;
+            document.getElementById('viewThumb').textContent = item.emoji;
+            document.getElementById('viewTitle').textContent = item.title;
+            document.getElementById('viewOid').textContent = '合集ID: ' + item.oid;
+            document.getElementById('viewCoopType').textContent = item.coopType;
+            document.getElementById('viewUpdateStatus').textContent = item.updateStatus;
+            document.getElementById('viewApplyDate').textContent = item.applyDate;
+            
+            document.getElementById('viewModal').classList.add('show');
+        }
+
+        function confirmCoopType() {
+            if (currentEditId) {
+                // 编辑模式
+                const item = appliedData.find(d => d.id === currentEditId);
+                if (item) {
+                    item.coopType = currentCoopName;
+                    item.updateStatus = currentUpdateStatusName;
+                    if (isReapply) {
+                        item.status = 'pending';
+                        item.rejectReason = '';
+                        item.applyDate = new Date().toISOString().split('T')[0];
+                        showToast('重新申请已提交');
+                    } else {
+                        showToast('修改已保存');
+                    }
+                    renderAppliedList();
+                }
+                currentEditId = null;
+                isReapply = false;
+                document.querySelector('#coopModal .modal-title').textContent = '选择合作方式';
+                closeCoopModal();
+                return;
+            }
+            
+            // 新申请逻辑
+            if (!currentVideoId || !currentCoopType || !currentUpdateStatus) return;
+            
+            // 标记卡片为选中
+            const card = document.querySelector('.video-card[data-id="' + currentVideoId + '"]');
+            card.classList.add('selected');
+            
+            // 保存选择
+            selectedVideos[currentVideoId] = {
+                type: currentCoopType,
+                name: currentCoopName,
+                updateStatus: currentUpdateStatus,
+                updateStatusName: currentUpdateStatusName
+            };
+            
+            // 显示合作方式标签
+            const coopTag = document.getElementById('coop-' + currentVideoId);
+            if (coopTag) {
+                coopTag.textContent = currentCoopName + ' | ' + currentUpdateStatusName;
+                coopTag.className = 'coop-type ' + currentCoopType;
+                coopTag.style.display = 'inline-flex';
+            }
+            
+            closeCoopModal();
+        }
+        
+        function openCoopModal(card) {
+            // 如果已经选中，则取消选中
+            if (card.classList.contains('selected')) {
+                card.classList.remove('selected');
+                delete selectedVideos[card.dataset.id];
+                const coopTag = document.getElementById('coop-' + card.dataset.id);
+                if (coopTag) {
+                    coopTag.style.display = 'none';
+                    coopTag.className = 'coop-type';
+                    coopTag.textContent = '';
+                }
+                return;
+            }
+            
+            currentVideoId = card.dataset.id;
+            const title = card.querySelector('.video-title').textContent;
+            const thumbClass = card.querySelector('.video-cover').className;
+            const bgClass = thumbClass.split(' ')[1];
+            
+            // 更新弹窗预览
+            document.getElementById('modalTitle').textContent = title;
+            const modalThumb = document.getElementById('modalThumb');
+            modalThumb.className = 'video-preview-thumb ' + bgClass;
+            modalThumb.textContent = card.querySelector('.video-cover').textContent;
+            
+            // 重置选择
+            document.querySelectorAll('.coop-btn').forEach(btn => btn.classList.remove('selected'));
+            currentCoopType = null;
+            currentCoopName = null;
+            currentUpdateStatus = null;
+            currentUpdateStatusName = null;
+            document.getElementById('confirmBtn').disabled = true;
+            
+            // 显示弹窗
+            document.getElementById('coopModal').classList.add('show');
+        }
+        
+        function closeCoopModal() {
+            document.getElementById('coopModal').classList.remove('show');
+            currentVideoId = null;
+            currentCoopType = null;
+            currentCoopName = null;
+            currentUpdateStatus = null;
+            currentUpdateStatusName = null;
+            currentEditId = null;
+            isReapply = false;
+            document.querySelector('#coopModal .modal-title').textContent = '选择合作方式';
+        }
+        
+        function selectCoopType(type, name, btn) {
+            currentCoopType = type;
+            currentCoopName = name;
+            
+            // 更新按钮样式 - 只更新合作方式的按钮
+            const coopButtons = document.querySelectorAll('#coopTypeButtons .coop-btn');
+            coopButtons.forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            
+            // 检查是否可以启用确认按钮
+            checkConfirmEnabled();
+        }
+        
+        function selectUpdateStatus(status, name, btn) {
+            currentUpdateStatus = status;
+            currentUpdateStatusName = name;
+            
+            // 更新按钮样式 - 只更新更新状态的按钮
+            const statusButtons = document.querySelectorAll('#updateStatusButtons .coop-btn');
+            statusButtons.forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            
+            // 检查是否可以启用确认按钮
+            checkConfirmEnabled();
+        }
+        
+        function checkConfirmEnabled() {
+            // 需要同时选择了合作方式和更新状态才能确认
+            document.getElementById('confirmBtn').disabled = !(currentCoopType && currentUpdateStatus);
+        }
+        
+        function submit() {
+            const count = Object.keys(selectedVideos).length;
+            if (count === 0) {
+                alert('请至少选择一个合集');
+                return;
+            }
+            
+            let details = [];
+            for (let id in selectedVideos) {
+                details.push('合集' + id + ': ' + selectedVideos[id].name);
+            }
+            
+            alert('已提交 ' + count + ' 个合集的申请\n\n' + details.join('\n'));
+            
+            // 显示toast提醒
+            showToast('治愈类、科普类作品更容易获得激励哦～');
+        }
+        
+        // Toast提示
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            // 触发显示动画
+            setTimeout(() => toast.classList.add('show'), 10);
+            
+            // 3秒后移除
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => document.body.removeChild(toast), 300);
+            }, 3000);
+        }
+        
+        // 点击遮罩关闭弹窗
+        document.getElementById('coopModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCoopModal();
+            }
+        });
+        
+        // 关闭查看弹窗
+        function closeViewModal() {
+            document.getElementById('viewModal').classList.remove('show');
+        }
+        
+        // 点击遮罩关闭查看弹窗
+        document.getElementById('viewModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeViewModal();
+            }
+        });
+    </script>
+</body>
+</html>

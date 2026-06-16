@@ -1,0 +1,7 @@
+{
+  "app_id": "v8rotz3kyqk4",
+  "app_name": "dist",
+  "publish": {
+    "git": "optional"
+  }
+}

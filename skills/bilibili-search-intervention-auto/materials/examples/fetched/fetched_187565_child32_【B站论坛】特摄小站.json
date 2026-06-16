@@ -1,0 +1,48 @@
+{
+  "id": 187565,
+  "title": "【B站论坛】特摄小站",
+  "deleted": 0,
+  "cover": {
+    "cover_type": 2,
+    "cover_pic_url": "http://i0.hdslb.com/bfs/archive/ff36a37b4eed76b2e3b8a85b4f1c7f6aaa700194.jpg",
+    "theme_color": "#0e1444",
+    "countdown_time": 0,
+    "countdown_pic_url": "",
+    "countdown_num_pic_url": "",
+    "countdown_num_color": "",
+    "countdown_time_color": "",
+    "button_type": 1,
+    "reserve_type": 0,
+    "reserve_value": "",
+    "button_pic_url": "",
+    "reserve_button_pic_url": "",
+    "fold_mode": 0,
+    "fold_count": 0,
+    "fold_title": ""
+  },
+  "jump": {
+    "jump_url": "https://www.bilibili.com/bubble/home/20?from_spmid=search.search-result.search-card.all&spm_id_from=333.337.0.0",
+    "countdown_jump_url": ""
+  },
+  "extra_info": {
+    "is_show_title": false,
+    "is_avoidance": true,
+    "content": [
+      {
+        "child_type": 32,
+        "child_value": "187646",
+        "child_value_int": 0,
+        "child_title_style": 0,
+        "child_hang_style": 0,
+        "child_game_style": 1,
+        "show_more": 0,
+        "media_list_type": 0,
+        "is_fold": false
+      }
+    ]
+  },
+  "ctime": 1773129826,
+  "mtime": 1773209735,
+  "c_uname": "muyan",
+  "m_uname": "muyan"
+}

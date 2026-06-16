@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UP动画三期 - 完整用户链路图</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f5f6f7;
+    padding: 40px 20px;
+    color: #1d1d1f;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+  h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #18191c;
+  }
+  .subtitle {
+    font-size: 14px;
+    color: #8d8d8d;
+    margin-bottom: 32px;
+  }
+  .legend {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 32px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+  }
+  .dot-user { background: #00b5e5; }
+  .dot-system { background: #ff6b6b; }
+  .dot-b { background: #9b59b6; }
+  .dot-oa { background: #f39c12; }
+  .dot-drama { background: #27ae60; }
+
+  .flow-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  /* 主线连接器 */
+  .main-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e3e5e7;
+    transform: translateX(-50%);
+    z-index: 0;
+  }
+
+  .phase {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 32px;
+  }
+  .phase-title {
+    display: inline-block;
+    background: #18191c;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .step-row {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 16px;
+  }
+
+  .step-card {
+    background: #fff;
+    border: 2px solid #e3e5e7;
+    border-radius: 12px;
+    padding: 16px 20px;
+    min-width: 220px;
+    max-width: 320px;
+    position: relative;
+    transition: all 0.2s;
+  }
+  .step-card:hover {
+    border-color: #00b5e5;
+    box-shadow: 0 4px 12px rgba(0,181,229,0.1);
+  }
+  .step-card.user { border-left: 4px solid #00b5e5; }
+  .step-card.system { border-left: 4px solid #ff6b6b; }
+  .step-card.b { border-left: 4px solid #9b59b6; }
+  .step-card.oa { border-left: 4px solid #f39c12; }
+  .step-card.drama { border-left: 4px solid #27ae60; }
+
+  .step-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .step-label.user { color: #00b5e5; }
+  .step-label.system { color: #ff6b6b; }
+  .step-label.b { color: #9b59b6; }
+  .step-label.oa { color: #f39c12; }
+  .step-label.drama { color: #27ae60; }
+
+  .step-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #18191c;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .step-desc {
+    font-size: 12px;
+    color: #61666d;
+    line-height: 1.5;
+  }
+  .step-note {
+    font-size: 11px;
+    color: #8d8d8d;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #e3e5e7;
+  }
+
+  /* 箭头 */
+  .arrow-down {
+    display: flex;
+    justify-content: center;
+    margin: 4px 0;
+  }
+  .arrow-down svg {
+    width: 20px;
+    height: 20px;
+    color: #c9ccd0;
+  }
+
+  /* 分支 */
+  .branch-wrap {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin: 8px 0;
+  }
+  .branch-card {
+    background: #f8f9fa;
+    border: 1.5px dashed #c9ccd0;
+    border-radius: 10px;
+    padding: 12px 16px;
+    min-width: 160px;
+    text-align: center;
+  }
+  .branch-card .step-title {
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  .branch-card .step-desc {
+    font-size: 11px;
+  }
+
+  /* 状态标签 */
+  .status-tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 6px;
+    font-weight: 500;
+  }
+  .status-tag.waiting { background: #fff3cd; color: #856404; }
+  .status-tag.success { background: #d4edda; color: #155724; }
+  .status-tag.process { background: #cce5ff; color: #004085; }
+
+  /* 决策菱形 */
+  .decision {
+    background: #fff9e6;
+    border: 2px solid #ffc53d;
+    border-radius: 12px;
+    padding: 14px 24px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 13px;
+    color: #8c6d1f;
+    position: relative;
+    margin: 8px auto;
+    max-width: 280px;
+  }
+  .decision::before {
+    content: "◆";
+    margin-right: 6px;
+  }
+
+  /* 并行流程 */
+  .parallel-wrap {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin: 8px 0;
+  }
+  .parallel-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+  }
+  .parallel-label {
+    font-size: 11px;
+    color: #8d8d8d;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  /* 底部说明 */
+  .footer-note {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid #e3e5e7;
+    font-size: 12px;
+    color: #8d8d8d;
+    line-height: 1.8;
+  }
+
+  /* 响应式 */
+  @media (max-width: 768px) {
+    .step-row { flex-direction: column; align-items: center; }
+    .branch-wrap { flex-direction: column; align-items: center; }
+    .parallel-wrap { flex-direction: column; align-items: center; }
+    .container { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>UP动画三期 - 完整用户链路图</h1>
+  <div class="subtitle">主站创作中心一站式投稿 + 线上签约全流程</div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot dot-user"></div>UP主操作</div>
+    <div class="legend-item"><div class="legend-dot dot-system"></div>系统/前端</div>
+    <div class="legend-item"><div class="legend-dot dot-b"></div>B端运营审核</div>
+    <div class="legend-item"><div class="legend-dot dot-oa"></div>OA/企效电子签</div>
+    <div class="legend-item"><div class="legend-dot dot-drama"></div>短剧备案系统</div>
+  </div>
+
+  <div class="flow-wrap">
+    <div class="main-line"></div>
+
+    <!-- 第一阶段：入口 -->
+    <div class="phase">
+      <div class="phase-title">阶段一：创作中心入口</div>
+      <div class="step-row">
+        <div class="step-card user">
+          <div class="step-label user">UP主</div>
+          <div class="step-title">进入创作中心</div>
+          <div class="step-desc">UP登录B站 → 进入创作中心</div>
+        </div>
+      </div>
+      <div class="arrow-down">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </div>
+      <div class="step-row">
+        <div class="step-card user">
+          <div class="step-label user">UP主</div>
+          <div class="step-title">点击【UP动画投稿】入口</div>
+          <div class="step-desc">左侧导航新增入口，开放给所有UP（不走白名单）</div>
+          <div class="step-note">原开放平台投稿入口逐步下线</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第二阶段：未签约动画 -->
+    <div class="phase">
+      <div class="phase-title">阶段二：未签约动画 Tab</div>
+      <div class="step-row">
+        <div class="step-card system">
+          <div class="step-label system">系统</div>
+          <div class="step-title">展示未签约内容列表</div>
+          <div class="step-desc">合集卡片置顶2个 + 视频卡片混排<br>仅展示 status='apply' 的内容</div>
+          <div class="step-note">移除子tab切换，统一混排</div>
+        </div>
+      </div>
+
+      <div class="branch-wrap">
+        <div class="branch-card">
+          <div class="step-title">路径A：上传单集</div>
+          <div class="step-desc">走主站投稿链路<br>需带指定区+tag</div>
+        </div>
+        <div class="branch-card">
+          <div class="step-title">路径B：创建合集</div>
+          <div class="step-desc">新建动画合集<br>填写合集信息</div>
+        </div>
+        <div class="branch-card">
+          <div class="step-title">路径C：已有内容</div>
+          <div class="step-desc">查看已上传的<br>合集/视频卡片</div>
+        </div>
+      </div>
+
+      <div class="arrow-down">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </div>
+
+      <div class="decision">UP是否申请签约？</div>
+
+      <div class="branch-wrap">
+        <div class="branch-card" style="border-color: #c9ccd0;">
+          <div class="step-title">否 → 继续创作</div>
+          <div class="step-desc">编辑内容、添加视频<br>完善合集信息</div>
+        </div>
+        <div class="branch-card" style="border-color: #00b5e5; background: #e6f9ff;">
+          <div class="step-title" style="color: #0088a8;">是 → 进入签约流程</div>
+          <div class="step-desc">点击【申请签约】<br>开始线上签约</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第三阶段：签约流程 -->
+    <div class="phase">
+      <div class="phase-title">阶段三：线上签约流程</div>
+
+      <div class="step-row">
+        <div class="step-card user">
+          <div class="step-label user">UP主</div>
+          <div class="step-title">步骤1：录入个人信息</div>
+          <div class="step-desc">姓名 / 身份证号 / 联系方式等<br>用于供应商入库身份验证</div>
+        </div>
+      </div>
+      <div class="arrow-down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+
+      <div class="step-row">
+        <div class="step-card user">
+          <div class="step-label user">UP主</div>
+          <div class="step-title">步骤2：创建动画合集</div>
+          <div class="step-desc">上传横板封面（≥960*540）<br>上传竖板封面（≥600*800）<br>填写合集名称 + 推荐语</div>
+          <span class="status-tag process">备案信息前置条件</span>
+        </div>
+      </div>
+      <div class="arrow-down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+
+      <div class="step-row">
+        <div class="step-card user">
+          <div class="step-label user">UP主</div>
+          <div class="step-title">步骤3：提交签约申请</div>
+          <div class="step-desc">确认个人信息 + 合集信息 → 提交审核<br>状态变为「签约审核中」</div>
+          <span class="status-tag waiting">状态：签约审核中</span>
+        </div>
+      </div>
+      <div class="arrow-down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+
+      <div class="step-row">
+        <div class="step-card b">
+          <div class="step-label b">B端运营</div>
+          <div class="step-title">B端审核</div>
+          <div class="step-desc">运营后台查看申请信息<br>审核合集内容 + 个人信息<br>支持通过 / 驳回（带理由）</div>
+          <div class="step-note">二期B端审核页面支持合集维度审核</div>
+        </div>
+      </div>
+
+      <div class="decision">审核结果？</div>
+
+      <div class="branch-wrap">
+        <div class="branch-card" style="border-color: #ff6b6b; background: #fff0f0;">
+          <div class="step-title" style="color: #c0392b;">驳回 → 返回修改</div>
+          <div class="step-desc">UP收到驳回理由<br>修改后重新提交</div>
+        </div>
+        <div class="branch-card" style="border-color: #9b59b6; background: #f5eef8;">
+          <div class="step-title" style="color: #8e44ad;">通过 → 待签署合同</div>
+          <div class="step-desc">状态更新为「B端审通过」<br>邀请UP填写备案信息</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第四阶段：备案信息 + 电子签 -->
+    <div class="phase">
+      <div class="phase-title">阶段四：备案信息填写 → 电子签</div>
+
+      <div class="step-row">
+        <div class="step-card user">
+          <div class="step-label user">UP主</div>
+          <div class="step-title">收到签约邀请，填写备案信息</div>
+          <div class="step-desc">节目名称 / 制片人 / 导演 / 编剧<br>主要演员 / 集数 / 时长 / 题材<br>内容概要 / 制作机构 / 成本等<br><strong>必填：主要演员、内容概要、片酬占比</strong></div>
+          <span class="status-tag process">状态：待签署合同</span>
+          <div class="step-note">部分字段规则自动化抓取<br>（节目名称→合集名称，演员/导演→UP名）</div>
+        </div>
+      </div>
+      <div class="arrow-down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+
+      <div class="parallel-wrap">
+        <div class="parallel-col">
+          <div class="parallel-label">OA/企效侧</div>
+          <div class="step-card oa">
+            <div class="step-label oa">OA免审链路</div>
+            <div class="step-title">供应商入库</div>
+            <div class="step-desc">调用OCR能力验证签约人身份信息<br>（姓名/身份证号比对）</div>
+          </div>
+          <div class="arrow-down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+          <div class="step-card oa">
+            <div class="step-label oa">OA/企效侧</div>
+            <div class="step-title">双盖合同下发</div>
+            <div class="step-desc">自动生成电子合同<br>平台盖章 + UP电子签章</div>
+          </div>
+        </div>
+
+        <div class="parallel-col">
+          <div class="parallel-label">UP主侧</div>
+          <div class="step-card user">
+            <div class="step-label user">UP主</div>
+            <div class="step-title">确认合同信息</div>
+            <div class="step-desc">查看合同条款<br>确认签约信息无误</div>
+          </div>
+          <div class="arrow-down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+          <div class="step-card user">
+            <div class="step-label user">UP主</div>
+            <div class="step-title">完成电子签署</div>
+            <div class="step-desc">在线签署电子合同<br>完成整个签约流程</div>
+            <span class="status-tag success">状态：签约成功</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第五阶段：自动备案 -->
+    <div class="phase">
+      <div class="phase-title">阶段五：短剧备案 & 上架</div>
+
+      <div class="step-row">
+        <div class="step-card system">
+          <div class="step-label system">系统</div>
+          <div class="step-title">自动触发短剧补备案</div>
+          <div class="step-desc">签约成功后自动走短剧补备案流程<br>不走人审环节，系统自动处理</div>
+          <div class="step-note">依赖短剧备案侧接口</div>
+        </div>
+      </div>
+      <div class="arrow-down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+
+      <div class="step-row">
+        <div class="step-card drama">
+          <div class="step-label drama">短剧系统</div>
+          <div class="step-title">备案完成 → 自动上架</div>
+          <div class="step-desc">短剧备案审核通过后<br>合集自动上架，获得流量变现收益资格</div>
+          <span class="status-tag success">状态：已签约 & 已上架</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第六阶段：已签约管理 -->
+    <div class="phase">
+      <div class="phase-title">阶段六：已签约动画管理</div>
+
+      <div class="step-row">
+        <div class="step-card system">
+          <div class="step-label system">系统</div>
+          <div class="step-title">展示已签约合集</div>
+          <div class="step-desc">切换至【已签约动画】tab<br>仅展示 status='signed' 且完成备案的合集</div>
+          <div class="step-note">不展示【上传单集】【创建合集】入口</div>
+        </div>
+      </div>
+
+      <div class="branch-wrap">
+        <div class="branch-card">
+          <div class="step-title">编辑合集信息</div>
+          <div class="step-desc">复用短剧剧集编辑页接口<br>前端简化为普通合集编辑页</div>
+        </div>
+        <div class="branch-card">
+          <div class="step-title">新增单集</div>
+          <div class="step-desc">上传新视频<br>追加到已有合集中</div>
+        </div>
+        <div class="branch-card">
+          <div class="step-title">查看数据/收益</div>
+          <div class="step-desc">流量变现数据<br>收益结算查看</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-note">
+    <strong>状态流转总结：</strong><br>
+    可申请签约 → 申请签约 → 签约审核中 → B端审通过 → 待签署合同 → 填写备案 → 电子签完成 → 已签约（自动走短剧备案）→ 备案完成/已上架<br><br>
+
+    <strong>关键设计点：</strong><br>
+    1. 投稿走主站链路，降低UP学习成本<br>
+    2. 签约全流程线上化，从申请到电子签无需人工介入<br>
+    3. 备案信息前置到签约流程，避免签约后反复收集<br>
+    4. 签约后自动走短剧备案，无需UP二次操作<br>
+    5. 已签约合集编辑复用短剧接口，保证数据一致性<br><br>
+
+    <strong>待确认依赖：</strong><br>
+    • 指定区+tag配置（@呆毛老师） &nbsp;|&nbsp; • OA电子签接口对接 &nbsp;|&nbsp; • 短剧备案自动流程（@徐磊老师） &nbsp;|&nbsp; • 短剧编辑页接口复用
+  </div>
+</div>
+
+</body>
+</html>

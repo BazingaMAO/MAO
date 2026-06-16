@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UP动画开放平台-帮助中心</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #f5f6fa;
+            color: #333;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* 顶部导航 */
+        .header {
+            background: #fff;
+            padding: 0 20px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e3e5e7;
+        }
+        .logo {
+            font-size: 18px;
+            font-weight: 600;
+            color: #18191c;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo img {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+        .nav-link {
+            font-size: 14px;
+            color: #61666d;
+            text-decoration: none;
+        }
+        .nav-link:hover {
+            color: #00a1d6;
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #fff;
+            border: 1px solid #e3e5e7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .avatar img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+        .username {
+            font-size: 14px;
+            color: #18191c;
+        }
+
+        /* 主体布局 */
+        .layout {
+            display: flex;
+            padding-top: 64px;
+            min-height: 100vh;
+        }
+
+        /* 左侧边栏 */
+        .sidebar {
+            width: 260px;
+            background: #fff;
+            border-right: 1px solid #e3e5e7;
+            position: fixed;
+            left: 0;
+            top: 64px;
+            bottom: 0;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+        .sidebar-group {
+            margin-bottom: 8px;
+        }
+        .sidebar-group-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #18191c;
+            padding: 12px 20px 8px;
+        }
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar-menu-item {
+            display: block;
+            padding: 10px 20px;
+            font-size: 14px;
+            color: #61666d;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        .sidebar-menu-item:hover {
+            color: #00a1d6;
+            background: #f5f6fa;
+        }
+        .sidebar-menu-item.active {
+            color: #00a1d6;
+            background: #e8f6fc;
+            border-left-color: #00a1d6;
+            font-weight: 500;
+        }
+
+        /* 右侧内容区 */
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            padding: 32px 40px;
+            max-width: 960px;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .content-section h1 {
+            color: #333;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .content-section h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin: 35px 0 15px;
+        }
+        .content-section h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            margin: 25px 0 10px;
+        }
+        .content-section p {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+        .content-section p strong { font-weight: 600; }
+        .content-section ul {
+            margin: 12px 0 12px 0;
+            padding: 0;
+            list-style: none;
+        }
+        .content-section li {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 8px;
+            padding-left: 16px;
+            position: relative;
+            text-align: justify;
+        }
+        .content-section li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        .content-section ol {
+            margin: 12px 0 12px 0;
+            padding: 0 0 0 20px;
+            list-style: decimal;
+        }
+        .content-section ol li {
+            padding-left: 0;
+            margin-bottom: 8px;
+        }
+        .content-section ol li::before {
+            display: none;
+        }
+        .content-section ol ol {
+            list-style: lower-alpha;
+            margin-left: 20px;
+        }
+        .content-section ol ol li {
+            margin-bottom: 4px;
+        }
+        .content-section a {
+            color: #00A1D6;
+            text-decoration: none;
+        }
+        .content-section a:hover {
+            text-decoration: underline;
+        }
+        .content-section table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+        .content-section th {
+            background: #f5f5f5;
+            color: #333;
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: 600;
+            border: 1px solid #e0e0e0;
+        }
+        .content-section td {
+            padding: 10px 12px;
+            border: 1px solid #e0e0e0;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+        .content-section tr:nth-child(even) { background: #fafafa; }
+        .warning {
+            color: #ff4d4f;
+            font-weight: 600;
+        }
+        .success {
+            color: #52c41a;
+        }
+        .fail {
+            color: #999;
+        }
+        .highlight {
+            background: #fffbe6;
+            border: 1px solid #ffe58f;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin: 16px 0;
+        }
+        .highlight p {
+            margin-bottom: 0;
+        }
+        .doc-img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 8px 0;
+        }
+        .sop-table td:first-child {
+            width: 35%;
+            background: #fafafa;
+        }
+        .sop-table td:last-child {
+            width: 65%;
+        }
+        .footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 40px;
+        }
+        .footer-logo {
+            width: 60px;
+            opacity: 0.3;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main-content { margin-left: 0; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="logo">
+            <img src="https://i0.hdslb.com/bfs/activity-plat/static/20260421/e803d998c2d355f34ad8c36a6a729045/uhOaJdeHo5.png" alt="logo" style="width: 24px; height: 24px; border-radius: 6px;">
+            <span>UP动画开放平台</span>
+        </div>
+        <div class="user-info">
+            <nav class="nav-links">
+                <a href="#" class="nav-link" style="margin-left: 240px;">帮助中心</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主体布局 -->
+    <div class="layout">
+        <!-- 左侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-group">
+                <div class="sidebar-group-title">平台规则</div>
+                <ul class="sidebar-menu">
+                    <li class="sidebar-menu-item active" onclick="switchSection('rules', this)">激励金发放规则</li>
+                </ul>
+            </div>
+            <div class="sidebar-group">
+                <div class="sidebar-group-title">激励指南</div>
+                <ul class="sidebar-menu">
+                    <li class="sidebar-menu-item" onclick="switchSection('incentive', this)">激励申请SOP</li>
+                </ul>
+            </div>
+            <div class="sidebar-group">
+                <div class="sidebar-group-title">投稿指南</div>
+                <ul class="sidebar-menu">
+                    <li class="sidebar-menu-item" onclick="switchSection('sop', this)">投稿SOP速通</li>
+                    <li class="sidebar-menu-item" onclick="switchSection('faq', this)">常见Q&A</li>
+                </ul>
+            </div>
+            <div class="sidebar-group">
+                <div class="sidebar-group-title">签约与福利</div>
+                <ul class="sidebar-menu">
+                    <li class="sidebar-menu-item" onclick="switchSection('earnings', this)">签约收益</li>
+                    <li class="sidebar-menu-item" onclick="switchSection('welfare', this)">平台福利</li>
+                    <li class="sidebar-menu-item" onclick="switchSection('contact', this)">联系我们</li>
+                    <li class="sidebar-menu-item" onclick="switchSection('notice', this)">注意事项</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- 右侧内容区 -->
+        <main class="main-content">
+
+            <!-- 激励金规则 -->
+            <div class="content-section active" id="section-rules">
+                <h1>UP动画开放平台激励金发放规则</h1>
+
+                <h2>一、发放门槛</h2>
+
+                <h3>1.1 基础时长要求</h3>
+                <table>
+                    <tr>
+                        <th style="width: 120px;">条件</th>
+                        <th>说明</th>
+                    </tr>
+                    <tr>
+                        <td><strong>激励资格</strong></td>
+                        <td>剧集壳内单集时长 <strong>≥3分钟</strong> 的稿件可参与激励金计算</td>
+                    </tr>
+                    <tr>
+                        <td><strong>非激励范围</strong></td>
+                        <td>时长＜3分钟的稿件可存在于剧集壳内，但不参与激励金发放</td>
+                    </tr>
+                </table>
+
+                <h3>1.2 提现解锁条件</h3>
+                <ul>
+                    <li><strong>解锁标准：</strong>发布时长≥3分钟的作品，且累计满3集</li>
+                    <li><strong>未达标状态：</strong>激励金账户可见余额，但提现功能锁定</li>
+                    <li><strong>解锁路径：</strong>继续发布符合时长要求的作品至3集，系统自动解锁</li>
+                </ul>
+
+                <h2>二、激励金发放范围</h2>
+
+                <h3>2.1 独家合作剧集--增量计价原则</h3>
+                <table>
+                    <tr>
+                        <th style="width: 120px;">内容类型</th>
+                        <th style="width: 280px;">激励范围</th>
+                        <th>处理方式</th>
+                    </tr>
+                    <tr>
+                        <td><strong>新增内容</strong></td>
+                        <td>加入独家/首发合作计划后新发布的剧集</td>
+                        <td><span class="success">✅ 正常发放激励金</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>存量内容</strong></td>
+                        <td>加入计划前已发布在其他平台的存量剧集</td>
+                        <td><span class="fail">❌ 不强制下架，但也不发放激励金</span></td>
+                    </tr>
+                </table>
+                <p><strong>特殊操作：</strong>若UP主希望全系列统一计价，可选择全网下架存量内容 → 重新走剧集投稿链路 → 压号上架，则全系列按新内容计入激励。</p>
+
+                <h3>2.2 播放激励金--时间计算规则</h3>
+                <p><strong>起算时点：</strong>以稿件发布时间为激励计算起点</p>
+                <p><strong>前置条件（必须同时满足）：</strong></p>
+                <ul>
+                    <li>通过短剧审核通道终审</li>
+                    <li>UP主手动点击 <strong>【上架】</strong> 按钮（详见剧集发稿SOP）</li>
+                </ul>
+                <p><span class="warning">⚠️ 重要提示：</span>非以"激励计划提交时间"起算，是以稿件发布时间起算，请务必完成稿件上架操作。同一个剧集提交参与激励计划后，该剧集壳内的稿件将自动申请。</p>
+
+                <h3>2.3 平台权利保留条款</h3>
+                <table>
+                    <tr>
+                        <th style="width: 120px;">权利类型</th>
+                        <th>适用情形</th>
+                    </tr>
+                    <tr>
+                        <td><strong>激励金回撤权</strong></td>
+                        <td>稿件经复核不符合平台要求（如质量不达标、素材重复投稿、数据异常等）</td>
+                    </tr>
+                    <tr>
+                        <td><strong>内容撤回权</strong></td>
+                        <td>稿件存在违规内容（包括但不限于版权侵权、低俗违规、虚假宣传、盗搬作品等），平台有权后置撤回并追回已发放激励金</td>
+                    </tr>
+                </table>
+
+                <ul>
+                    <li><strong>规则生效：</strong>本规则自发布之日起执行，平台保留根据业务发展调整规则的权利，调整前将通过官方渠道公告。</li>
+                    <li><strong>最终解释权：</strong>本规则最终解释权归UP动画开放平台所有。</li>
+                </ul>
+            </div>
+
+            <!-- 投稿SOP -->
+            <div class="content-section" id="section-sop">
+                <h1>UP动画剧场-投稿SOP速通</h1>
+
+                <h2>一、漫剧投稿资质申请</h2>
+                <p>个人申请资质：<a href="https://member.bilibili.com/platform/upload/playlet">https://member.bilibili.com/platform/upload/playlet</a></p>
+                <ul>
+                    <li>选择【个人漫剧作者】</li>
+                </ul>
+                <img src="https://i0.hdslb.com/bfs/activity-plat/static/20260422/ac42a64944b270ce34d21d3ee72bfd10/rQlQLDrHKW.png" alt="选择个人漫剧作者" class="doc-img">
+
+                <ul>
+                    <li>进行实名认证（需要与账号实名认证保持一致）</li>
+                </ul>
+                <img src="https://i0.hdslb.com/bfs/activity-plat/static/20260422/ac42a64944b270ce34d21d3ee72bfd10/rNAKq9oQNZ.png" alt="实名认证步骤1" class="doc-img">
+                <img src="https://i0.hdslb.com/bfs/activity-plat/static/20260422/ac42a64944b270ce34d21d3ee72bfd10/Tya4t94uWf.png" alt="实名认证步骤2" class="doc-img">
+
+                <ul>
+                    <li>完成实名</li>
+                </ul>
+                <img src="https://i0.hdslb.com/bfs/activity-plat/static/20260422/ac42a64944b270ce34d21d3ee72bfd10/d7u1WJVsiY.png" alt="完成实名认证" class="doc-img">
+
+                <h2>二、剧集投稿</h2>
+
+                <h3>1、剧集备案</h3>
+                <table class="sop-table">
+                    <tr>
+                        <td>（1）【创建新短剧】</td>
+                        <td><img src="https://i0.hdslb.com/bfs/activity-plat/static/20260422/ac42a64944b270ce34d21d3ee72bfd10/G6lg8HNvAc.png" alt="创建新短剧" class="doc-img"></td>
+                    </tr>
+                    <tr>
+                        <td>（2）带 * 标志的信息为必填</td>
+                        <td><img src="https://i0.hdslb.com/bfs/activity-plat/static/20260422/ac42a64944b270ce34d21d3ee72bfd10/5wWE6KHpaH.png" alt="必填信息标识" class="doc-img"></td>
+                    </tr>
+                    <tr>
+                        <td>（3）<br><strong>【题材类型】</strong><br>可选择一般题材或者特殊题材，若选择特殊题材，需要自行送审广电局备案；特殊题材包含：（重大题材或涉及政治、军事、外交等特殊题材）<br><br><strong>【内容概要】</strong><br>必须在150字以上（可见字数统计）；可参考右下图中的内容提要，注意内容概要中避免出现低俗、炫富、蹭热度、不良价值观等词汇</td>
+                        <td><img src="https://i0.hdslb.com/bfs/activity-plat/static/20260422/ac42a64944b270ce34d21d3ee72bfd10/fopaHtqKv6.png" alt="题材类型与内容概要" class="doc-img"></td>
+                    </tr>
+                    <tr>
+                        <td>【内容概要示例】</td>
+                        <td><img src="https://i0.hdslb.com/bfs/activity-plat/static/20260422/ac42a64944b270ce34d21d3ee72bfd10/J5xwe3xxed.png" alt="内容概要示例" class="doc-img"></td>
+                    </tr>
+                    <tr>
+                        <td>（4）<br><strong>【制作（版权）机构】</strong><br>机构需要填写完整名称<br>若无则填写【无】</td>
+                        <td><img src="https://i0.hdslb.com/bfs/activity-plat/static/20260422/ac42a64944b270ce34d21d3ee72bfd10/vSIM4gCweZ.png" alt="制作版权机构填写" class="doc-img"></td>
+                    </tr>
+                    <tr>
+                        <td>（5）<br><strong>是否自有版权：</strong><br>只有当机构拥有从剧本（文字作品）到成片等一系列创作成果的完整版权时，才可选择【是】选项；<br>若仅获得授权或委托制作，请选择【否】</td>
+                        <td><img src="https://i0.hdslb.com/bfs/activity-plat/static/20260422/ac42a64944b270ce34d21d3ee72bfd10/PSHxARAs58.png" alt="版权选择" class="doc-img"></td>
+                    </tr>
+                    <tr>
+                        <td>若无【作品登记证书/可信时间戳/被授权书】等版权证明材料的情况下，可以先提供一份【原创声明】</td>
+                        <td>【腾讯文档】原创声明模板<br><a href="#" target="_blank">原创声明模板</a></td>
+                    </tr>
+                    <tr>
+                        <td>自有版权一栏选择【否】:请按照授权证明上的授权IP、版权方、被授权方完整名称填写三项内容，并上传授权证明书文件(可以点击查看示例）</td>
+                        <td><img src="https://i0.hdslb.com/bfs/activity-plat/static/20260422/ac42a64944b270ce34d21d3ee72bfd10/7Rt1JPUSm3.png" alt="授权证明填写" class="doc-img"></td>
+                    </tr>
+                </table>
+
+                <h3>2、剧集发布-稿件上传</h3>
+                <p>后台地址：<a href="https://member.bilibili.com">创作中心 - 哔哩哔哩弹幕视频网</a></p>
+
+                <table class="sop-table">
+                    <tr>
+                        <td>（1）<br><strong>剧集基本信息</strong><br>请务必选择【免费】模式<br><span class="warning">【剧集经营模式请谨慎选择】</span>一旦选择之后无法更改--<br>若不小心生成错误，只能删除当前剧集重新设置</td>
+                        <td><img src="https://i0.hdslb.com/bfs/activity-plat/static/20260422/ac42a64944b270ce34d21d3ee72bfd10/1QJYyqQMn6.png" alt="剧集经营模式选择" class="doc-img"></td>
+                    </tr>
+                    <tr>
+                        <td>（2）<br><strong>剧集上下架</strong><br>a.新创建的剧集默认全渠道下架<br>b.剧集操作下架时，剧集内所有稿件同步下架，若仅希望对单稿件下架，请稿件维度编辑操作。<br>（默认bilibili渠道上架，上架后前端搜索剧集IP流量展示）</td>
+                        <td><img src="https://i0.hdslb.com/bfs/activity-plat/static/20260422/ac42a64944b270ce34d21d3ee72bfd10/oWCWGoicmA.png" alt="剧集上下架设置" class="doc-img"></td>
+                    </tr>
+                    <tr>
+                        <td>（3）<br><strong>【上传剧集】--审核成功后请在4月23日18点后设置【上架】</strong><br>稿件支持增删改，以及独立上下架。<br>如需对单稿件进行操作，如换源，需要点击稿件标题，进入稿件编辑页操作。</td>
+                        <td>
+                            <img src="https://i0.hdslb.com/bfs/activity-plat/static/20260422/ac42a64944b270ce34d21d3ee72bfd10/16HfOmm1va.png" alt="上传剧集" class="doc-img">
+                            <img src="https://i0.hdslb.com/bfs/activity-plat/static/20260422/ac42a64944b270ce34d21d3ee72bfd10/bVAldLR62c.png" alt="稿件编辑操作" class="doc-img">
+                        </td>
+                    </tr>
+                </table>
+
+                <div class="highlight">
+                    <p><strong>Tips：</strong>当前稿件上传时间即为前台稿件显示具体时间，有可能会影响前台内容排序，建议按正确的稿件上传顺序上传。</p>
+                </div>
+
+                <h3>3、剧集管理</h3>
+                <p>短剧/漫剧投稿：上传视频后自动创建剧集，可通过剧集管理进行查看</p>
+                <img src="https://i0.hdslb.com/bfs/activity-plat/static/20260422/ac42a64944b270ce34d21d3ee72bfd10/dcXWqgDZBz.png" alt="剧集管理" class="doc-img">
+                <img src="https://i0.hdslb.com/bfs/activity-plat/static/20260422/ac42a64944b270ce34d21d3ee72bfd10/yCS4hiSnCS.png" alt="剧集管理详情" class="doc-img">
+
+                <h2>三、UP动画开放平台入驻（待更新）</h2>
+                <p>产品后台：<a href="https://member.bilibili.com/upanimation">https://member.bilibili.com/upanimation</a>（暂无法登陆，待上线通知）</p>
+            </div>
+
+            <!-- 激励申请SOP -->
+            <div class="content-section" id="section-incentive">
+                <h1>UP动画开放平台-激励申请SOP</h1>
+
+                <h2>一、申请加入【UP动画剧场激励计划】</h2>
+
+                <ol>
+                    <li>使用B站账号登录 <a href="https://member.bilibili.com/upanimation">UP动画开放平台</a>
+                        <img src="https://i0.hdslb.com/bfs/activity-plat/static/20260424/ac42a64944b270ce34d21d3ee72bfd10/CMPNdF2Plq.png" alt="UP动画开放平台登录页" class="doc-img">
+                    </li>
+                    <li>选择【可申请】的剧集
+                        <div class="highlight">
+                            <p>注意：在短剧投稿的剧集才会显示在该页面</p>
+                        </div>
+                        <img src="https://i0.hdslb.com/bfs/activity-plat/static/20260424/ac42a64944b270ce34d21d3ee72bfd10/s7l78X4b8m.png" alt="选择可申请剧集" class="doc-img">
+                    </li>
+                    <li>选择剧集合作方式、更新状态
+                        <div class="highlight">
+                            <p><span class="warning">注意：</span>合作方式务必选择一开始跟运营达成约定的模式，一旦选择无法修改，会影响激励金和积分发放系数</p>
+                        </div>
+                        <img src="https://i0.hdslb.com/bfs/activity-plat/static/20260424/ac42a64944b270ce34d21d3ee72bfd10/gvjD493j3R.png" alt="选择合作方式" class="doc-img">
+                    </li>
+                    <li>提交申请加入【UP动画剧场激励计划】
+                        <img src="https://i0.hdslb.com/bfs/activity-plat/static/20260424/ac42a64944b270ce34d21d3ee72bfd10/n4qrqEj3vk.png" alt="提交申请" class="doc-img">
+                    </li>
+                    <li>在【已申请】tab可以查看剧集的激励审核状态
+                        <img src="https://i0.hdslb.com/bfs/activity-plat/static/20260424/ac42a64944b270ce34d21d3ee72bfd10/OWlaQzopo8.png" alt="查看审核状态" class="doc-img">
+                    </li>
+                </ol>
+
+                <div class="highlight">
+                    <p><strong>备注：</strong>稿件数据统计口径以稿件发布时间为准，激励计划过审时间不会影响稿件数据统计。</p>
+                </div>
+
+                <h2>二、数据中心</h2>
+                <p>查看已经加入激励的剧集收益情况：</p>
+                <img src="https://i0.hdslb.com/bfs/activity-plat/static/20260424/ac42a64944b270ce34d21d3ee72bfd10/gMPG4wcsz8.png" alt="数据中心" class="doc-img">
+                <ul>
+                    <li><strong>本月预估收益：</strong>未出账的本月现金收入</li>
+                    <li><strong>累计激励收益：</strong>已出账并打款的累计现金收入</li>
+                    <li><strong>累计激励积分：</strong>已出账并打款的累计积分</li>
+                </ul>
+
+                <h2>三、激励结算（待更新）</h2>
+                <p>平台于每月20日生成上月账单，每月21日将收入款项打入bilibili贝壳账户，提现相关以贝壳提现规则为准。</p>
+            </div>
+
+            <!-- 常见Q&A -->
+            <div class="content-section" id="section-faq">
+                <h1>常见Q&A（持续更新ing）</h1>
+
+                <h2>漫剧资质申请相关</h2>
+                <p><strong>Q：账号个人实名认证跟个人漫剧资质申请的实名认证必须一致吗？</strong></p>
+                <p>A：是的，必须一致，否则可能会影响剧集的内容上传、激励金结算等。</p>
+                <p><strong>Q：资质申请走的是漫剧机构通道，还能参与剧场吗？</strong></p>
+                <p>A：可以参与，但建议走个人漫剧资质申请通道。</p>
+
+                <div class="footer">
+                    <img src="https://www.bilibili.com/favicon.ico" alt="bilibili" class="footer-logo">
+                </div>
+            </div>
+
+            <!-- 签约收益 -->
+            <div class="content-section" id="section-earnings">
+                <h1>签约收益</h1>
+                
+                <h2>一、收益结算规则</h2>
+                <table>
+                    <tr>
+                        <th style="width: 120px;">合作方式</th>
+                        <th>千次播放单价</th>
+                        <th>说明</th>
+                    </tr>
+                    <tr>
+                        <td><strong>独家签约</strong></td>
+                        <td style="color: #00a1d6; font-weight: 600;">¥15-25</td>
+                        <td>内容仅在B站平台发布，享受最高单价</td>
+                    </tr>
+                    <tr>
+                        <td><strong>首发30天</strong></td>
+                        <td style="color: #00a1d6; font-weight: 600;">¥10-18</td>
+                        <td>B站首发30天后可发布其他平台</td>
+                    </tr>
+                    <tr>
+                        <td><strong>非独家</strong></td>
+                        <td style="color: #00a1d6; font-weight: 600;">¥5-10</td>
+                        <td>可同时发布多个平台</td>
+                    </tr>
+                </table>
+
+                <h2>二、额外激励奖励</h2>
+                <h3>2.1 新签约激励</h3>
+                <p>首次签约并通过审核，即送 <strong style="color: #00a1d6;">300,000 积分</strong>（价值 3000 元），可用于 AI 创作助手 updream 平台。</p>
+                
+                <h3>2.2 播放量里程碑奖励</h3>
+                <ul>
+                    <li>单剧集累计有效播放破 100 万，送 <strong style="color: #00a1d6;">200,000 积分</strong></li>
+                    <li>单剧集累计有效播放破 300 万，再送 <strong style="color: #00a1d6;">500,000 积分</strong></li>
+                    <li>单剧集累计有效播放破 500 万，再送 <strong style="color: #00a1d6;">1,000,000 积分</strong></li>
+                </ul>
+
+                <h2>三、结算周期</h2>
+                <ul>
+                    <li>收益按自然月统计，每月 1 日-31 日为一个结算周期</li>
+                    <li>收益将于次月 21 日前发放至绑定的 B 站账户</li>
+                    <li>积分奖励限 90 天内前往 <a href="https://updream.bilibili.com/" target="_blank" style="color: #00a1d6;">updream</a> 绑定 B 站账号领取，有效期为 1 年</li>
+                </ul>
+
+                <div class="footer">
+                    <img src="https://www.bilibili.com/favicon.ico" alt="bilibili" class="footer-logo">
+                </div>
+            </div>
+
+            <!-- 平台福利 -->
+            <div class="content-section" id="section-welfare">
+                <h1>平台福利</h1>
+                
+                <h2>一、流量扶持</h2>
+                <h3>1.1 首页推荐位</h3>
+                <p>签约剧集可获得 B 站首页、动画频道首页等优质推荐位曝光，快速提升作品知名度。</p>
+                
+                <h3>1.2 搜索加权</h3>
+                <p>签约作品在搜索结果中获得排名加权，让更多用户发现你的创作。</p>
+                
+                <h3>1.3 专题活动</h3>
+                <p>定期参与平台举办的 AI 动画主题活动，获得额外流量扶持和奖励。</p>
+
+                <h2>二、创作工具</h2>
+                <h3>2.1 AI 创作助手 updream</h3>
+                <p>签约导演可免费获得 updream 平台积分，体验多种主流图片、视频模型，快速完成生图和生视频创作。</p>
+                
+                <h3>2.2 数据看板</h3>
+                <p>专业的数据分析工具，实时追踪作品播放量、互动数据、用户画像，助力内容优化。</p>
+
+                <h2>三、培训支持</h2>
+                <h3>3.1 创作课程</h3>
+                <p>定期举办 AI 动画创作线上/线下培训课程，邀请业内专家分享经验。</p>
+                
+                <h3>3.2 社群交流</h3>
+                <p>加入签约导演专属社群，与同行交流创作心得，获取最新行业资讯。</p>
+
+                <div class="footer">
+                    <img src="https://www.bilibili.com/favicon.ico" alt="bilibili" class="footer-logo">
+                </div>
+            </div>
+
+            <!-- 联系我们 -->
+            <div class="content-section" id="section-contact">
+                <h1>联系我们</h1>
+                
+                <h2>商务合作</h2>
+                <p>邮箱：ai-animation@bilibili.com<br>工作日 9:00-18:00 回复</p>
+                
+                <h2>问题反馈</h2>
+                <p>邮箱：ai-feedback@bilibili.com<br>技术问题、平台建议等</p>
+                
+                <h2>运营对接</h2>
+                <p>签约后会有专属运营人员通过微信与您对接<br>请确保在资料填写时提供准确的微信号</p>
+                
+                <h2>公司地址</h2>
+                <p>上海市杨浦区政立路 485 号国正中心<br>上海幻电信息科技有限公司</p>
+
+                <div class="footer">
+                    <img src="https://www.bilibili.com/favicon.ico" alt="bilibili" class="footer-logo">
+                </div>
+            </div>
+
+            <!-- 注意事项 -->
+            <div class="content-section" id="section-notice">
+                <h1>注意事项</h1>
+                
+                <ol>
+                    <li>签约作品须为原创 AI 动画内容，禁止抄袭、搬运他人作品。</li>
+                    <li>作品内容需符合国家法律法规及 B 站社区规范，禁止涉及违法违规内容。</li>
+                    <li>合集下稿件时长须 ≥ 3 分钟，集数 ≥ 3 集方可申请提现。</li>
+                    <li>独家签约作品在合约期内不得在其他平台发布，违约将承担相应责任。</li>
+                    <li>平台有权对违规作品进行下架处理，并追回已发放的收益。</li>
+                    <li>收益结算以平台数据为准，如对数据有疑问可联系运营人员核实。</li>
+                    <li>平台保留对激励政策的最终解释权，政策调整将提前通知签约导演。</li>
+                </ol>
+
+                <div class="footer">
+                    <img src="https://www.bilibili.com/favicon.ico" alt="bilibili" class="footer-logo">
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function switchSection(sectionId, element) {
+            // 隐藏所有内容区
+            document.querySelectorAll('.content-section').forEach(s => {
+                s.classList.remove('active');
+            });
+            // 显示目标内容区
+            document.getElementById('section-' + sectionId).classList.add('active');
+
+            // 更新侧边栏选中状态
+            document.querySelectorAll('.sidebar-menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            element.classList.add('active');
+        }
+    </script>
+</body>
+</html>

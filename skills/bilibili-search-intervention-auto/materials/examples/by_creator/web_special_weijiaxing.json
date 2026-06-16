@@ -1,0 +1,35 @@
+{
+  "creator": "weijiaxing",
+  "material_type": "web_special",
+  "count": 2,
+  "items": [
+    {
+      "id": 42692,
+      "type": 1,
+      "title": "宋亚轩B站独家生日直播中",
+      "desc": "速戳观看>>",
+      "cover": "https://i0.hdslb.com/bfs/legacy/8acd11cb53d5c8397017124eac0788f515c9b343.jpg",
+      "re_type": 1,
+      "re_value": "https://live.bilibili.com/1894646334",
+      "corner": "",
+      "person": "weijiaxing",
+      "deleted": 0,
+      "ctime": 1772609985,
+      "mtime": 1772609985
+    },
+    {
+      "id": 42552,
+      "type": 1,
+      "title": "3月4日20点宋亚轩B站独家直播",
+      "desc": "速戳预约>>",
+      "cover": "https://i0.hdslb.com/bfs/legacy/3480db92644a4c6aaa6b4ad0676c2402ef60afca.png",
+      "re_type": 1,
+      "re_value": "https://www.bilibili.com/blackboard/era/wCFEQxumcAkxQJqN.html",
+      "corner": "",
+      "person": "weijiaxing",
+      "deleted": 0,
+      "ctime": 1772181719,
+      "mtime": 1772181719
+    }
+  ]
+}

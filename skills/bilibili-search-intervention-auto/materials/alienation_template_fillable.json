@@ -1,0 +1,128 @@
+{
+  "_配置说明": "春晚倒计时异化卡 - 需要填写的参数见下方",
+  "_创建步骤": [
+    "1. 上传封面图片，获取URL",
+    "2. 运行: python get_theme_color.py --config 本文件",
+    "3. 填写所有带 ★ 标记的必填参数",
+    "4. 运行: python create_alienation.py --config 本文件"
+  ],
+  
+  "title": "春晚异化卡",
+  "type": "alienation",
+  
+  "★ 步骤1: 封面上传": {
+    "说明": "使用 upload_image.py 上传封面图片",
+    "命令": "python upload_image.py --file 封面.png",
+    "cover_pic_url": "http://i0.hdslb.com/bfs/archive/填写上传后的URL.jpg"
+  },
+  
+  "★ 步骤2: 专题色": {
+    "说明": "自动从图片提取，或手动填写",
+    "自动获取": "python get_theme_color.py --config 本文件",
+    "theme_color": "#D53221"
+  },
+  
+  "cover_type": 3,
+  "cover_type说明": "3=倒计时模式（带倒计时功能）",
+  
+  "jump": {
+    "jump_url": "",
+    "is_jump": 0
+  },
+  
+  "extra_info": {
+    "is_show_title": false,
+    "is_avoidance": true,
+    "publish_status": 1,
+    
+    "★ 步骤3: 内容区模块": {
+      "说明": "5个Tab模块，填写对应的ID",
+      "模块1_预约直播": {
+        "child_type": 20,
+        "child_type说明": "20=卡片/模块",
+        "如何获取": "管理后台-内容管理-查找直播间卡片ID",
+        "child_value": "183058",
+        "child_title_style": 0,
+        "child_game_style": 0,
+        "child_hang_style": 0,
+        "publish_status": 1,
+        "is_fold": false
+      },
+      "模块2_二创投稿": {
+        "child_type": 16,
+        "child_type说明": "16=专题/活动",
+        "如何获取": "管理后台-活动中心-查找活动ID",
+        "child_value": "115982102234601",
+        "child_title_style": 2,
+        "child_game_style": 1,
+        "child_hang_style": 0,
+        "publish_status": 1,
+        "is_fold": false
+      },
+      "模块3_春晚官方": {
+        "child_type": 29,
+        "child_type说明": "29=合集",
+        "如何获取": "APP打开合集-分享-复制链接-提取数字ID",
+        "child_value": "1467002680",
+        "child_title_style": 0,
+        "child_game_style": 1,
+        "child_hang_style": 0,
+        "publish_status": 1,
+        "is_fold": false
+      },
+      "模块4_往届春晚": {
+        "child_type": 14,
+        "child_type说明": "14=视频/稿件",
+        "如何获取": "打开视频-BV号转aid（使用 bv2av 工具）",
+        "child_value": "501554611",
+        "child_title_style": 0,
+        "child_game_style": 1,
+        "child_hang_style": 1,
+        "publish_status": 1,
+        "is_fold": false
+      },
+      "模块5_春晚话题": {
+        "child_type": 33,
+        "child_type说明": "33=其他/自定义",
+        "如何获取": "根据业务需求自定义话题ID",
+        "child_value": "183492",
+        "child_title_style": 0,
+        "child_game_style": 1,
+        "child_hang_style": 0,
+        "publish_status": 1,
+        "is_fold": false
+      }
+    }
+  },
+  
+  "cover": {
+    "cover_type": 3,
+    "cover_pic_url": "同步骤1的URL",
+    "theme_color": "同步骤2的色值",
+    
+    "★ 步骤4: 倒计时配置": {
+      "countdown_time说明": "Unix时间戳（秒），目标直播开始时间",
+      "如何计算": "python -c \"import datetime; print(int(datetime.datetime(2026,2,17,20,0,0).timestamp()))\"",
+      "countdown_time": 1771243200
+    },
+    
+    "countdown_pic_url": "同步骤1的URL",
+    "countdown_num_pic_url": "倒计时数字框图片URL（可复用封面）",
+    "countdown_num_color": "#CF070A",
+    "countdown_time_color": "#FFFFFF",
+    
+    "★ 步骤5: 预约配置": {
+      "button_type": 3,
+      "button_type说明": "3=预约按钮",
+      "reserve_type": 2,
+      "reserve_type说明": "2=直播预约",
+      "如何获取直播间ID": "打开直播间 live.bilibili.com/xxxx，xxxx就是room_id",
+      "reserve_value": "5314301"
+    },
+    
+    "button_pic_url": "预约按钮图片URL",
+    "reserve_button_pic_url": "已预约按钮图片URL",
+    "fold_mode": 1,
+    "fold_count": 0
+  }
+}

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>导航卡物料配置信息 - ID: 183058</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .section-title {
+            font-size: 18px;
+            color: #333;
+            border-left: 4px solid #00a1d6;
+            padding-left: 12px;
+            margin-bottom: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        th {
+            background: #fafafa;
+            font-weight: 600;
+            color: #333;
+            width: 25%;
+        }
+        td {
+            color: #555;
+        }
+        tr:hover {
+            background: #f8f9fa;
+        }
+        .highlight {
+            background: #e6f7ff;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+            font-weight: 600;
+            color: #00a1d6;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin: 10px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #00a1d6;
+        }
+        .nav-item-number {
+            width: 32px;
+            height: 32px;
+            background: #00a1d6;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        .nav-item-info {
+            flex: 1;
+        }
+        .nav-item-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 6px;
+            font-size: 16px;
+        }
+        .nav-item-meta {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+        .nav-item-url {
+            font-size: 12px;
+            color: #00a1d6;
+            word-break: break-all;
+            font-family: monospace;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-left: 8px;
+        }
+        .badge-primary {
+            background: #00a1d6;
+            color: white;
+        }
+        .badge-secondary {
+            background: #f0f0f0;
+            color: #666;
+        }
+        .json-box {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: "Monaco", "Menlo", "Consolas", monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            color: #d4d4d4;
+            line-height: 1.5;
+        }
+        .json-key { color: #9cdcfe; }
+        .json-string { color: #ce9178; }
+        .json-number { color: #b5cea8; }
+        .json-boolean { color: #569cd6; }
+        .status-box {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .status-success {
+            background: #f6ffed;
+            border: 1px solid #b7eb8f;
+            color: #52c41a;
+        }
+        .status-success::before {
+            content: "✓";
+            margin-right: 6px;
+        }
+        .cover-preview {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 8px;
+            border: 1px solid #e8e8e8;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 导航卡物料配置信息</h1>
+        <div class="subtitle">
+            物料ID: <span class="highlight">183058</span> | 
+            类型: 导航卡 (Navigation Card) | 
+            项目: 2026大年初一联欢会 | 
+            生成时间: 2026-03-16
+        </div>
+
+        <!-- 基础信息 -->
+        <div class="section">
+            <h2 class="section-title">基础信息</h2>
+            <table>
+                <tr>
+                    <th>参数名</th>
+                    <th>值</th>
+                    <th>说明</th>
+                </tr>
+                <tr>
+                    <td>card_id</td>
+                    <td><span class="highlight">183058</span></td>
+                    <td>导航卡唯一标识</td>
+                </tr>
+                <tr>
+                    <td>title</td>
+                    <td><strong>2026大年初一联欢</strong></td>
+                    <td>导航卡标题</td>
+                </tr>
+                <tr>
+                    <td>type</td>
+                    <td><span class="highlight">3</span></td>
+                    <td>图片导航类型</td>
+                </tr>
+                <tr>
+                    <td>desc</td>
+                    <td>-</td>
+                    <td>描述信息</td>
+                </tr>
+                <tr>
+                    <td>module_count</td>
+                    <td><span class="highlight">4</span></td>
+                    <td>导航模块数量</td>
+                </tr>
+                <tr>
+                    <td>creator</td>
+                    <td>weijiaxing</td>
+                    <td>创建人</td>
+                </tr>
+                <tr>
+                    <td>ctime</td>
+                    <td>2025-01-24 12:10:17</td>
+                    <td>创建时间</td>
+                </tr>
+                <tr>
+                    <td>mtime</td>
+                    <td>2025-02-13 12:04:11</td>
+                    <td>最后修改时间</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 封面配置 -->
+        <div class="section">
+            <h2 class="section-title">封面配置</h2>
+            <table>
+                <tr>
+                    <th>参数名</th>
+                    <th>值</th>
+                    <th>说明</th>
+                </tr>
+                <tr>
+                    <td>cover_type</td>
+                    <td><span class="highlight">2</span></td>
+                    <td>氛围图类型</td>
+                </tr>
+                <tr>
+                    <td>sun_pic</td>
+                    <td><a href="http://i0.hdslb.com/bfs/archive/9c0ebe3e9f12f7984e62952d550be11424c3a9d7.jpg" target="_blank">查看图片</a></td>
+                    <td>日间模式封面</td>
+                </tr>
+                <tr>
+                    <td>night_pic</td>
+                    <td><a href="http://i0.hdslb.com/bfs/archive/9c0ebe3e9f12f7984e62952d550be11424c3a9d7.jpg" target="_blank">查看图片</a></td>
+                    <td>夜间模式封面</td>
+                </tr>
+                <tr>
+                    <td>width/height</td>
+                    <td>0 / 0</td>
+                    <td>自动计算</td>
+                </tr>
+                <tr>
+                    <td>color_type</td>
+                    <td>0</td>
+                    <td>颜色类型</td>
+                </tr>
+            </table>
+            <img src="http://i0.hdslb.com/bfs/archive/9c0ebe3e9f12f7984e62952d550be11424c3a9d7.jpg" alt="封面预览" class="cover-preview">
+        </div>
+
+        <!-- 导航项配置 -->
+        <div class="section">
+            <h2 class="section-title">导航项配置 (共3个)</h2>
+            
+            <div class="nav-item">
+                <div class="nav-item-number">1</div>
+                <div class="nav-item-info">
+                    <div class="nav-item-title">嘉宾阵容</div>
+                    <div class="nav-item-meta">跳转类型: URL链接 (re_type=1) | 可删除: 否</div>
+                    <div class="nav-item-url">https://www.bilibili.com/blackboard/era/Ciaayr59UueXX9NP.html?auto_media_playback=1#i3MYxrdiJi</div>
+                </div>
+            </div>
+            
+            <div class="nav-item">
+                <div class="nav-item-number">2</div>
+                <div class="nav-item-info">
+                    <div class="nav-item-title">节目单</div>
+                    <div class="nav-item-meta">跳转类型: URL链接 (re_type=1) | 可删除: 否</div>
+                    <div class="nav-item-url">https://www.bilibili.com/blackboard/era/gogWYZWDWb7xBFd5.html</div>
+                </div>
+            </div>
+            
+            <div class="nav-item">
+                <div class="nav-item-number">3</div>
+                <div class="nav-item-info">
+                    <div class="nav-item-title">节目详情</div>
+                    <div class="nav-item-meta">跳转类型: URL链接 (re_type=1) | 可删除: 否</div>
+                    <div class="nav-item-url">https://www.bilibili.com/bangumi/play/ep2801755</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 完整JSON -->
+        <div class="section">
+            <h2 class="section-title">完整 API 响应数据</h2>
+            <div class="json-box">{
+  "<span class="json-key">code</span>": <span class="json-number">0</span>,
+  "<span class="json-key">message</span>": "<span class="json-string">0</span>",
+  "<span class="json-key">ttl</span>": <span class="json-number">1</span>,
+  "<span class="json-key">data</span>": {
+    "<span class="json-key">page</span>": {
+      "<span class="json-key">pn</span>": <span class="json-number">1</span>,
+      "<span class="json-key">ps</span>": <span class="json-number">20</span>,
+      "<span class="json-key">total</span>": <span class="json-number">1</span>
+    },
+    "<span class="json-key">list</span>": [
+      {
+        "<span class="json-key">card_id</span>": <span class="json-number">183058</span>,
+        "<span class="json-key">type</span>": <span class="json-number">3</span>,
+        "<span class="json-key">title</span>": "<span class="json-string">2026大年初一联欢</span>",
+        "<span class="json-key">desc</span>": "",
+        "<span class="json-key">cover</span>": {
+          "<span class="json-key">cover_type</span>": <span class="json-number">2</span>,
+          "<span class="json-key">sun_pic</span>": "<span class="json-string">http://i0.hdslb.com/bfs/archive/9c0ebe3e9f12f7984e62952d550be11424c3a9d7.jpg</span>",
+          "<span class="json-key">night_pic</span>": "<span class="json-string">http://i0.hdslb.com/bfs/archive/9c0ebe3e9f12f7984e62952d550be11424c3a9d7.jpg</span>",
+          "<span class="json-key">width</span>": <span class="json-number">0</span>,
+          "<span class="json-key">height</span>": <span class="json-number">0</span>,
+          "<span class="json-key">color_type</span>": <span class="json-number">0</span>,
+          "<span class="json-key">color_value</span>": ""
+        },
+        "<span class="json-key">ctime</span>": <span class="json-number">1769236217</span>,
+        "<span class="json-key">mtime</span>": <span class="json-number">1770979451</span>,
+        "<span class="json-key">c_uname</span>": "<span class="json-string">weijiaxing</span>",
+        "<span class="json-key">m_uname</span>": "<span class="json-string">weijiaxing</span>",
+        "<span class="json-key">navigation</span>": {
+          "<span class="json-key">module_count</span>": <span class="json-number">4</span>,
+          "<span class="json-key">children</span>": <span class="json-boolean">null</span>,
+          "<span class="json-key">inline_children</span>": <span class="json-boolean">null</span>,
+          "<span class="json-key">pic_children</span>": [
+            {
+              "<span class="json-key">title</span>": "<span class="json-string">嘉宾阵容</span>",
+              "<span class="json-key">re_type</span>": <span class="json-number">1</span>,
+              "<span class="json-key">re_value</span>": "<span class="json-string">https://www.bilibili.com/blackboard/era/Ciaayr59UueXX9NP.html?auto_media_playback=1#i3MYxrdiJi</span>",
+              "<span class="json-key">deletable</span>": <span class="json-number">0</span>,
+              "<span class="json-key">pic_url</span>": ""
+            },
+            {
+              "<span class="json-key">title</span>": "<span class="json-string"> 节目单</span>",
+              "<span class="json-key">re_type</span>": <span class="json-number">1</span>,
+              "<span class="json-key">re_value</span>": "<span class="json-string">https://www.bilibili.com/blackboard/era/gogWYZWDWb7xBFd5.html</span>",
+              "<span class="json-key">deletable</span>": <span class="json-number">0</span>,
+              "<span class="json-key">pic_url</span>": ""
+            },
+            {
+              "<span class="json-key">title</span>": "<span class="json-string">节目详情</span>",
+              "<span class="json-key">re_type</span>": <span class="json-number">1</span>,
+              "<span class="json-key">re_value</span>": "<span class="json-string">https://www.bilibili.com/bangumi/play/ep2801755</span>",
+              "<span class="json-key">deletable</span>": <span class="json-number">0</span>,
+              "<span class="json-key">pic_url</span>": ""
+            }
+          ]
+        }
+      }
+    ]
+  }
+}</div>
+        </div>
+    </div>
+</body>
+</html>

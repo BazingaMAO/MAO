@@ -1,0 +1,98 @@
+{
+  "spread_id": 1262471,
+  "card_type": 6,
+  "start_time": "2026-03-13 19:42:38",
+  "end_time": "2026-03-30 00:00:00",
+  "operator_id": 33433,
+  "operator_name": "rongzhixu",
+  "article_id": "165439",
+  "card_id": 0,
+  "title": "王者荣耀挑杯主播邀请赛",
+  "img_url": "",
+  "redirect_url": "",
+  "valid_status": 0,
+  "deliver_status": 1,
+  "del_status": 0,
+  "apply_reason": "活动热搜干预",
+  "position": 1,
+  "is_cycle": 0,
+  "check": 1,
+  "card": 1,
+  "rec_reason": "",
+  "search_group": "main_search",
+  "platform": 1,
+  "plan_id": 0,
+  "group_id": 1430,
+  "group_name": "游戏直播—运营三组",
+  "labels": [
+    "9"
+  ],
+  "refuse_reason": "",
+  "comet_process_id": "",
+  "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":1430}",
+  "plat_ver": [
+    {
+      "plat": "0",
+      "conditions": "gt",
+      "build": "5210020"
+    },
+    {
+      "plat": "1",
+      "conditions": "gt",
+      "build": "6510"
+    },
+    {
+      "plat": "91",
+      "conditions": "gt",
+      "build": "8219999"
+    }
+  ],
+  "queries": [
+    "挑杯主播预选赛",
+    "王者荣耀挑杯",
+    "王者荣耀挑战者杯",
+    "挑战者杯",
+    "挑杯",
+    "赖神",
+    "梦之队"
+  ],
+  "extra_info": {
+    "show_more": 1,
+    "show_title": "",
+    "jump_entrance": 0,
+    "button_name": "",
+    "title": "",
+    "img_url": "",
+    "re_type": 0,
+    "re_value": "",
+    "wiki": {
+      "corner_type": 0,
+      "corner_text": "",
+      "corner_sun_url": "",
+      "corner_night_url": "",
+      "corner_height": 0,
+      "corner_width": 0
+    },
+    "card_id": 0,
+    "business_group": "",
+    "card_style": 0,
+    "inline_avid": 0,
+    "is_hide_title": 0,
+    "media_list_type": 0,
+    "is_display_comments": false,
+    "comment_ids": null,
+    "business_group_id": 1430
+  },
+  "uid": "33433",
+  "cover_info": {
+    "cover": ""
+  },
+  "bvid": "",
+  "state": "",
+  "exp_state": 0,
+  "exp_start_time": "0001-01-01 00:00:00",
+  "exp_end_time": "0001-01-01 00:00:00",
+  "name": "",
+  "silence": 0,
+  "follower": 0
+}

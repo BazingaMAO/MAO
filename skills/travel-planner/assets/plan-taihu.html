@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>太湖亲子游 · 两天一晚</title>
+<style>
+  :root { --primary: #0ea5e9; --primary-light: #e0f2fe; --text: #1f2937; --text-light: #6b7280; --bg: #f0f9ff; --card: #ffffff; --border: #e5e7eb; --accent: #f59e0b; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
+  .container { max-width: 800px; margin: 0 auto; }
+  .header { background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%); color: white; padding: 40px 30px; border-radius: 16px; margin-bottom: 24px; text-align: center; }
+  .header h1 { font-size: 2rem; margin-bottom: 8px; }
+  .header .subtitle { opacity: 0.9; font-size: 1rem; }
+  .tag { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; margin: 4px; }
+  .info-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .info-card { background: var(--card); padding: 16px; border-radius: 12px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .info-card .label { font-size: 0.75rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .info-card .value { font-size: 1.1rem; font-weight: 600; color: var(--text); }
+  .day-section { background: var(--card); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .day-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 2px solid var(--primary-light); }
+  .day-badge { background: var(--primary); color: white; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; flex-shrink: 0; }
+  .day-title { flex: 1; }
+  .day-title h2 { font-size: 1.25rem; margin-bottom: 4px; }
+  .day-title .theme { color: var(--text-light); font-size: 0.9rem; }
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .activity { position: relative; padding: 16px 0; padding-left: 20px; }
+  .activity::before { content: ''; position: absolute; left: -24px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--primary); border: 2px solid var(--card); }
+  .activity-time { font-size: 0.85rem; color: var(--primary); font-weight: 600; margin-bottom: 4px; }
+  .activity-type { display: inline-block; font-size: 0.7rem; padding: 2px 8px; border-radius: 4px; background: var(--primary-light); color: var(--primary); margin-bottom: 6px; margin-right: 4px; }
+  .activity-name { font-size: 1.05rem; font-weight: 600; margin-bottom: 4px; }
+  .activity-desc { color: var(--text-light); font-size: 0.9rem; }
+  .activity-notes { margin-top: 8px; padding: 8px 12px; background: #fef3c7; border-radius: 8px; font-size: 0.85rem; color: #92400e; }
+  .hotel-card { background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%); border: 2px solid var(--primary); border-radius: 12px; padding: 16px; margin: 12px 0; }
+  .hotel-card h4 { color: var(--primary); margin-bottom: 8px; }
+  .hotel-card ul { list-style: none; font-size: 0.9rem; }
+  .hotel-card li { padding: 2px 0; }
+  .tips-section { background: var(--card); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .tips-section h3 { font-size: 1.1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .tips-section ul { list-style: none; }
+  .tips-section li { padding: 6px 0; padding-left: 20px; position: relative; }
+  .tips-section li::before { content: '•'; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
+  .budget-section { background: var(--card); border-radius: 16px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .budget-section h3 { font-size: 1.1rem; margin-bottom: 16px; }
+  .budget-table { width: 100%; border-collapse: collapse; }
+  .budget-table th, .budget-table td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .budget-table th { color: var(--text-light); font-weight: 500; font-size: 0.9rem; }
+  .budget-table .total { font-weight: 700; font-size: 1.1rem; color: var(--primary); }
+  .notice { background: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-bottom: 20px; font-size: 0.9rem; color: #991b1b; }
+  .highlight { background: #fef9c3; padding: 2px 6px; border-radius: 4px; }
+  @media (max-width: 600px) { .header h1 { font-size: 1.5rem; } .day-header { flex-direction: column; align-items: flex-start; } .info-cards { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>🌊 太湖亲子游</h1>
+    <div class="subtitle">两天一晚 · 上海自驾1.5h · 湖光山色</div>
+    <div style="margin-top:12px">
+      <span class="tag">湖景风光</span>
+      <span class="tag">温泉/水世界</span>
+      <span class="tag">环湖骑行</span>
+      <span class="tag">度假酒店</span>
+    </div>
+  </div>
+
+  <div class="notice">
+    ⚠️ 太湖区域<span class="highlight">非传统溯溪目的地</span>，以水世界/温泉/湖边玩水为主。若<strong>溯溪是硬需求</strong>，建议优先考虑安吉方案。
+  </div>
+
+  <div class="info-cards">
+    <div class="info-card"><div class="label">人数</div><div class="value">7人（5大2小）</div></div>
+    <div class="info-card"><div class="label">天数</div><div class="value">2天1晚</div></div>
+    <div class="info-card"><div class="label">交通</div><div class="value">自驾</div></div>
+    <div class="info-card"><div class="label">节奏</div><div class="value">悠闲亲子</div></div>
+  </div>
+
+  <!-- Day 1 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge">1</div>
+      <div class="day-title">
+        <h2>抵达太湖 · 湖边度假</h2>
+        <div class="theme">湖光水色 · 温泉/水世界</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="activity">
+        <div class="activity-time">08:30 - 10:00</div>
+        <span class="activity-type">交通</span>
+        <div class="activity-name">上海出发 → 太湖（湖州/苏州段）</div>
+        <div class="activity-desc">自驾约1.5小时。建议湖州太湖旅游度假区，酒店选择更多。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">10:00 - 12:00</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">太湖古镇 / 渔人码头</div>
+        <div class="activity-desc">湖边漫步，看太湖风光。渔人码头有湖滨步道，适合推车散步。</div>
+        <div class="activity-notes">🌊 可在湖边浅滩区踩水（注意安全，3岁娃需大人全程牵手）</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">12:00 - 13:30</div>
+        <span class="activity-type">餐厅</span>
+        <div class="activity-name">太湖三白 / 农家菜</div>
+        <div class="activity-desc">白鱼、银鱼、白虾是特色。选有儿童座椅的餐厅。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">14:00 - 17:00</div>
+        <span class="activity-type">酒店</span>
+        <div class="activity-name">入住酒店 + 水世界/温泉/泳池</div>
+        <div class="activity-desc">太湖亲子酒店通常有室内水乐园或温泉池，适合幼儿玩水。</div>
+        <div class="activity-notes">💡 3岁娃建议选有儿童戏水池的酒店，温泉注意水温不宜过高</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">17:00 - 18:00</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">湖边日落 / 环湖骑行</div>
+        <div class="activity-desc">太湖日落很美。部分酒店提供亲子自行车，可沿湖慢骑。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">18:00 - 19:30</div>
+        <span class="activity-type">餐厅</span>
+        <div class="activity-name">酒店晚餐</div>
+        <div class="activity-desc">度假酒店餐厅一般口味适中，可要求做清淡儿童餐。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">19:30 - 20:30</div>
+        <span class="activity-type">休闲</span>
+        <div class="activity-name">酒店夜游 / 太湖烟花（周末/节假日）</div>
+        <div class="activity-desc">部分酒店周末有烟花秀或灯光秀，提前向前台确认。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 2 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge">2</div>
+      <div class="day-title">
+        <h2>湿地/动物园 · 返程</h2>
+        <div class="theme">自然探索 · 轻松返程</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="activity">
+        <div class="activity-time">08:00 - 09:30</div>
+        <span class="activity-type">酒店</span>
+        <div class="activity-name">早餐 + 酒店儿童乐园</div>
+        <div class="activity-desc">让小朋友在游乐园再玩一会儿，充分放电。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">10:00 - 12:00</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">龙之梦动物园 / 图影湿地公园（二选一）</div>
+        <div class="activity-desc">龙之梦有大型动物园+儿童乐园；图影湿地可坐船看水鸟。</div>
+        <div class="activity-notes">🦒 龙之梦动物园可自驾进入（车行区），小朋友在车上看动物很安全</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">12:00 - 13:00</div>
+        <span class="activity-type">餐厅</span>
+        <div class="activity-name">景区/周边午餐</div>
+        <div class="activity-desc">简餐为主，或开车到长兴县城吃本地菜。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">13:00 - 14:00</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">湖边散步/挖沙（可选）</div>
+        <div class="activity-desc">部分湖滩有细沙，可带挖沙工具让孩子玩一会儿。</div>
+        <div class="activity-notes">💡 备好挖沙工具+湿巾，玩完收拾干净直接返程</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">14:00 - 15:30</div>
+        <span class="activity-type">交通</span>
+        <div class="activity-name">返程回上海</div>
+        <div class="activity-desc">下午2点出发，避开晚高峰。车程1.5h，娃可午睡。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 酒店推荐 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge" style="background:#f59e0b">🏨</div>
+      <div class="day-title">
+        <h2>酒店推荐</h2>
+        <div class="theme">湖景亲子 · 水乐园/温泉</div>
+      </div>
+    </div>
+    <div class="hotel-card">
+      <h4>🥇 湖州太湖龙之梦钻石酒店 / 动物世界大酒店</h4>
+      <ul>
+        <li>✅ 亲子主题酒店，房间有动物元素装饰</li>
+        <li>✅ 配套动物园、水世界、马戏城</li>
+        <li>✅ 酒店有观景阳台可看太湖/动物园</li>
+        <li>⚠️ 节假日人多，早餐可能排队；价格浮动大（800-2000/晚）</li>
+      </ul>
+    </div>
+    <div class="hotel-card">
+      <h4>🥈 太湖君澜温泉度假酒店 / 湖州喜来登</h4>
+      <ul>
+        <li>✅ 高端度假酒店，室内外温泉池</li>
+        <li>✅ 室内恒温泳池适合幼儿</li>
+        <li>✅ 酒店园林大，可散步看湖景</li>
+        <li>⚠️ 喜来登（月亮酒店）地标性强但价格高（1500+/晚）</li>
+      </ul>
+    </div>
+    <div class="hotel-card">
+      <h4>🥉 长兴开元芳草地 / 原乡小镇民宿</h4>
+      <ul>
+        <li>✅ 芳草地有农场可喂小动物（羊、兔子、孔雀）</li>
+        <li>✅ 户外空间大，适合娃奔跑</li>
+        <li>✅ 性价比高（600-1200/晚）</li>
+        <li>⚠️ 距离太湖主景区约20分钟车程</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 实用贴士 -->
+  <div class="tips-section">
+    <h3>💡 太湖出行贴士</h3>
+    <ul>
+      <li>太湖区域五一气温约20-28℃，注意防晒，湖边风大带薄外套</li>
+      <li>湖边玩水注意：太湖非封闭水域，3岁娃必须大人全程陪同</li>
+      <li>龙之梦度假区规模大，各景点间需开车或接驳车，提前规划路线</li>
+      <li>若想体验"溯溪感"，建议选有温泉/水世界的酒店，室内玩水更安全</li>
+      <li>太湖古镇晚上的烟花秀值得一看，但声音大，胆小的小朋友站远些</li>
+    </ul>
+  </div>
+
+  <!-- 预算 -->
+  <div class="budget-section">
+    <h3>💰 预算参考（7人2天1晚）</h3>
+    <table class="budget-table">
+      <tr><th>项目</th><th>预估金额</th></tr>
+      <tr><td>住宿（1晚×2-3间房）</td><td>1200 - 4000</td></tr>
+      <tr><td>餐饮（4顿）</td><td>1000 - 1800</td></tr>
+      <tr><td>门票（动物园/湿地）</td><td>400 - 800</td></tr>
+      <tr><td>油费+高速</td><td>300 - 400</td></tr>
+      <tr class="total"><td>合计</td><td>2900 - 7000</td></tr>
+      <tr><td colspan="2" style="font-size:0.85rem;color:var(--text-light);padding-top:8px">* 龙之梦套票可能更划算，建议官网查询套餐</td></tr>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>

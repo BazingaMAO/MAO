@@ -1,0 +1,329 @@
+# 搜索干预物料模板 - 导航卡（完整版）
+# 接口: 列表 GET /x/admin/feed/card/navigation/list
+#      创建 POST /x/admin/feed/card/navigation/add
+# 配置界面: 图文导航卡 / 金刚位样式
+
+type: navigation_card
+description: 导航卡（搜索结果页导航模块）- 支持图文导航和金刚位样式
+
+# API 端点
+api:
+  list: "https://manager.bilibili.co/x/admin/feed/card/navigation/list"
+  # create: "https://manager.bilibili.co/x/admin/feed/card/navigation/add"
+  # detail: "https://manager.bilibili.co/x/admin/feed/card/navigation/detail"
+
+# ============================================
+# 一、卡片类型 (type)
+# ============================================
+types:
+  1: "基础导航"
+  2: "图标导航"
+  3: "图片导航"  # 最常用，带 pic_children
+  4: "混合导航"
+
+# ============================================
+# 二、卡片样式 (style_type / card_style)
+# ============================================
+# 对应配置界面中的"卡片样式"选项
+#
+# 样式一：节点背景图 (默认样式)
+# 样式二：节点自定义图 
+# 样式三：顶bar背景图
+# 样式四：金刚位样式
+#
+style_types:
+  node_background:      # 节点背景图样式
+    name: "节点背景图"
+    description: "默认节点背景图，八色任选其一"
+    cover_type: 2       # API中的 cover_type
+    specs:
+      color_count: 8    # 8种预设颜色可选
+      
+  node_custom:          # 节点自定义图样式
+    name: "节点自定义图"
+    description: "节点自定义背景图"
+    cover_type: 2
+    specs:
+      width: 1053
+      height: 204
+      format: ["JPG", "PNG"]
+      max_size: "5MB"
+      note: "注意图片花色不能影响文字阅读"
+      
+  topbar:               # 顶bar背景图样式
+    name: "顶bar背景图"
+    description: "顶bar样式背景图"
+    cover_type: 2
+    specs:
+      color_count: 8    # 8种预设颜色可选
+      
+  kingkong:             # 【金刚位样式】- 新增
+    name: "【金刚位样式】"
+    description: "金刚位样式，每个节点独立背景图，支持更灵活的视觉设计"
+    cover_type: 2
+    is_new: true        # 标记为新增样式
+    specs:
+      button_image:     # 每个按钮需要独立上传背景图
+        width: 1053
+        height: 204
+        format: ["JPG", "PNG"]
+        max_size: "5MB"
+        per_button: true  # 每个按钮都需要单独配置
+      note: "金刚位样式下，每个按钮的 pic_url 字段必填"
+
+# ============================================
+# 三、卡片模式 (module_count / 节点数量)
+# ============================================
+# 对应配置界面中的"卡片模式"
+# 支持 2/3/4/5/6/8/10 个节点
+module_counts:
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 8
+  - 10
+
+# ============================================
+# 四、节点色 (color_type / node_color)
+# ============================================
+# 对应配置界面中的"节点色" - 8种预设颜色
+node_colors:
+  1: { name: "紫色", value: "#8B7CB3", desc: "默认" }
+  2: { name: "蓝色", value: "#6B8EC7", desc: "" }
+  3: { name: "青色", value: "#7AB8C7", desc: "" }
+  4: { name: "绿色", value: "#7BC4A8", desc: "" }
+  5: { name: "黄绿", value: "#B8C47B", desc: "" }
+  6: { name: "黄色", value: "#C4A87B", desc: "" }
+  7: { name: "粉色", value: "#C47B8E", desc: "" }
+  8: { name: "淡紫", value: "#B8A8C4", desc: "" }
+
+# ============================================
+# 五、导航项配置 (buttons / pic_children)
+# ============================================
+button_config:
+  title:                # 展示文案
+    required: true
+    max_length: 8       # 最多8个字
+    recommended: "2-4字" # 建议2-4字
+    placeholder: "请输入展示文案"
+    
+  pic_url:              # 背景图（金刚位样式）
+    required: true      # 金刚位样式必填
+    specs:
+      format: ["JPG", "PNG"]
+      max_size: "5MB"
+      
+  re_type:              # 跳转类型
+    required: true
+    options:
+      1: "URL链接"
+      2: "视频"
+      3: "专栏"
+      4: "活动"
+      5: "话题"
+      
+  re_value:             # 跳转链接
+    required: true
+    placeholder: "https://..."
+
+# ============================================
+# 六、封面配置 (cover)
+# ============================================
+cover:
+  cover_type: 2         # 固定值 2（氛围图）
+  sun_pic: ""           # 日间模式图片
+  night_pic: ""         # 夜间模式图片
+  width: 0              # 自动
+  height: 0             # 自动
+  color_type: 0         # 节点色类型 (1-8)
+  color_value: ""       # 自定义颜色值（如使用预设色则为空）
+
+# ============================================
+# 七、导航内容 (navigation)
+# ============================================
+navigation:
+  module_count: 4       # 节点/模块数量 (2/3/4/5/6/8/10)
+  children: []          # 基础导航子项（样式一/三使用）
+  inline_children: []   # 行内导航子项
+  pic_children:         # 图片导航子项（样式二/金刚位使用）
+    - title: ""         # 导航项标题（展示文案）
+      re_type: 1        # 跳转类型
+      re_value: ""      # 跳转链接
+      deletable: 0      # 是否可删除
+      pic_url: ""       # 背景图URL（金刚位样式必填）
+
+# ============================================
+# 八、完整请求参数模板
+# ============================================
+request_template:
+  id: 0
+  type: 3               # 导航卡类型：3=图片导航
+  title: ""             # 卡片标题（后台定位用，不对用户展示）
+  desc: ""              # 描述
+  
+  # 封面/样式配置
+  cover:
+    cover_type: 2       # 固定值
+    sun_pic: ""         # 日间图片（样式二/金刚位使用）
+    night_pic: ""       # 夜间图片
+    width: 0
+    height: 0
+    color_type: 1       # 节点色 (1-8)
+    color_value: ""
+  
+  # 导航内容
+  navigation:
+    module_count: 4     # 节点数量
+    children: []        # 样式一/三：基础导航
+    inline_children: []
+    pic_children:       # 样式二/金刚位：图片导航
+      - title: "嘉宾"   # 展示文案（建议2-4字）
+        re_type: 1      # 1=URL
+        re_value: "https://www.bilibili.com/blackboard/xxx.html"
+        deletable: 0
+        pic_url: ""     # 金刚位样式需上传背景图
+      - title: "节目单"
+        re_type: 1
+        re_value: "https://www.bilibili.com/blackboard/yyy.html"
+        deletable: 0
+        pic_url: ""
+
+# ============================================
+# 九、不同样式的配置示例
+# ============================================
+examples:
+  # 示例1: 节点背景图样式（样式一）- 8色任选
+  - name: "节点背景图样式（8色）"
+    style: "node_background"
+    config:
+      type: 3
+      title: "笑晚导航卡-样式一"
+      cover:
+        cover_type: 2
+        color_type: 1      # 选用紫色
+        sun_pic: ""
+        night_pic: ""
+      navigation:
+        module_count: 4
+        pic_children:
+          - { title: "嘉宾阵容", re_type: 1, re_value: "https://...", deletable: 0, pic_url: "" }
+          - { title: "节目单", re_type: 1, re_value: "https://...", deletable: 0, pic_url: "" }
+          - { title: "二创", re_type: 1, re_value: "https://...", deletable: 0, pic_url: "" }
+          - { title: "讨论", re_type: 1, re_value: "https://...", deletable: 0, pic_url: "" }
+
+  # 示例2: 节点自定义图样式（样式二）
+  - name: "节点自定义图样式"
+    style: "node_custom"
+    config:
+      type: 3
+      title: "笑晚导航卡-样式二"
+      cover:
+        cover_type: 2
+        sun_pic: "http://i0.hdslb.com/bfs/archive/custom_bg.jpg"  # 1053*204
+        night_pic: "http://i0.hdslb.com/bfs/archive/custom_bg.jpg"
+      navigation:
+        module_count: 4
+        pic_children:
+          - { title: "嘉宾", re_type: 1, re_value: "https://...", deletable: 0, pic_url: "" }
+          - { title: "节目", re_type: 1, re_value: "https://...", deletable: 0, pic_url: "" }
+
+  # 示例3: 顶bar背景图样式（样式三）
+  - name: "顶bar背景图样式"
+    style: "topbar"
+    config:
+      type: 3
+      title: "笑晚导航卡-顶bar"
+      cover:
+        cover_type: 2
+        color_type: 3      # 青色
+      navigation:
+        module_count: 4
+        pic_children: []
+
+  # 示例4: 【金刚位样式】- 新增样式
+  - name: "【金刚位样式】- 每个按钮独立背景图"
+    style: "kingkong"
+    is_new: true
+    config:
+      type: 3
+      title: "笑晚导航卡-金刚位"
+      cover:
+        cover_type: 2
+        # 注意：金刚位样式不需要设置 color_type，每个按钮用自己的 pic_url
+      navigation:
+        module_count: 4
+        pic_children:
+          - title: "嘉宾"
+            re_type: 1
+            re_value: "https://www.bilibili.com/blackboard/guest.html"
+            deletable: 0
+            pic_url: "http://i0.hdslb.com/bfs/archive/btn1_bg.jpg"  # 【必填】按钮1独立背景图
+          - title: "节目单"
+            re_type: 1
+            re_value: "https://www.bilibili.com/blackboard/program.html"
+            deletable: 0
+            pic_url: "http://i0.hdslb.com/bfs/archive/btn2_bg.jpg"  # 【必填】按钮2独立背景图
+          - title: "二创"
+            re_type: 1
+            re_value: "https://www.bilibili.com/topic/creation.html"
+            deletable: 0
+            pic_url: "http://i0.hdslb.com/bfs/archive/btn3_bg.jpg"  # 【必填】按钮3独立背景图
+          - title: "讨论"
+            re_type: 1
+            re_value: "https://www.bilibili.com/v/topic/detail?topic_id=xxx"
+            deletable: 0
+            pic_url: "http://i0.hdslb.com/bfs/archive/btn4_bg.jpg"  # 【必填】按钮4独立背景图
+
+# ============================================
+# 十、响应字段说明
+# ============================================
+response_fields:
+  card_id: "卡片ID"
+  type: "导航卡类型 (1-4)"
+  title: "卡片标题（后台用）"
+  desc: "描述"
+  cover: "封面/样式配置"
+    cover_type: "封面类型 (固定2)"
+    sun_pic: "日间图片"
+    night_pic: "夜间图片"
+    color_type: "节点色 (1-8)"
+  navigation: "导航内容"
+    module_count: "节点数量 (2/3/4/5/6/8/10)"
+    pic_children: "导航项列表"
+      title: "展示文案"
+      re_type: "跳转类型 (1-5)"
+      re_value: "跳转链接"
+      pic_url: "按钮背景图（金刚位）"
+  ctime: "创建时间"
+  mtime: "修改时间"
+  c_uname: "创建者"
+  m_uname: "修改者"
+
+# ============================================
+# 十一、配置界面截图对应关系
+# ============================================
+ui_mapping:
+  "卡片类型": "type (固定3=图文导航卡)"
+  "卡片标题": "title (后台定位用)"
+  "卡片模式/节点数量": "navigation.module_count (2/3/4/5/6/8/10)"
+  "卡片背景图": 
+    "节点背景图(样式一)": "cover.color_type=1-8 (8色任选)"
+    "节点自定义图(样式二)": "cover.sun_pic/night_pic (统一背景图)"
+    "顶bar背景图(样式三)": "cover.color_type=1-8 (8色任选)"
+    "【金刚位样式】(样式四)": "pic_children[i].pic_url (每个按钮独立背景图)"
+  "展示文案": "pic_children[i].title (建议2-4字，最多8字)"
+  "跳转链接": "pic_children[i].re_value"
+  "跳转类型": "pic_children[i].re_type (1=URL,2=视频,3=专栏,4=活动,5=话题)"
+  "背景图上传": "pic_children[i].pic_url (【金刚位样式】每个按钮独立上传，尺寸1053*204)"
+
+# ============================================
+# 十二、注意事项
+# ============================================
+notes:
+  - "卡片标题仅做后台定位查询，不对用户展示"
+  - "展示文案建议2-4字，最多不超过8个字"
+  - "节点自定义图尺寸：1053*204，格式JPG/PNG，大小不超过5M"
+  - "金刚位样式每个按钮需要独立上传背景图"
+  - "确定后生成卡片ID，再到搜索2.0后台配置干预"

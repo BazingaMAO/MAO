@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>皮克斯哔看榜 - 产品需求文档</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            background: #fff;
+        }
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 48px 0 24px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #00b5e5;
+        }
+        h2 {
+            font-size: 22px;
+            font-weight: 600;
+            color: #2a2a2a;
+            margin: 36px 0 18px;
+            padding-left: 12px;
+            border-left: 4px solid #00b5e5;
+        }
+        h3 {
+            font-size: 17px;
+            font-weight: 600;
+            color: #333;
+            margin: 28px 0 14px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 13px;
+        }
+        th {
+            background: #f5f7fa;
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #1a1a1a;
+            border-top: 2px solid #e0e0e0;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e8e8e8;
+            vertical-align: top;
+        }
+        code {
+            font-family: "SF Mono", Monaco, "Courier New", monospace;
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #e83e8c;
+        }
+        blockquote {
+            margin: 20px 0;
+            padding: 16px 20px;
+            background: #e6f7ff;
+            border-left: 4px solid #00b5e5;
+            border-radius: 0 8px 8px 0;
+        }
+        blockquote p {
+            margin: 0;
+            color: #0066aa;
+        }
+        ul, ol {
+            margin: 16px 0;
+            padding-left: 28px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .cover {
+            text-align: center;
+            padding: 80px 40px;
+            margin-bottom: 60px;
+        }
+        .cover h1 {
+            font-size: 36px;
+            border: none;
+            margin: 24px 0;
+        }
+        .cover .subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-top: 16px;
+        }
+        .cover .meta {
+            font-size: 14px;
+            color: #999;
+            margin-top: 40px;
+        }
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #e0e0e0, transparent);
+            margin: 40px 0;
+        }
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            background: #00b5e5;
+            color: white;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+            margin-right: 4px;
+        }
+        .tag.success { background: #52c41a; }
+        .tag.warning { background: #faad14; }
+        .mention {
+            color: #00b5e5;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- 封面 -->
+    <div class="cover">
+        <div style="font-size: 64px; margin-bottom: 24px;">🎬</div>
+        <h1>皮克斯哔看榜</h1>
+        <div class="subtitle">产品需求文档 (PRD)</div>
+        <div class="meta">
+            <p>创建日期：2026-03-24</p>
+            <p>产品负责人：<span class="mention">@MAO</span></p>
+        </div>
+    </div>
+    
+    <div class="divider"></div>
+    
+    <!-- 第一章 -->
+    <h1>一、需求背景</h1>
+    
+    <h2>1.1 背景说明</h2>
+    <p>哔看度榜单现有多个垂类榜单，为满足用户对皮克斯（Pixar）内容的需求，需新增<strong>皮克斯哔看榜</strong>，展示皮克斯相关影视内容的播放量排行。</p>
+    
+    <h2>1.2 需求目标</h2>
+    <table>
+        <tr><th>目标类型</th><th>具体目标</th></tr>
+        <tr><td><span class="tag">业务目标</span></td><td>丰富哔看度榜单垂类，满足皮克斯内容消费场景</td></tr>
+        <tr><td><span class="tag success">数据目标</span></td><td>新增皮克斯专属榜单入口，提升相关内容曝光</td></tr>
+        <tr><td><span class="tag warning">用户体验</span></td><td>用户可快速找到皮克斯热门内容排行</td></tr>
+    </table>
+    
+    <div class="divider"></div>
+    
+    <!-- 第二章 -->
+    <h1>二、需求详情</h1>
+    
+    <h2>2.1 一句话概述</h2>
+    <blockquote><p>在哔看度榜单中新增「皮克斯哔看榜」，展示皮克斯影视内容的播放量排行。</p></blockquote>
+    
+    <h2>2.2 榜单配置需求</h2>
+    
+    <h3>网关配置项</h3>
+    <table>
+        <tr>
+            <th>配置项</th>
+            <th>说明</th>
+            <th>示例值</th>
+        </tr>
+        <tr>
+            <td>榜单名称</td>
+            <td>展示在榜单页面的标题</td>
+            <td>皮克斯哔看榜</td>
+        </tr>
+        <tr>
+            <td>背景图片</td>
+            <td>榜单页面顶部背景图URL</td>
+            <td>https://example.com/pixar-bg.jpg</td>
+        </tr>
+        <tr>
+            <td>底色</td>
+            <td>榜单页面主题色（Hex格式）</td>
+            <td>#00b5e5</td>
+        </tr>
+        <tr>
+            <td>Media ID池子</td>
+            <td>皮克斯相关内容Media ID列表</td>
+            <td>[12345, 12346, 12347, ...]</td>
+        </tr>
+    </table>
+    
+    <h3>配置示例</h3>
+    <pre style="background: #f8f9fa; padding: 16px 20px; border-radius: 8px; border-left: 4px solid #00b5e5; font-size: 13px;">
+{
+  "ranking_name": "皮克斯哔看榜",
+  "background_image": "https://example.com/pixar-bg.jpg",
+  "theme_color": "#00b5e5",
+  "media_id_pool": [
+    12345, 12346, 12347, 12348, 12349,
+    12350, 12351, 12352, 12353, 12354
+  ]
+}</pre>
+    
+    <div class="divider"></div>
+    
+    <!-- 第三章 -->
+    <h1>三、业务规则</h1>
+    
+    <h2>3.1 榜单规则</h2>
+    <ul>
+        <li>数据来源：Media ID池子中指定的皮克斯相关内容</li>
+        <li>排序规则：按播放量倒序排列</li>
+        <li>更新频率：与现有哔看度榜单保持一致（T+1）</li>
+    </ul>
+    
+    <h2>3.2 展示规则</h2>
+    <ul>
+        <li>榜单入口：在哔看度榜单分类中展示「皮克斯」标签</li>
+        <li>页面样式：使用配置的底色作为主题色，背景图作为顶部Banner</li>
+        <li>内容展示：展示Media ID对应的视频/剧集封面、标题、播放量</li>
+    </ul>
+    
+    <div class="divider"></div>
+    
+    <!-- 第四章 -->
+    <h1>四、对接依赖</h1>
+    
+    <h2>4.1 接口对接</h2>
+    <table>
+        <tr><th>数据类型</th><th>研发负责人</th><th>产品负责人</th><th>备注</th></tr>
+        <tr><td>网关榜单配置</td><td><span class="mention">@网关开发</span></td><td><span class="mention">@MAO</span></td><td>新增皮克斯榜单配置</td></tr>
+        <tr><td>Media ID池子维护</td><td><span class="mention">@运营</span></td><td><span class="mention">@MAO</span></td><td>皮克斯内容Media ID录入</td></tr>
+    </table>
+    
+    <blockquote style="background: #fff1f0; border-left-color: #ff4d4f;">
+        <p><strong>⚠️ 注意事项</strong></p>
+        <p>本需求<strong>仅依赖网关开发</strong>，无需改动其他系统。网关侧只需完成榜单配置即可上线。</p>
+    </blockquote>
+    
+    <div class="divider"></div>
+    
+    <!-- 第五章 -->
+    <h1>五、验收标准</h1>
+    
+    <h2>5.1 功能验收</h2>
+    <table>
+        <tr><th>验收项</th><th>验收标准</th><th>优先级</th></tr>
+        <tr><td>榜单配置</td><td>网关可正常配置皮克斯榜单的背景图、底色、Media ID池子</td><td>P0</td></tr>
+        <tr><td>榜单展示</td><td>哔看度榜单页面正常展示「皮克斯」入口</td><td>P0</td></tr>
+        <tr><td>内容排序</td><td>榜单内容按播放量正确排序</td><td>P0</td></tr>
+        <tr><td>样式展示</td><td>页面主题色、背景图与配置一致</td><td>P1</td></tr>
+    </table>
+    
+    <p style="text-align: center; color: #999; margin-top: 60px;">— 文档结束 —</p>
+</body>
+</html>

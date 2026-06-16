@@ -1,0 +1,62 @@
+{
+  "card_id": 187493,
+  "type": 3,
+  "title": "高考倒计时84天",
+  "desc": "",
+  "cover": {
+    "cover_type": 5,
+    "sun_pic": "",
+    "night_pic": "",
+    "width": 0,
+    "height": 0,
+    "color_type": 0,
+    "color_value": ""
+  },
+  "ctime": 1773050497,
+  "mtime": 1773050497,
+  "c_uname": "dengyawen",
+  "m_uname": "dengyawen",
+  "navigation": {
+    "module_count": 4,
+    "children": null,
+    "inline_children": null,
+    "pic_children": [
+      {
+        "title": "官方活动",
+        "re_type": 1,
+        "re_value": "https://www.bilibili.com/blackboard/era/28syDUZ2sqLlsAsp.html",
+        "deletable": 0,
+        "pic_url": "http://i0.hdslb.com/bfs/archive/37ae518d3d5972393521c9cefb5828ff3877b94d.png"
+      },
+      {
+        "title": "复习指南",
+        "re_type": 1,
+        "re_value": "https://www.bilibili.com/list/ml3959657505?oid=116136956073610&bvid=BV14VA6zmEB6",
+        "deletable": 0,
+        "pic_url": "http://i0.hdslb.com/bfs/archive/fe80aa6f571a2490a6b0aaeba95f3b913fae2461.png"
+      },
+      {
+        "title": "高考许愿",
+        "re_type": 1,
+        "re_value": "https://www.bilibili.com/video/BV19ZfvBiEB4",
+        "deletable": 0,
+        "pic_url": "http://i0.hdslb.com/bfs/archive/0cb7ec21d7939ae56f0d87539e74ac396c0cd6d7.png"
+      },
+      {
+        "title": "话题热议",
+        "re_type": 1,
+        "re_value": "https://www.bilibili.com/v/topic/detail?topic_id=1278684",
+        "deletable": 0,
+        "pic_url": "http://i0.hdslb.com/bfs/archive/87ada31185fab71288ad2d26dda7415847e7ecc1.png"
+      },
+      {
+        "title": "最后十课",
+        "re_type": 1,
+        "re_value": "https://www.bilibili.com/festival/zuihoushike?bvid=BV1yAdYYLEzq&spm_id_from=333.337.search-card.all.click",
+        "deletable": 0,
+        "pic_url": "http://i0.hdslb.com/bfs/archive/af07844a051bf7f39b152464e1952c1b02b6b882.png"
+      }
+    ]
+  },
+  "navigation_count": null
+}

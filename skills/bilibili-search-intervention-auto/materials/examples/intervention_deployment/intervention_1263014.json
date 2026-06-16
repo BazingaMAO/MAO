@@ -1,0 +1,80 @@
+{
+  "spread_id": 1263014,
+  "card_type": 4,
+  "start_time": "2026-03-13 20:00:00",
+  "end_time": "2026-03-14 20:00:00",
+  "operator_id": 0,
+  "operator_name": "v_wuziying",
+  "article_id": "116220875513318",
+  "card_id": 0,
+  "title": "《鸣潮》3.2版本PV | 于影中启明的决心",
+  "img_url": "",
+  "redirect_url": "",
+  "valid_status": 1,
+  "deliver_status": 1,
+  "del_status": 0,
+  "apply_reason": "热搜干预",
+  "position": -2,
+  "is_cycle": 0,
+  "check": 2,
+  "card": 1,
+  "rec_reason": "",
+  "search_group": "main_search",
+  "platform": 1,
+  "plan_id": 0,
+  "group_id": 1418,
+  "group_name": "游戏商业广告运营",
+  "labels": [
+    "21"
+  ],
+  "refuse_reason": "",
+  "comet_process_id": "",
+  "extra": "{\"show_more\":0,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":null,\"card_id\":0,\"business_group\":\"游戏商业广告运营\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":4,\"is_display_comments\":false,\"comment_ids\":[],\"business_group_id\":1418}",
+  "plat_ver": [
+    {
+      "plat": "0",
+      "conditions": "gt",
+      "build": "5210020"
+    },
+    {
+      "plat": "1",
+      "conditions": "gt",
+      "build": "6510"
+    }
+  ],
+  "queries": [
+    "鸣潮3.2版本PV"
+  ],
+  "extra_info": {
+    "show_more": 0,
+    "show_title": "",
+    "jump_entrance": 0,
+    "button_name": "",
+    "title": "",
+    "img_url": "",
+    "re_type": 0,
+    "re_value": "",
+    "wiki": null,
+    "card_id": 0,
+    "business_group": "游戏商业广告运营",
+    "card_style": 0,
+    "inline_avid": 0,
+    "is_hide_title": 0,
+    "media_list_type": 4,
+    "is_display_comments": false,
+    "comment_ids": [],
+    "business_group_id": 1418
+  },
+  "uid": "0",
+  "cover_info": {
+    "cover": ""
+  },
+  "bvid": "",
+  "state": "",
+  "exp_state": 0,
+  "exp_start_time": "0001-01-01 00:00:00",
+  "exp_end_time": "0001-01-01 00:00:00",
+  "name": "",
+  "silence": 0,
+  "follower": 0
+}

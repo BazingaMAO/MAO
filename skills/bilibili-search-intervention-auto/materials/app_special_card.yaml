@@ -1,0 +1,342 @@
+# 搜索干预物料模板 - APP 特殊小卡（完整版）
+# 接口: POST /x/admin/ai/mgr/basic/special/add
+# 配置界面: 新建卡片 / 特殊小卡
+
+type: app_special_card
+description: APP 特殊小卡（搜索结果页 APP 端特殊展示卡片）
+
+# API 端点
+api:
+  list: "https://manager.bilibili.co/x/admin/ai/mgr/basic/special/list"
+  create: "https://manager.bilibili.co/x/admin/ai/mgr/basic/special/add"
+  # detail: "https://manager.bilibili.co/x/admin/ai/mgr/basic/special/detail"
+
+# ============================================
+# 一、基础配置
+# ============================================
+
+# 卡片类型（固定）
+card_type:
+  value: 1
+  name: "特殊小卡"
+  description: "固定值，搜索结果页特殊展示卡片"
+
+# ============================================
+# 二、配置界面字段详解
+# ============================================
+
+ui_fields:
+  # 1. 卡片类型
+  card_type:
+    field: "card"
+    value: 1
+    required: true
+    note: "固定选择【特殊小卡】"
+
+  # 2. 标题
+  title:
+    field: "title"
+    required: true
+    limit: "30字以内"
+    char_rule: "中英字符均计入字数"
+    placeholder: "30字以内（中英字符均为一个字）"
+    example: "2026哔哩哔哩大年初一联欢会"
+
+  # 3. 描述
+  desc:
+    field: "desc"
+    required: true
+    limit: "10字以内"
+    char_rule: "中英字符均计入字数"
+    placeholder: "10字以内（中英字符均为一个字）"
+    example: "2月17日直播开启"
+
+  # 4. 卡片封面
+  cover:
+    field: "cover"
+    required: true
+    specs:
+      width: 1000
+      height: 625
+      format: ["PNG", "JPG", "JPEG"]
+      max_size: "5M"
+    note: "主展示封面图"
+
+  # 5. 单列小图封面
+  scover:
+    field: "scover"
+    required: false
+    specs:
+      width: 336
+      height: 336
+      format: ["PNG", "JPG", "JPEG"]
+      max_size: "5M"
+    note: "单列列表展示时的小图"
+
+  # 6. GIF封面
+  gifcover:
+    field: "gifcover"
+    required: false
+    specs:
+      width: 640
+      height: 400
+      format: ["GIF"]
+      max_size: "4M"
+    note: "动态封面展示"
+
+  # 7. 跳转地址
+  jump_url:
+    field: "re_value"
+    type_field: "re_type"
+    required: true
+    note: "跳转链接，注意不包含空格字符"
+    placeholder: "请输入URL"
+    types:
+      0: "URL"
+      1: "视频"
+      2: "专栏"
+      3: "活动"
+      4: "话题"
+      5: "空间"
+
+  # 8. 预约
+  reserve:
+    field: "reserve_id"
+    required: false
+    placeholder: "请输入预约id"
+    note: "活动/直播预约ID"
+
+  # 9. 角标文字
+  corner:
+    field: "corner"
+    required: false
+    limit: "4字以内"
+    placeholder: "4字以内"
+    note: "搜索角标，for重大项目，一般活动不建议使用"
+    example: "直播中、预约、热门"
+
+  # 10. 强化角标
+  enhanced_corner:
+    field: "info"  # 或其他字段，待确认API
+    required: false
+    type: "switch"
+    note: "勾选后上传角标图案"
+
+# ============================================
+# 三、图片规格汇总
+# ============================================
+
+image_specs:
+  cover:              # 卡片封面
+    name: "卡片封面"
+    width: 1000
+    height: 625
+    ratio: "16:10"
+    format: ["PNG", "JPG", "JPEG"]
+    max_size: "5M"
+    required: true
+    
+  scover:             # 单列小图封面
+    name: "单列小图封面"
+    width: 336
+    height: 336
+    ratio: "1:1"
+    format: ["PNG", "JPG", "JPEG"]
+    max_size: "5M"
+    required: false
+    
+  gifcover:           # GIF封面
+    name: "GIF封面"
+    width: 640
+    height: 400
+    ratio: "16:10"
+    format: ["GIF"]
+    max_size: "4M"
+    required: false
+
+# ============================================
+# 四、跳转类型详解
+# ============================================
+
+re_types:
+  0:
+    name: "URL链接"
+    description: "普通网页链接"
+    example: "https://www.bilibili.com/blackboard/xxx.html"
+  1:
+    name: "视频"
+    description: "跳转视频详情页"
+    example: "BV1xx411c7mD 或 https://www.bilibili.com/video/BVxxx"
+  2:
+    name: "专栏"
+    description: "跳转专栏文章"
+    example: "https://www.bilibili.com/read/cvxxx"
+  3:
+    name: "活动"
+    description: "跳转活动页面"
+    example: "https://www.bilibili.com/blackboard/activity-xxx.html"
+  4:
+    name: "话题"
+    description: "跳转话题详情"
+    example: "https://www.bilibili.com/v/topic/detail?topic_id=xxx"
+  5:
+    name: "空间"
+    description: "跳转用户空间"
+    example: "https://space.bilibili.com/xxx"
+  15:
+    name: "特殊类型"
+    description: "待确认具体用途"
+
+# ============================================
+# 五、完整请求参数模板
+# ============================================
+
+request_template:
+  # 基础信息
+  card: 1               # 固定值：特殊小卡
+  title: ""             # 标题（30字以内）
+  desc: ""              # 描述（10字以内）
+  
+  # 封面图片
+  cover: ""             # 卡片封面 1000×625，必填
+  scover: ""            # 单列小图 336×336，选填
+  gifcover: ""          # GIF封面 640×400，选填
+  bgcover: ""           # 背景图（如有）
+  
+  # 跳转配置
+  re_type: 0            # 跳转类型：0=URL, 1=视频, 2=专栏, 3=活动, 4=话题, 5=空间
+  re_value: ""          # 跳转链接（URL）
+  re_info: {}           # 跳转额外信息
+  
+  # 角标
+  corner: ""            # 角标文字（4字以内）
+  info: ""              # 强化角标信息
+  
+  # 预约
+  reserve_id: 0         # 预约ID（如有）
+  
+  # 其他
+  reason: ""            # 推荐理由
+  tab_uri: ""           # Tab链接
+  power_text: ""        # 能量文案
+  power_type: "0"       # 能量类型：0=无, 1=热门, 2=推荐, 3=新, 4=独家
+  power_color_pic: ""   # 能量图颜色
+  power_color_txt: ""   # 能量文颜色
+  power_icon: ""        # 能量图标
+  power_pic_sun: ""     # 日间能量图
+  power_pic_night: ""   # 夜间能量图
+  width: 0              # 宽度
+  height: 0             # 高度
+  url: ""               # URL
+  bvid: ""              # BV号
+
+# ============================================
+# 六、配置示例
+# ============================================
+
+examples:
+  # 示例1：基础配置（必填项）
+  - name: "基础配置示例"
+    config:
+      card: 1
+      title: "2026哔哩哔哩大年初一联欢会"
+      desc: "2月17日直播开启"
+      cover: "http://i0.hdslb.com/bfs/archive/cover_1000x625.jpg"
+      re_type: 0
+      re_value: "https://www.bilibili.com/blackboard/era/xxx.html"
+
+  # 示例2：完整配置（含角标和预约）
+  - name: "完整配置示例"
+    config:
+      card: 1
+      title: "2026哔哩哔哩大年初一联欢会"
+      desc: "2月17日18:30直播开启"
+      cover: "http://i0.hdslb.com/bfs/archive/cover_1000x625.jpg"
+      scover: "http://i0.hdslb.com/bfs/archive/scover_336x336.jpg"
+      gifcover: "http://i0.hdslb.com/bfs/archive/gifcover_640x400.gif"
+      re_type: 3  # 活动
+      re_value: "https://www.bilibili.com/blackboard/era/xxx.html"
+      corner: "直播中"
+      reserve_id: 12345678
+      power_type: "1"  # 热门
+      power_text: "热门活动"
+
+# ============================================
+# 七、配置界面截图对应关系
+# ============================================
+
+ui_mapping:
+  "卡片类型": "card (固定1=特殊小卡)"
+  "标题": "title (30字以内，中英字符均计入)"
+  "描述": "desc (10字以内，中英字符均计入)"
+  "卡片封面": "cover (1000×625, PNG/JPG/JPEG, ≤5M)"
+  "单列小图封面": "scover (336×336, PNG/JPG/JPEG, ≤5M)"
+  "GIF封面": "gifcover (640×400, GIF, ≤4M)"
+  "跳转地址": "re_type + re_value (URL不含空格)"
+  "预约": "reserve_id (预约ID)"
+  "角标文字": "corner (4字以内，重大项目使用)"
+  "强化角标": "info (开关+图案上传)"
+
+# ============================================
+# 八、注意事项
+# ============================================
+
+notes:
+  - "【重要】创建卡片≠搜索干预，卡片配置后必须创建干预，否则不生效"
+  - "APP和WEB需要分别配置"
+  - "标题和描述有字数限制，中英字符均计入字数"
+  - "卡片封面必须上传，尺寸严格1000×625（APP）/520×300（WEB）"
+  - "跳转链接不能包含空格字符"
+  - "角标文字建议4字以内，用于重大项目，一般活动不建议使用"
+  - "预约功能仅APP端支持，WEB端不支持"
+  - "选择预约样式时封面图片需选择上传单列小图封面，否则可能线上展示不完整"
+  - "跳转链接≠直播间链接，不可直接配置未开播的直播间"
+  - "配置完成后请及时确认线上效果"
+  - "GIF封面选填，可增加动态展示效果"
+  - "单列小图封面选填，用于特殊列表展示场景"
+
+# ============================================
+# 九、适用场景（来自SOP）
+# ============================================
+
+use_cases:
+  - name: "征稿活动"
+    query: "有明确征稿活动意图"
+    position: 1
+    card_type: "特殊小卡"
+  - name: "整合营销活动"
+    query: "有明确征稿活动意图"
+    position: 1
+    card_type: "特殊小卡"
+  - name: "宣发活动（非征稿）"
+    query: "无歧义外来活动引导词"
+    position: 1
+    card_type: "banner"
+  - name: "课堂"
+    query: "UP主"
+    position: 2
+    card_type: "课堂卡"
+  - name: "直播预约"
+    query: "直播活动词"
+    position: 1
+    card_type: "预约样式"
+    note: "仅APP端支持"
+  - name: "游戏预约"
+    query: "游戏名&游戏预约相关词"
+    position: 1
+    card_type: "特殊小卡"
+
+# ============================================
+# 十、批量创建说明
+# ============================================
+
+batch_create:
+  applicable: "当前权限仅开放指定项目：CNY&百大&优酷合作"
+  permission_url: "http://manager.bilibili.co/permil/roles?auth_status=all&page_number=1"
+  workflow:
+    - "点击【批量导入】"
+    - "【模板下载】"
+    - "按照excel要求填写模板物料"
+    - "上传excel文件并确认数量"
+    - "确认无误点击【运行】"
+  important_note: "Excel要求：请务必保证图片规范、字段名大小写和字段说明完全一致，文件上传时请删除所有备注文案"

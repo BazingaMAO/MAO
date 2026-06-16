@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UP主签约流程 - 新版</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        .flow-box {
+            border: 2px solid #374151;
+            background: #fff;
+            border-radius: 8px;
+            padding: 14px;
+            text-align: center;
+            position: relative;
+        }
+        .flow-box::after {
+            content: '↓';
+            position: absolute;
+            bottom: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            color: #9ca3af;
+            font-weight: bold;
+        }
+        .flow-box.last::after { display: none; }
+        .flow-box.green { background: #f0fdf4; border-color: #16a34a; }
+        .flow-box.blue { background: #eff6ff; border-color: #2563eb; }
+        .flow-box.yellow { background: #fefce8; border-color: #ca8a04; }
+        .flow-box.purple { background: #faf5ff; border-color: #9333ea; }
+
+        .sub-box {
+            border: 1.5px dashed #9ca3af;
+            background: #f9fafb;
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-size: 12px;
+            color: #4b5563;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen py-8">
+    <div class="max-w-md mx-auto px-4">
+        <!-- 标题 -->
+        <div class="text-center mb-8">
+            <h1 class="text-2xl font-bold text-gray-900 mb-1">UP主签约流程</h1>
+            <p class="text-gray-500">改版后 · 新版</p>
+        </div>
+
+        <!-- 主流程 -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <div class="space-y-4">
+                <!-- 步骤1 -->
+                <div class="flow-box blue">
+                    <div class="text-xs text-gray-400 mb-1">步骤 1</div>
+                    <div class="font-semibold text-blue-900 text-sm mb-2">创作中心「UP动画投稿」，上传稿件/合集</div>
+                    <div class="flex gap-2 justify-center">
+                        <div class="sub-box">🎬 影视分区</div>
+                        <div class="sub-box">#UP动画话题/tag</div>
+                    </div>
+                </div>
+
+                <!-- 步骤2 -->
+                <div class="flow-box yellow">
+                    <div class="text-xs text-gray-400 mb-1">步骤 2</div>
+                    <div class="font-semibold text-yellow-900 text-sm mb-1">达标稿件，即可申请签约</div>
+                    <div class="text-xs text-gray-500 bg-yellow-100 rounded px-2 py-1 inline-block">累计时长≥10min + 播放量>5k</div>
+                </div>
+
+                <!-- 步骤3 -->
+                <div class="flow-box purple">
+                    <div class="text-xs text-gray-400 mb-1">步骤 3</div>
+                    <div class="font-semibold text-purple-900 text-sm">运营审核通过</div>
+                </div>
+
+                <!-- 步骤4 -->
+                <div class="flow-box">
+                    <div class="text-xs text-gray-400 mb-1">步骤 4</div>
+                    <div class="font-semibold text-gray-900 text-sm mb-2">签署合同</div>
+                    <div class="space-y-1.5">
+                        <div class="sub-box">👤 实名认证+电子签</div>
+                        <div class="sub-box">📝 同步完成剧集备案信息录入</div>
+                    </div>
+                </div>
+
+                <!-- 步骤5 -->
+                <div class="flow-box green last">
+                    <div class="text-xs text-gray-400 mb-1">步骤 5</div>
+                    <div class="font-semibold text-green-900 text-sm mb-2">获得「UP动画剧场」收益</div>
+                    <div class="space-y-1.5">
+                        <div class="sub-box">▶️ 按作品播放时长分成</div>
+                        <div class="sub-box">🚀 UP动画剧场流量扶持</div>
+                        <div class="sub-box">⚡ updream算力补贴</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 数据和结算 -->
+            <div class="mt-6 pt-4 border-t border-gray-200">
+                <div class="text-center text-xs text-gray-400 mb-3 uppercase tracking-wider">【数据和结算】</div>
+                <div class="border-2 border-green-300 bg-green-50 rounded-lg p-3 text-center">
+                    <div class="text-sm font-semibold text-green-800 mb-1">创作中心一站式查看</div>
+                    <div class="text-xs text-green-600">数据 + 收益 + 账单</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

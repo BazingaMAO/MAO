@@ -1,0 +1,230 @@
+# 搜索干预物料模板 - WEB 特殊小卡（完整版）
+# 接口: POST /x/admin/feed/search/web/card/add
+# 配置界面: 新建卡片 / Web端特殊小卡
+
+type: web_special_card
+description: WEB 特殊小卡（Web端搜索结果页特殊展示卡片）
+
+# API 端点
+api:
+  list: "https://manager.bilibili.co/x/admin/feed/search/web/card/list"
+  create: "https://manager.bilibili.co/x/admin/feed/search/web/card/add"
+
+# ============================================
+# 一、基础配置
+# ============================================
+
+# 卡片类型
+card_types:
+  1: "特殊小卡"
+  2: "游戏卡"
+
+# ============================================
+# 二、配置界面字段详解
+# ============================================
+
+ui_fields:
+  # 1. 卡片类型
+  card_type:
+    field: "type"
+    required: true
+    options:
+      1: "特殊小卡"
+      2: "游戏卡"
+    note: "选择卡片类型：特殊小卡/游戏卡"
+
+  # 2. 标题
+  title:
+    field: "title"
+    required: true
+    limit: "30字以内"
+    char_rule: "中英字符均计入字数"
+    placeholder: "30字以内（中英字符均为一个字）"
+    example: "2026哔哩哔哩大年初一联欢会"
+
+  # 3. 描述
+  desc:
+    field: "desc"
+    required: true
+    limit: "30字以内"
+    char_rule: "中英字符均计入字数"
+    placeholder: "30字以内（中英字符均为一个字）"
+    example: "2月17日18:30直播开启"
+
+  # 4. 卡片封面
+  cover:
+    field: "cover"
+    required: true
+    specs:
+      width: 520
+      height: 300
+      format: ["PNG", "JPG", "JPEG"]
+      max_size: "5M"
+    note: "上传卡片封面"
+
+  # 5. 跳转地址
+  jump_url:
+    field: "re_value"
+    type_field: "re_type"
+    required: true
+    note: "填写跳转链接，注意不包含空格字符"
+    placeholder: "请输入URL"
+    types:
+      0: "无跳转"
+      1: "URL链接"
+      2: "视频"
+      3: "直播"
+      4: "专栏"
+      5: "活动"
+
+  # 6. 角标文字
+  corner:
+    field: "corner"
+    required: false
+    limit: "4字以内"
+    placeholder: "4字以内"
+    note: "搜索角标，for重大项目，一般活动不建议使用，勾选后上传角标图案"
+    example: "直播中、热门"
+
+# ============================================
+# 三、图片规格汇总
+# ============================================
+
+image_specs:
+  cover:              # 卡片封面
+    name: "卡片封面"
+    width: 520
+    height: 300
+    ratio: "26:15"
+    format: ["PNG", "JPG", "JPEG"]
+    max_size: "5M"
+    required: true
+    note: "Web端卡片展示封面"
+
+# ============================================
+# 四、跳转类型详解
+# ============================================
+
+re_types:
+  0:
+    name: "无跳转"
+    description: "纯展示，不跳转"
+  1:
+    name: "URL链接"
+    description: "普通网页链接"
+    example: "https://www.bilibili.com/blackboard/xxx.html"
+  2:
+    name: "视频"
+    description: "跳转视频详情页"
+    example: "BV1xx411c7mD"
+  3:
+    name: "直播"
+    description: "跳转直播间"
+    example: "https://live.bilibili.com/xxx"
+  4:
+    name: "专栏"
+    description: "跳转专栏文章"
+    example: "https://www.bilibili.com/read/cvxxx"
+  5:
+    name: "活动"
+    description: "跳转活动页面"
+    example: "https://www.bilibili.com/blackboard/activity-xxx.html"
+
+# ============================================
+# 五、完整请求参数模板
+# ============================================
+
+request_template:
+  # 基础信息
+  type: 1               # 卡片类型：1=特殊小卡, 2=游戏卡
+  title: ""             # 标题（30字以内）
+  desc: ""              # 描述（30字以内）
+  
+  # 封面图片
+  cover: ""             # 卡片封面 520×300，必填
+  
+  # 跳转配置
+  re_type: 1            # 跳转类型：0=无, 1=URL, 2=视频, 3=直播, 4=专栏, 5=活动
+  re_value: ""          # 跳转链接（URL）
+  
+  # 角标
+  corner: ""            # 角标文字（4字以内）
+
+# ============================================
+# 六、配置示例
+# ============================================
+
+examples:
+  # 示例1：基础配置（必填项）
+  - name: "基础配置示例"
+    config:
+      type: 1
+      title: "2026哔哩哔哩大年初一联欢会"
+      desc: "2月17日18:30直播开启"
+      cover: "http://i0.hdslb.com/bfs/archive/web_cover_520x300.jpg"
+      re_type: 1
+      re_value: "https://www.bilibili.com/blackboard/era/xxx.html"
+
+  # 示例2：完整配置（含角标）
+  - name: "完整配置示例"
+    config:
+      type: 1
+      title: "2026哔哩哔哩大年初一联欢会"
+      desc: "2月17日18:30直播开启"
+      cover: "http://i0.hdslb.com/bfs/archive/web_cover_520x300.jpg"
+      re_type: 5  # 活动
+      re_value: "https://www.bilibili.com/blackboard/era/xxx.html"
+      corner: "直播中"
+
+# ============================================
+# 七、配置界面截图对应关系
+# ============================================
+
+ui_mapping:
+  "卡片类型": "type (1=特殊小卡, 2=游戏卡)"
+  "标题": "title (30字以内，中英字符均计入)"
+  "描述": "desc (30字以内，中英字符均计入)"
+  "卡片封面": "cover (520×300, PNG/JPG/JPEG, ≤5M)"
+  "跳转地址": "re_type + re_value (URL不含空格)"
+  "角标文字": "corner (4字以内，重大项目使用)"
+
+# ============================================
+# 八、注意事项
+# ============================================
+
+notes:
+  - "标题和描述有字数限制，中英字符均计入字数（30字以内）"
+  - "卡片封面必须上传，尺寸严格520×300"
+  - "跳转链接不能包含空格字符"
+  - "角标文字建议4字以内，用于重大项目，一般活动不建议使用"
+  - "Web端特殊小卡相比APP端，描述字数限制更宽松（30字 vs 10字）"
+  - "Web端封面尺寸较小（520×300 vs 1000×625）"
+  - "Web端不支持单列小图封面和GIF封面"
+  - "Web端不支持预约ID字段"
+
+# ============================================
+# 九、APP端 vs Web端对比
+# ============================================
+
+comparison:
+  title_limit:
+    app: "30字"
+    web: "30字"
+  desc_limit:
+    app: "10字"
+    web: "30字"
+  cover_size:
+    app: "1000×625"
+    web: "520×300"
+  scover:
+    app: "支持（336×336）"
+    web: "不支持"
+  gifcover:
+    app: "支持（640×400）"
+    web: "不支持"
+  reserve_id:
+    app: "支持"
+    web: "不支持"
+  corner:
+    app: "支持"
+    web: "支持"

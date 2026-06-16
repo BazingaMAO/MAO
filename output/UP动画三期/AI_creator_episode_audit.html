@@ -1,0 +1,2622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>运营后台 - 剧集审核</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+            background: #f5f5f5;
+            font-size: 14px;
+        }
+        .header {
+            background: #00A1D6; color: white;
+            padding: 0 20px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        .header h1 { font-size: 18px; font-weight: 600; }
+        .header .nav { font-size: 14px; opacity: 0.9; }
+        .container { display: flex; min-height: calc(100vh - 60px); }
+        .sidebar {
+            width: 200px;
+            background: #fff;
+            border-right: 1px solid #e8e8e8;
+            padding: 20px 0;
+        }
+        .sidebar-item {
+            padding: 12px 20px;
+            color: #666;
+            cursor: pointer;
+        }
+        .sidebar-item:hover { background: #f5f5f5; }
+        .sidebar-item.active {
+            background: #00A1D6; color: white;
+        }
+        .main {
+            flex: 1;
+            padding: 24px;
+            background: #f5f5f5;
+        }
+        .filter-section {
+            background: white;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .filter-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 16px;
+            align-items: center;
+        }
+        .filter-label { color: #666; min-width: 80px; }
+        .filter-input {
+            padding: 8px 12px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            width: 180px;
+        }
+        .btn {
+            padding: 8px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+        }
+        .btn-primary { background: #00A1D6; color: white; }
+        .btn-default {
+            background: #E7E7E7; color: #505050;
+        }
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .stat-value { font-size: 28px; font-weight: 600; color: #333; margin-bottom: 4px; }
+        .stat-label { font-size: 13px; color: #999; }
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th {
+            background: #fafafa;
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 500;
+            color: #666;
+            font-size: 14px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        td { padding: 16px; border-bottom: 1px solid #f0f0f0; }
+        tr:hover { background: #fafafa; }
+        .collection-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .collection-thumb {
+            width: 80px;
+            height: 45px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .collection-title { font-weight: 500; color: #333; margin-bottom: 4px; }
+        .collection-oid { font-size: 12px; color: #999; }
+        .status-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .status-all-pending { background: #e6f7ff; color: #00b5e5; }
+        .status-all-approved { background: #f6ffed; color: #52c41a; }
+        .status-mixed { background: #fff7e6; color: #fa8c16; }
+        .status-all-rejected { background: #fff2f0; color: #ff4d4f; }
+        .status-text { color: #333; font-size: 14px; }
+
+        /* Tab 切换样式 */
+        .tab-section {
+            display: flex;
+            gap: 0;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e8e8e8;
+        }
+        .tab-item {
+            padding: 12px 32px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            color: #666;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.2s;
+        }
+        .tab-item:hover { color: #00A1D6; }
+        .tab-item.active {
+            color: #00A1D6;
+            border-bottom-color: #00A1D6;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* 合集卡片样式 */
+        .series-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .series-card-thumb {
+            width: 120px;
+            height: 68px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+        .series-card-info h4 { font-size: 15px; font-weight: 500; color: #333; margin-bottom: 6px; }
+        .series-card-meta { font-size: 12px; color: #999; line-height: 1.6; }
+
+        /* 视频卡片样式 */
+        .video-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .video-thumb {
+            width: 120px;
+            height: 68px;
+            border-radius: 6px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        .video-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .video-info h4 { font-size: 14px; font-weight: 500; color: #333; margin-bottom: 4px; }
+        .video-meta { font-size: 12px; color: #999; }
+
+        /* 编辑状态弹窗样式 */
+        .edit-status-modal {
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 420px;
+            padding: 32px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        .edit-status-modal .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: #f5f5f5;
+            border-radius: 50%;
+            font-size: 20px;
+            color: #999;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .edit-status-modal .modal-close:hover {
+            background: #F4F4F4;
+            color: #666;
+        }
+        .edit-status-modal .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #18191c;
+            margin-bottom: 8px;
+        }
+        .edit-status-content {
+            margin: 24px 0;
+        }
+        .current-status {
+            color: #9499a0;
+            font-size: 14px;
+            margin-bottom: 20px;
+            padding: 12px 16px;
+            background: #f6f7f8;
+            border-radius: 8px;
+        }
+        .current-status span {
+            color: #00b5e5;
+            font-weight: 600;
+            margin-left: 4px;
+        }
+        .status-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        .status-options {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+        }
+        .status-option {
+            flex: 1;
+            padding: 16px 20px;
+            border: 2px solid #e3e5e7;
+            background: white;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            color: #61666d;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        .status-option:hover {
+            border-color: #00b5e5;
+            background: #f0f9ff;
+        }
+        .status-option.selected {
+            border-color: #00b5e5;
+            background: #e8f6fc;
+            color: #00a1d6;
+            box-shadow: 0 2px 8px rgba(0,181,229,0.15);
+        }
+        .edit-status-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid #f0f0f0;
+        }
+        .btn-small { padding: 4px 12px; font-size: 12px; }
+        .btn-success { background: #52c41a; color: white; border: none; }
+        .btn-danger { background: #ff4d4f; color: white; border: none; }
+        .pagination {
+            display: flex;
+            justify-content: flex-end;
+            padding: 20px;
+            gap: 8px;
+        }
+        .page-btn {
+            padding: 6px 12px;
+            border: 1px solid #d9d9d9;
+            background: white;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .page-btn.active { background: #00A1D6; color: white; border-color: #00b5e5; }
+        /* 弹窗样式 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.show { display: flex; }
+        .modal-container {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 1000px;
+            max-height: 80vh;
+            overflow: hidden;
+        }
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #e8e8e8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-title { font-size: 18px; font-weight: 600; }
+        .modal-close { width: 32px; height: 32px; border: none; background: none; font-size: 24px; color: #999; cursor: pointer; }
+        .modal-close:hover { color: #333; }
+        .modal-body { padding: 20px 24px; max-height: 60vh; overflow-y: auto; }
+
+        /* 驳回理由弹窗样式 */
+        .reject-modal-container {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 480px;
+            padding: 24px;
+            position: relative;
+        }
+        .reject-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .reject-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .reject-option:hover {
+            border-color: #00b5e5;
+            background: #f5f9ff;
+        }
+        .reject-option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #00b5e5;
+        }
+        .reject-option-text {
+            font-size: 14px;
+            color: #333;
+        }
+        .reject-custom-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+        .reject-custom-input:focus {
+            outline: none;
+            border-color: #00b5e5;
+        }
+        .reject-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 24px;
+        }
+        .reject-btn {
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+        }
+        .reject-btn-secondary {
+            background: #E7E7E7; color: #505050;
+        }
+        .reject-btn-secondary:hover {
+            background: #F4F4F4;
+        }
+        .reject-btn-primary {
+            background: #ff4d4f;
+            color: white;
+        }
+        .reject-btn-primary:hover {
+            background: #ff7875;
+        }
+        .reject-btn-primary:disabled {
+            background: #F4F4F4; border: 1px solid #E7E7E7; color: #C0C0C0; cursor: not-allowed;
+        }
+
+        .collection-preview {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .collection-preview-thumb {
+            width: 120px;
+            height: 68px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+        .collection-preview-info h3 { font-size: 16px; margin-bottom: 8px; }
+        .collection-preview-info p { font-size: 14px; color: #666; }
+
+        /* 合集操作列 */
+        .audit-actions {
+            display: flex;
+            gap: 8px;
+        }
+        /* 查看稿件链接样式 */
+        .view-videos-link {
+            color: #00A1D6;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .view-videos-link:hover { text-decoration: underline; }
+
+        /* 合同配置弹窗样式 */
+        .contract-config-modal {
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 520px;
+            padding: 32px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        .contract-config-modal .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #18191c;
+            margin-bottom: 24px;
+        }
+        .contract-type-options {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .contract-type-option {
+            flex: 1;
+            padding: 16px;
+            border: 2px solid #e3e5e7;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .contract-type-option:hover {
+            border-color: #00b5e5;
+            background: #f0f9ff;
+        }
+        .contract-type-option.selected {
+            border-color: #00b5e5;
+            background: #e8f6fc;
+            color: #00a1d6;
+        }
+        .contract-type-option .type-label {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .contract-type-option .type-desc {
+            font-size: 12px;
+            color: #9499a0;
+        }
+        .contract-config-fields {
+            display: none;
+        }
+        .contract-config-fields.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        .config-field {
+            margin-bottom: 16px;
+        }
+        .config-field-label {
+            font-size: 14px;
+            color: #18191c;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .config-field-label .required {
+            color: #f25d8e;
+            margin-right: 4px;
+        }
+        .config-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #e3e5e7;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .config-input:focus {
+            border-color: #00a1d6;
+        }
+        .config-input-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .config-input-group .config-input {
+            flex: 1;
+        }
+        .config-unit {
+            font-size: 14px;
+            color: #61666d;
+            white-space: nowrap;
+        }
+        .config-hint {
+            font-size: 12px;
+            color: #9499a0;
+            margin-top: 4px;
+        }
+        .contract-preview-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px;
+            background: #f0f9ff;
+            border: 1px dashed #00a1d6;
+            border-radius: 8px;
+            color: #00a1d6;
+            font-size: 14px;
+            cursor: pointer;
+            margin: 16px 0;
+            transition: all 0.2s;
+        }
+        .contract-preview-btn:hover {
+            background: #e8f6fc;
+        }
+
+        /* 电子合同预览弹窗 */
+        .contract-preview-modal {
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 85vh;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+        }
+        .contract-preview-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #e8e8e8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .contract-preview-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #18191c;
+        }
+        .contract-preview-body {
+            padding: 24px;
+            overflow-y: auto;
+            flex: 1;
+            background: #f8f9fa;
+        }
+        .contract-document {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .contract-document h2 {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 600;
+            color: #18191c;
+            margin-bottom: 32px;
+        }
+        .contract-document h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #18191c;
+            margin: 24px 0 12px;
+        }
+        .contract-document p {
+            font-size: 14px;
+            color: #61666d;
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+        .contract-document .contract-party {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .contract-document .party-item {
+            flex: 1;
+        }
+        .contract-document .party-label {
+            font-size: 12px;
+            color: #9499a0;
+            margin-bottom: 4px;
+        }
+        .contract-document .party-value {
+            font-size: 14px;
+            color: #18191c;
+            font-weight: 500;
+        }
+        .contract-document .contract-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+        .contract-document .contract-table th,
+        .contract-document .contract-table td {
+            padding: 12px;
+            border: 1px solid #e3e5e7;
+            font-size: 13px;
+        }
+        .contract-document .contract-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #18191c;
+        }
+        .contract-document .contract-table td {
+            color: #61666d;
+        }
+        .contract-document .contract-clause {
+            margin: 16px 0;
+            padding-left: 16px;
+            border-left: 3px solid #00a1d6;
+        }
+        .contract-document .contract-sign-area {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid #e3e5e7;
+        }
+        .contract-document .sign-block {
+            text-align: center;
+            width: 200px;
+        }
+        .contract-document .sign-label {
+            font-size: 13px;
+            color: #9499a0;
+            margin-bottom: 40px;
+        }
+        .contract-document .sign-line {
+            border-bottom: 1px solid #18191c;
+            margin-bottom: 8px;
+        }
+        .contract-document .sign-date {
+            font-size: 12px;
+            color: #9499a0;
+        }
+
+        /* 合同列表样式 */
+        .contract-list-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            border: 1px solid #e3e5e7;
+            transition: all 0.2s;
+        }
+        .contract-list-card:hover {
+            border-color: #00a1d6;
+            box-shadow: 0 2px 12px rgba(0,161,214,0.08);
+        }
+        .contract-list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+        .contract-list-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #18191c;
+            margin-bottom: 6px;
+        }
+        .contract-list-meta {
+            font-size: 13px;
+            color: #9499a0;
+            display: flex;
+            gap: 16px;
+        }
+        .contract-type-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .contract-type-tag.general {
+            background: #e8f6fc;
+            color: #00a1d6;
+        }
+        .contract-type-tag.guaranteed {
+            background: #fff7e6;
+            color: #fa8c16;
+        }
+        .contract-type-tag.exclusive {
+            background: #e6f7ff;
+            color: #00a1d6;
+        }
+        .contract-list-details {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+        .contract-detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .contract-detail-label {
+            font-size: 12px;
+            color: #9499a0;
+        }
+        .contract-detail-value {
+            font-size: 14px;
+            color: #18191c;
+            font-weight: 500;
+        }
+        .contract-list-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+        .contract-status-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        /* 合同列表表格样式 */
+        #contractListTable { width: 100%; border-collapse: collapse; background: white; }
+        #contractListTable th {
+            background: #fafafa;
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 500;
+            color: #666;
+            font-size: 14px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        #contractListTable td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+            color: #333;
+            vertical-align: middle;
+        }
+        #contractListTable tr:hover td { background: #f5f9ff; }
+        #contractListTable .contract-type-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        #contractListTable .contract-type-tag.general { background: #e8f6fc; color: #00a1d6; }
+        #contractListTable .contract-type-tag.guaranteed { background: #fff7e6; color: #fa8c16; }
+        #contractListTable .contract-type-tag.exclusive { background: #e6f7ff; color: #00a1d6; }
+        #contractListTable .contract-status-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        #contractListTable .contract-status-tag.draft { background: #f0f0f0; color: #666; }
+        #contractListTable .contract-status-tag.pending_sign { background: #fff7e6; color: #fa8c16; }
+        #contractListTable .contract-status-tag.active { background: #e6f7ff; color: #00a1d6; }
+        #contractListTable .contract-status-tag.completed { background: #f0f0f0; color: #999; }
+        #contractListTable .contract-status-tag.terminated { background: #f0f0f0; color: #999; }
+        #contractListTable td button { margin-right: 8px; }
+        #contractListTable td button:last-child { margin-right: 0; }
+        .apply-info-section {
+            margin-bottom: 24px;
+        }
+        .apply-info-section-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #18191c;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #f1f2f3;
+        }
+        .apply-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .apply-info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .apply-info-label {
+            font-size: 13px;
+            color: #9499a0;
+        }
+        .apply-info-value {
+            font-size: 14px;
+            color: #18191c;
+            font-weight: 500;
+        }
+        .apply-info-value-empty {
+            font-size: 14px;
+            color: #c0c0c0;
+        }
+        .apply-info-fullwidth {
+            grid-column: 1 / -1;
+        }
+        .apply-info-idcard-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .apply-info-idcard-box {
+            width: 120px;
+            height: 76px;
+            background: #f5f5f5;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>B站管理后台</h1>
+        <span class="nav">AI创作者 - 剧集审核</span>
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <div class="sidebar-item">创作者管理（二期）</div>
+            <div class="sidebar-item active" onclick="switchPage('audit')">申请签约审核</div>
+            <div class="sidebar-item" onclick="switchPage('contract')">合同管理</div>
+            <div class="sidebar-item">账单管理（二期）</div>
+        </div>
+
+        <div class="main">
+            <!-- Tab 切换 -->
+            <div class="tab-section">
+                <div class="tab-item active" data-tab="video" onclick="switchTab('video')">视频</div>
+                <div class="tab-item" data-tab="collection" onclick="switchTab('collection')">合集</div>
+            </div>
+
+            <!-- ==================== 视频 Tab ==================== -->
+            <div id="videoTab" class="tab-content active">
+                <div class="filter-section">
+                    <div class="filter-row">
+                        <span class="filter-label">稿件BV号:</span>
+                        <input type="text" class="filter-input" placeholder="请输入">
+
+                        <span class="filter-label">稿件标题:</span>
+                        <input type="text" class="filter-input" placeholder="请输入">
+
+                        <span class="filter-label">创作者UID:</span>
+                        <input type="text" class="filter-input" placeholder="请输入">
+
+                        <span class="filter-label">审核状态:</span>
+                        <select class="filter-input">
+                            <option>全部</option>
+                            <option>待审核</option>
+                            <option>已通过</option>
+                            <option>已驳回</option>
+                        </select>
+                    </div>
+                    <div class="filter-row">
+                        <span class="filter-label">创作者昵称:</span>
+                        <input type="text" class="filter-input" placeholder="请输入">
+
+                        <span class="filter-label">合集oid:</span>
+                        <input type="text" class="filter-input" placeholder="请输入">
+
+                        <span class="filter-label">申请时间:</span>
+                        <input type="text" class="filter-input" placeholder="开始日期" style="width: 130px;">
+                        <span>~</span>
+                        <input type="text" class="filter-input" placeholder="结束日期" style="width: 130px;">
+
+                        <button class="btn btn-primary">搜索</button>
+                        <button class="btn btn-default">重置</button>
+                    </div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-card"><div class="stat-value">156</div><div class="stat-label">待审核视频</div></div>
+                    <div class="stat-card"><div class="stat-value">1,248</div><div class="stat-label">已通过视频</div></div>
+                    <div class="stat-card"><div class="stat-value">52</div><div class="stat-label">已驳回视频</div></div>
+                    <div class="stat-card"><div class="stat-value">1,456</div><div class="stat-label">审核视频总数</div></div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>稿件信息</th>
+                                <th>所属合集</th>
+                                <th>创作者</th>
+                                <th>时长</th>
+                                <th>AI创作能力打分</th>
+                                <th>申请时间</th>
+                                <th>审核状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="videoTableBody">
+                            <!-- 动态填充 -->
+                        </tbody>
+                    </table>
+
+                    <div class="pagination">
+                        <button class="page-btn">&lt;</button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">3</button>
+                        <button class="page-btn">...</button>
+                        <button class="page-btn">&gt;</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== 合集 Tab ==================== -->
+            <div id="collectionTab" class="tab-content">
+                <div class="filter-section">
+                    <div class="filter-row">
+                        <span class="filter-label">合集oid:</span>
+                        <input type="text" class="filter-input" placeholder="请输入">
+
+                        <span class="filter-label">合集标题:</span>
+                        <input type="text" class="filter-input" placeholder="请输入">
+
+                        <span class="filter-label">创作者UID:</span>
+                        <input type="text" class="filter-input" placeholder="请输入">
+                        <span class="filter-label">审核状态:</span>
+                        <select class="filter-input">
+                            <option>全部</option>
+                            <option>待审核</option>
+                            <option>已通过</option>
+                            <option>已驳回</option>
+                        </select>
+                    </div>
+                    <div class="filter-row">
+                        <span class="filter-label">创作者昵称:</span>
+                        <input type="text" class="filter-input" placeholder="请输入">
+
+                        <span class="filter-label">申请时间:</span>
+                        <input type="text" class="filter-input" placeholder="开始日期" style="width: 130px;">
+                        <span>~</span>
+                        <input type="text" class="filter-input" placeholder="结束日期" style="width: 130px;">
+
+                        <button class="btn btn-primary">搜索</button>
+                        <button class="btn btn-default">重置</button>
+                    </div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-card"><div class="stat-value">48</div><div class="stat-label">待审核合集</div></div>
+                    <div class="stat-card"><div class="stat-value">256</div><div class="stat-label">已通过合集</div></div>
+                    <div class="stat-card"><div class="stat-value">18</div><div class="stat-label">已驳回合集</div></div>
+                    <div class="stat-card"><div class="stat-value">322</div><div class="stat-label">审核合集总数</div></div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>合集信息</th>
+                                <th>创作者</th>
+                                <th>稿件数量</th>
+                                <th>AI创作能力打分</th>
+                                <th>申请时间</th>
+                                <th>审核状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="collectionTableBody">
+                            <!-- 动态填充 -->
+                        </tbody>
+                    </table>
+
+                    <div class="pagination">
+                        <button class="page-btn">&lt;</button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">...</button>
+                        <button class="page-btn">&gt;</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 合同管理页面 ==================== -->
+        <div id="contractPage" class="main" style="display: none;">
+            <div class="filter-section">
+                <div class="filter-row">
+                    <span class="filter-label">合同编号:</span>
+                    <input type="text" class="filter-input" placeholder="请输入">
+
+                    <span class="filter-label">作品名称:</span>
+                    <input type="text" class="filter-input" placeholder="请输入">
+
+                    <span class="filter-label">创作者:</span>
+                    <input type="text" class="filter-input" placeholder="请输入">
+
+                    <span class="filter-label">合同状态:</span>
+                    <select class="filter-input" id="contractStatusFilter">
+                        <option value="all">全部</option>
+                        <option value="draft">合同生成中</option>
+                        <option value="pending_sign">合同待签署</option>
+                        <option value="active">合同已生效</option>
+                        <option value="completed">合同已过期</option>
+                        <option value="terminated">合同已过期</option>
+                    </select>
+                </div>
+                <div class="filter-row">
+                    <span class="filter-label">合同类型:</span>
+                    <select class="filter-input" id="contractTypeFilter">
+                        <option value="all">全部</option>
+                        <option value="general">通用合同</option>
+                        <option value="guaranteed">保底合同</option>
+                        <option value="exclusive">独播合同</option>
+                    </select>
+
+                    <span class="filter-label">创建时间:</span>
+                    <input type="text" class="filter-input" placeholder="开始日期" style="width: 130px;">
+                    <span>~</span>
+                    <input type="text" class="filter-input" placeholder="结束日期" style="width: 130px;">
+
+                    <button class="btn btn-primary" onclick="filterContracts()">搜索</button>
+                    <button class="btn btn-default" onclick="resetContractFilter()">重置</button>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card"><div class="stat-value" id="contractStatDraft">3</div><div class="stat-label">合同生成中</div></div>
+                <div class="stat-card"><div class="stat-value" id="contractStatActive">12</div><div class="stat-label">合同已生效</div></div>
+                <div class="stat-card"><div class="stat-value" id="contractStatCompleted">8</div><div class="stat-label">合同已过期</div></div>
+                <div class="stat-card"><div class="stat-value" id="contractStatTotal">23</div><div class="stat-label">合同总数</div></div>
+            </div>
+
+            <div class="table-container">
+                <table id="contractListTable">
+                    <thead>
+                        <tr>
+                            <th>合同编号</th>
+                            <th>合集名称</th>
+                            <th>创作者</th>
+                            <th>合同类型</th>
+                            <th>合同标准</th>
+                            <th>合同状态</th>
+                            <th>创建时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="contractListContainer">
+                        <!-- 动态填充合同列表 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 查看申请信息弹窗 -->
+    <div class="modal-overlay" id="applyInfoModal">
+        <div class="modal-container" style="max-width: 640px;">
+            <div class="modal-header">
+                <h3 class="modal-title">用户申请信息</h3>
+                <button class="modal-close" onclick="closeApplyInfoModal()">×</button>
+            </div>
+            <div class="modal-body" id="applyInfoBody">
+                <!-- 动态填充 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 查看合集稿件弹窗 -->
+    <div class="modal-overlay" id="collectionVideosModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">合集稿件列表（仅查看）</h3>
+                <button class="modal-close" onclick="closeCollectionVideosModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="collection-preview" id="collectionVideosPreview">
+                    <!-- 动态填充 -->
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>稿件信息</th>
+                            <th>时长</th>
+                            <th>AI创作能力打分</th>
+                            <th>稿件审核状态</th>
+                        </tr>
+                    </thead>
+                    <tbody id="collectionVideosList">
+                        <!-- 动态填充 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 驳回理由弹窗 -->
+    <div class="modal-overlay" id="rejectModal">
+        <div class="reject-modal-container">
+            <button class="modal-close" onclick="closeRejectModal()">×</button>
+            <h3 class="modal-title">选择驳回理由</h3>
+            <p style="color: #666; font-size: 13px; margin-bottom: 16px;">请选择驳回原因或手动填写</p>
+
+            <div class="reject-options">
+                <label class="reject-option">
+                    <input type="radio" name="rejectReason" value="制作粗糙">
+                    <span class="reject-option-text">制作粗糙</span>
+                </label>
+                <label class="reject-option">
+                    <input type="radio" name="rejectReason" value="题材同质">
+                    <span class="reject-option-text">题材同质</span>
+                </label>
+                <label class="reject-option">
+                    <input type="radio" name="rejectReason" value="审美过时">
+                    <span class="reject-option-text">审美过时</span>
+                </label>
+                <label class="reject-option">
+                    <input type="radio" name="rejectReason" value="价值导向">
+                    <span class="reject-option-text">价值导向</span>
+                </label>
+                <label class="reject-option">
+                    <input type="radio" name="rejectReason" value="叙事硬伤">
+                    <span class="reject-option-text">叙事硬伤</span>
+                </label>
+                <label class="reject-option">
+                    <input type="radio" name="rejectReason" value="版权侵权">
+                    <span class="reject-option-text">版权侵权</span>
+                </label>
+                <label class="reject-option" style="flex-direction: column; align-items: flex-start;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <input type="radio" name="rejectReason" value="custom" id="customReasonRadio">
+                        <span class="reject-option-text">其他原因（手动填写）</span>
+                    </div>
+                    <input type="text" class="reject-custom-input" id="customReasonInput" placeholder="请输入驳回原因" style="display: none; margin-left: 28px; width: calc(100% - 28px);">
+                </label>
+            </div>
+
+            <div class="reject-actions">
+                <button class="reject-btn reject-btn-secondary" onclick="closeRejectModal()">取消</button>
+                <button class="reject-btn reject-btn-primary" id="confirmRejectBtn" onclick="confirmReject()" disabled>确认驳回</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 合同配置状态追踪（独立于合同数据）
+        const contractConfigStatus = {};
+
+        // ============ 数据定义 ============
+        const videoData = [
+            {
+                id: 'v001',
+                title: '第一集：黎明前的黑暗',
+                bv: 'BV1xx411c7mD',
+                collectionName: '未来都市科幻系列',
+                collectionOid: '123456789',
+                author: 'AI创作者小王',
+                authorUid: '12345',
+                duration: '05:32',
+                score: '8.5',
+                applyTime: '2026-03-18 10:30',
+                status: 'pending',
+                thumbGradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                emoji: '🎬',
+                applyInfo: {
+                    name: '张三',
+                    workName: '未来都市科幻系列',
+                    nationality: '中国',
+                    idcardFront: true,
+                    idcardBack: true,
+                    address: '上海市浦东新区张江高科技园区',
+                    phone: '13800138000',
+                    wechat: 'zhangsan_wx',
+                    email: 'zhangsan@example.com'
+                }
+            },
+            {
+                id: 'v002',
+                title: '第二集：城市觉醒',
+                bv: 'BV1xx411c7mE',
+                collectionName: '未来都市科幻系列',
+                collectionOid: '123456789',
+                author: 'AI创作者小王',
+                authorUid: '12345',
+                duration: '06:15',
+                score: '8.8',
+                applyTime: '2026-03-18 10:35',
+                status: 'pending',
+                thumbGradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                emoji: '🎬',
+                applyInfo: {
+                    name: '张三',
+                    workName: '未来都市科幻系列',
+                    nationality: '中国',
+                    idcardFront: true,
+                    idcardBack: true,
+                    address: '上海市浦东新区张江高科技园区',
+                    phone: '13800138000',
+                    wechat: 'zhangsan_wx',
+                    email: 'zhangsan@example.com'
+                }
+            },
+            {
+                id: 'v003',
+                title: '第一集：遇见小猫',
+                bv: 'BV2yy411c7mD',
+                collectionName: '治愈系小猫系列',
+                collectionOid: '987654321',
+                author: 'AI动画师小李',
+                authorUid: '67890',
+                duration: '04:25',
+                score: '7.8',
+                applyTime: '2026-03-18 09:15',
+                status: 'approved',
+                thumbGradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+                emoji: '🎨',
+                applyInfo: {
+                    name: '李四',
+                    workName: '治愈系小猫系列',
+                    nationality: '中国',
+                    idcardFront: true,
+                    idcardBack: true,
+                    address: '北京市海淀区中关村',
+                    phone: '13900139000',
+                    wechat: 'lisi_anim',
+                    email: 'lisi@example.com'
+                }
+            },
+            {
+                id: 'v004',
+                title: '第二集：奇幻森林',
+                bv: 'BV2yy411c7mE',
+                collectionName: '治愈系小猫系列',
+                collectionOid: '987654321',
+                author: 'AI动画师小李',
+                authorUid: '67890',
+                duration: '05:10',
+                score: '8.1',
+                applyTime: '2026-03-18 09:20',
+                status: 'pending',
+                thumbGradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+                emoji: '🎨',
+                applyInfo: {
+                    name: '李四',
+                    workName: '治愈系小猫系列',
+                    nationality: '中国',
+                    idcardFront: true,
+                    idcardBack: true,
+                    address: '北京市海淀区中关村',
+                    phone: '13900139000',
+                    wechat: 'lisi_anim',
+                    email: 'lisi@example.com'
+                }
+            },
+            {
+                id: 'v005',
+                title: '第三集：回家的路',
+                bv: 'BV2yy411c7mF',
+                collectionName: '治愈系小猫系列',
+                collectionOid: '987654321',
+                author: 'AI动画师小李',
+                authorUid: '67890',
+                duration: '03:48',
+                score: '7.5',
+                applyTime: '2026-03-18 09:25',
+                status: 'rejected',
+                thumbGradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+                emoji: '🎨',
+                applyInfo: {
+                    name: '李四',
+                    workName: '治愈系小猫系列',
+                    nationality: '中国',
+                    idcardFront: true,
+                    idcardBack: true,
+                    address: '北京市海淀区中关村',
+                    phone: '13900139000',
+                    wechat: 'lisi_anim',
+                    email: 'lisi@example.com'
+                }
+            },
+            {
+                id: 'v006',
+                title: '第一集：初入江湖',
+                bv: 'BV3zz411c7mD',
+                collectionName: '古风武侠系列',
+                collectionOid: '456789123',
+                author: '古风创作者',
+                authorUid: '11111',
+                duration: '08:25',
+                score: '9.2',
+                applyTime: '2026-03-17 16:30',
+                status: 'approved',
+                thumbGradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+                emoji: '🌊',
+                applyInfo: {
+                    name: '王五',
+                    workName: '古风武侠系列',
+                    nationality: '中国',
+                    idcardFront: true,
+                    idcardBack: true,
+                    address: '杭州市西湖区文三路',
+                    phone: '13700137000',
+                    wechat: 'wangwu_gufeng',
+                    email: 'wangwu@example.com'
+                }
+            },
+        ];
+
+        const collectionData = [
+            {
+                id: 'c001',
+                oid: '123456789',
+                name: '未来都市科幻系列',
+                author: 'AI创作者小王',
+                authorUid: '12345',
+                videoCount: 2,
+                score: '8.5',
+                applyTime: '2026-03-18 10:30',
+                status: 'pending',
+                thumbGradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                emoji: '🎬',
+                videos: [
+                    { title: '第一集：黎明前的黑暗', bv: 'BV1xx411c7mD', duration: '05:32', score: '8.5', status: 'pending' },
+                    { title: '第二集：城市觉醒', bv: 'BV1xx411c7mE', duration: '06:15', score: '8.8', status: 'pending' }
+                ],
+                applyInfo: {
+                    name: '张三',
+                    workName: '未来都市科幻系列',
+                    nationality: '中国',
+                    idcardFront: true,
+                    idcardBack: true,
+                    address: '上海市浦东新区张江高科技园区',
+                    phone: '13800138000',
+                    wechat: 'zhangsan_wx',
+                    email: 'zhangsan@example.com'
+                }
+            },
+            {
+                id: 'c002',
+                oid: '987654321',
+                name: '治愈系小猫系列',
+                author: 'AI动画师小李',
+                authorUid: '67890',
+                videoCount: 3,
+                score: '7.8',
+                applyTime: '2026-03-18 09:15',
+                status: 'pending',
+                thumbGradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+                emoji: '🎨',
+                videos: [
+                    { title: '第一集：遇见小猫', bv: 'BV2yy411c7mD', duration: '04:25', score: '7.8', status: 'approved' },
+                    { title: '第二集：奇幻森林', bv: 'BV2yy411c7mE', duration: '05:10', score: '8.1', status: 'pending' },
+                    { title: '第三集：回家的路', bv: 'BV2yy411c7mF', duration: '03:48', score: '7.5', status: 'rejected' }
+                ],
+                applyInfo: {
+                    name: '李四',
+                    workName: '治愈系小猫系列',
+                    nationality: '中国',
+                    idcardFront: true,
+                    idcardBack: true,
+                    address: '北京市海淀区中关村',
+                    phone: '13900139000',
+                    wechat: 'lisi_anim',
+                    email: 'lisi@example.com'
+                }
+            },
+            {
+                id: 'c003',
+                oid: '456789123',
+                name: '古风武侠系列',
+                author: '古风创作者',
+                authorUid: '11111',
+                videoCount: 1,
+                score: '9.2',
+                applyTime: '2026-03-17 16:30',
+                status: 'approved',
+                thumbGradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+                emoji: '🌊',
+                videos: [
+                    { title: '第一集：初入江湖', bv: 'BV3zz411c7mD', duration: '08:25', score: '9.2', status: 'approved' }
+                ],
+                applyInfo: {
+                    name: '王五',
+                    workName: '古风武侠系列',
+                    nationality: '中国',
+                    idcardFront: true,
+                    idcardBack: true,
+                    address: '杭州市西湖区文三路',
+                    phone: '13700137000',
+                    wechat: 'wangwu_gufeng',
+                    email: 'wangwu@example.com'
+                }
+            },
+            {
+                id: 'c004',
+                oid: '789123456',
+                name: '赛博朋克短篇集',
+                author: '未来画师',
+                authorUid: '22222',
+                videoCount: 4,
+                score: '8.0',
+                applyTime: '2026-03-16 14:00',
+                status: 'rejected',
+                thumbGradient: 'linear-gradient(135deg, #11998e 0%, #38ef7d 100%)',
+                emoji: '🤖',
+                videos: [
+                    { title: '第一集：霓虹雨夜', bv: 'BV4aa411c7mD', duration: '03:20', score: '8.0', status: 'rejected' },
+                    { title: '第二集：数据洪流', bv: 'BV4aa411c7mE', duration: '04:15', score: '7.5', status: 'rejected' },
+                    { title: '第三集：机械之心', bv: 'BV4aa411c7mF', duration: '05:00', score: '8.2', status: 'rejected' },
+                    { title: '第四集：黎明代码', bv: 'BV4aa411c7mG', duration: '03:45', score: '7.8', status: 'rejected' }
+                ],
+                applyInfo: {
+                    name: '赵六',
+                    workName: '赛博朋克短篇集',
+                    nationality: '中国',
+                    idcardFront: true,
+                    idcardBack: true,
+                    address: '深圳市南山区科技园',
+                    phone: '13600136000',
+                    wechat: 'zhaoliu_cyber',
+                    email: 'zhaoliu@example.com'
+                }
+            }
+        ];
+
+        // ============ 合同数据 ============
+        let contractData = [
+            {
+                id: 'ct001',
+                collectionId: 'c003',
+                collectionName: '古风武侠系列',
+                author: '古风创作者',
+                authorUid: '11111',
+                type: 'guaranteed',
+                amount: 50000,
+                period: 12,
+                frequency: 2,
+                status: 'active',
+                createTime: '2026-03-17',
+                signTime: '2026-03-18',
+                thumbGradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+                emoji: '🌊'
+            },
+            {
+                id: 'ct002',
+                collectionId: 'c005',
+                collectionName: '未来都市科幻系列',
+                author: 'AI创作者小王',
+                authorUid: '12345',
+                type: 'general',
+                status: 'draft',
+                createTime: '2026-03-18',
+                signTime: null,
+                thumbGradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                emoji: '🎬'
+            },
+            {
+                id: 'ct003',
+                collectionId: 'c006',
+                collectionName: '治愈系小猫系列',
+                author: 'AI动画师小李',
+                authorUid: '67890',
+                type: 'guaranteed',
+                amount: 30000,
+                period: 6,
+                frequency: 1,
+                status: 'completed',
+                createTime: '2025-09-10',
+                signTime: '2025-09-12',
+                thumbGradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+                emoji: '🎨'
+            }
+        ];
+
+        let currentConfigTarget = null; // 正在配置合同的目标
+        let currentContractType = null; // 当前选择的合同类型
+
+        // ============ 页面切换 ============
+        function switchPage(page) {
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            if (page === 'audit') {
+                document.querySelector('.main').style.display = 'block';
+                document.getElementById('contractPage').style.display = 'none';
+            } else if (page === 'contract') {
+                document.querySelector('.main').style.display = 'none';
+                document.getElementById('contractPage').style.display = 'block';
+                renderContractList();
+                updateContractStats();
+            }
+        }
+
+        // 通过视频id找到合集并打开合同配置
+        function openContractConfigModalByVideo(videoId) {
+            const video = videoData.find(v => v.id === videoId);
+            if (!video) return;
+            const collection = collectionData.find(c => c.oid === video.collectionOid);
+            if (collection) {
+                openContractConfigModal(collection.id);
+            } else {
+                alert('未找到对应合集');
+            }
+        }
+
+        // ============ 修改合集审核操作（添加合同配置） ============
+        function approveCollection(collectionId) {
+            const collection = collectionData.find(c => c.id === collectionId);
+            if (!collection) return;
+            
+            // 打开合同配置弹窗
+            openContractConfigModal(collectionId);
+        }
+
+        // ============ 修改视频审核操作（添加合同配置） ============
+        function approveVideo(videoId) {
+            const video = videoData.find(v => v.id === videoId);
+            if (!video) return;
+            
+            // 对于视频稿件，先通过审核，再提示配置合同（合集维度）
+            video.status = 'approved';
+            renderVideoTable();
+            
+            // 打开合同配置弹窗（合集维度）- 延迟确保渲染完成
+            const collection = collectionData.find(c => c.oid === video.collectionOid);
+            if (collection) {
+                setTimeout(() => openContractConfigModal(collection.id), 50);
+            } else {
+                alert(`已通过稿件：${video.title}\n\n未找到对应合集，请手动配置合同`);
+            }
+        }
+
+        // ============ 合同配置弹窗逻辑 ============
+        let isViewMode = false; // 当前弹窗是否为查看模式
+
+        function openContractConfigModal(collectionId) {
+            const collection = collectionData.find(c => c.id === collectionId);
+            if (!collection) return;
+            
+            currentConfigTarget = collection;
+            currentContractType = null;
+            
+            // 检查是否已配置合同
+            const configured = contractConfigStatus[collection.oid];
+            isViewMode = !!configured;
+            
+            // 更新弹窗标题和按钮文案
+            const modalTitle = document.querySelector('#contractConfigModal .modal-title');
+            const saveBtn = document.getElementById('saveContractConfigBtn');
+            const previewBtn = document.querySelector('.contract-preview-btn');
+            
+            if (isViewMode) {
+                modalTitle.textContent = '查看合同配置';
+                saveBtn.style.display = 'none';
+                previewBtn.style.display = 'none';
+            } else {
+                modalTitle.textContent = '配置合同信息';
+                saveBtn.style.display = 'inline-block';
+                previewBtn.style.display = 'flex';
+            }
+            
+            // 重置弹窗
+            document.querySelectorAll('.contract-type-option').forEach(opt => {
+                opt.classList.remove('selected');
+                opt.style.pointerEvents = isViewMode ? 'none' : 'auto';
+                opt.style.opacity = isViewMode ? '0.6' : '1';
+            });
+            document.getElementById('guaranteedFields').classList.remove('show');
+            document.getElementById('contractAmount').value = '';
+            document.getElementById('contractPeriod').value = '';
+            document.getElementById('updateFrequency').value = '';
+            document.getElementById('saveContractConfigBtn').disabled = true;
+            
+            // 设置输入框只读状态
+            document.getElementById('contractAmount').readOnly = isViewMode;
+            document.getElementById('contractPeriod').readOnly = isViewMode;
+            document.getElementById('updateFrequency').readOnly = isViewMode;
+            
+            document.getElementById('contractConfigModal').classList.add('show');
+        }
+
+        function closeContractConfigModal() {
+            document.getElementById('contractConfigModal').classList.remove('show');
+            currentConfigTarget = null;
+            currentContractType = null;
+            isViewMode = false;
+            
+            // 重置弹窗样式
+            document.querySelectorAll('.contract-type-option').forEach(opt => {
+                opt.style.pointerEvents = 'auto';
+                opt.style.opacity = '1';
+            });
+            document.getElementById('contractAmount').readOnly = false;
+            document.getElementById('contractPeriod').readOnly = false;
+            document.getElementById('updateFrequency').readOnly = false;
+            document.getElementById('saveContractConfigBtn').style.display = 'inline-block';
+            document.querySelector('.contract-preview-btn').style.display = 'flex';
+        }
+
+        function selectContractType(type) {
+            currentContractType = type;
+            document.querySelectorAll('.contract-type-option').forEach(opt => opt.classList.remove('selected'));
+            document.getElementById(type + 'Type').classList.add('selected');
+            
+            if (type === 'guaranteed') {
+                document.getElementById('guaranteedFields').classList.add('show');
+            } else {
+                document.getElementById('guaranteedFields').classList.remove('show');
+            }
+            
+            checkConfigValid();
+        }
+
+        function checkConfigValid() {
+            if (!currentContractType) {
+                document.getElementById('saveContractConfigBtn').disabled = true;
+                return;
+            }
+            
+            if (currentContractType === 'general' || currentContractType === 'exclusive') {
+                document.getElementById('saveContractConfigBtn').disabled = false;
+                return;
+            }
+            
+            // 保底合同需要检查必填项
+            const amount = document.getElementById('contractAmount').value.trim();
+            const period = document.getElementById('contractPeriod').value.trim();
+            const frequency = document.getElementById('updateFrequency').value.trim();
+            
+            document.getElementById('saveContractConfigBtn').disabled = !amount || !period || !frequency;
+        }
+
+        // 监听保底合同输入框
+        // 弹窗事件绑定移到 DOMContentLoaded 中
+        function bindModalEvents() {
+            document.getElementById('contractAmount').addEventListener('input', checkConfigValid);
+            document.getElementById('contractPeriod').addEventListener('input', checkConfigValid);
+            document.getElementById('updateFrequency').addEventListener('input', checkConfigValid);
+
+            document.getElementById('contractConfigModal').addEventListener('click', function(e) {
+                if (e.target === this) closeContractConfigModal();
+            });
+            document.getElementById('contractPreviewModal').addEventListener('click', function(e) {
+                if (e.target === this) closeContractPreviewModal();
+            });
+        }
+
+        function saveContractConfig() {
+            if (!currentConfigTarget || !currentContractType) return;
+            
+            const collection = currentConfigTarget;
+            
+            // 二次确认
+            const typeTextMap = { 'general': '通用合同', 'guaranteed': '保底合同', 'exclusive': '独播合同' };
+            const typeText = typeTextMap[currentContractType] || '通用合同';
+            let confirmMsg = `确认配置合同？\n\n作品：${collection.name}\n类型：${typeText}`;
+            if (currentContractType === 'guaranteed') {
+                const amount = document.getElementById('contractAmount').value;
+                const period = document.getElementById('contractPeriod').value;
+                const frequency = document.getElementById('updateFrequency').value;
+                confirmMsg += `\n金额：¥${amount}\n周期：${period}个月\n更新频次：${frequency}月1集`;
+            }
+            confirmMsg += '\n\n合同配置后不可修改，请确认信息无误。';
+            
+            if (!confirm(confirmMsg)) return;
+            
+            // 创建合同数据
+            const contract = {
+                id: 'ct' + Date.now(),
+                collectionId: collection.id,
+                collectionName: collection.name,
+                author: collection.author,
+                authorUid: collection.authorUid,
+                type: currentContractType,
+                status: 'draft',
+                createTime: new Date().toISOString().split('T')[0],
+                signTime: null,
+                thumbGradient: collection.thumbGradient,
+                emoji: collection.emoji
+            };
+            
+            if (currentContractType === 'guaranteed') {
+                contract.amount = parseFloat(document.getElementById('contractAmount').value);
+                contract.period = parseInt(document.getElementById('contractPeriod').value);
+                contract.frequency = parseInt(document.getElementById('updateFrequency').value);
+            }
+            
+            contractData.push(contract);
+            
+            // 标记合同已配置
+            contractConfigStatus[collection.oid] = true;
+            
+            // 刷新表格（按钮文案会从"合同配置"变为"查看配置"）
+            renderVideoTable();
+            renderCollectionTable();
+            
+            closeContractConfigModal();
+            
+            // 打开合同预览
+            showContractPreview(contract.id);
+            
+            alert(`合同配置完成！\n\n作品：${collection.name}\n类型：${typeText}\n\n请预览并确认电子合同。`);
+        }
+
+        // ============ 电子合同预览 ============
+        function showContractPreview(contractId) {
+            const contract = contractData.find(c => c.id === contractId);
+            if (!contract) return;
+            
+            const typeTextMap = { 'general': '通用合同', 'guaranteed': '保底合同', 'exclusive': '独播合同' };
+            const isGuaranteed = contract.type === 'guaranteed';
+            const typeText = typeTextMap[contract.type] || '通用合同';
+            
+            let contractContent = `
+                <h2>《${contract.collectionName}》独家合作协议</h2>
+                
+                <div class="contract-party">
+                    <div class="party-item">
+                        <div class="party-label">甲方（平台方）</div>
+                        <div class="party-value">上海哔哩哔哩科技有限公司</div>
+                    </div>
+                    <div class="party-item">
+                        <div class="party-label">乙方（创作者）</div>
+                        <div class="party-value">${contract.author}</div>
+                    </div>
+                </div>
+                
+                <h3>一、合作内容</h3>
+                <p>乙方同意将其创作的作品《${contract.collectionName}》独家授权给甲方在哔哩哔哩平台（以下简称"平台"）进行发布、推广及商业化运营。</p>
+                
+                <h3>二、合同类型</h3>
+                <p>本合同为<strong>${typeText}</strong>。</p>
+            `;
+            
+            if (isGuaranteed) {
+                const monthlyAmount = (contract.amount / contract.period).toFixed(2);
+                contractContent += `
+                    <h3>三、保底条款</h3>
+                    <div class="contract-clause">
+                        <p>1. 合同总金额：人民币 <strong>${contract.amount.toLocaleString()}</strong> 元</p>
+                        <p>2. 合同周期：${contract.period} 个月</p>
+                        <p>3. 月保底金额：人民币 ${monthlyAmount} 元</p>
+                        <p>4. 更新频次：每月 ${contract.frequency} 集</p>
+                    </div>
+                    
+                    <h3>四、收益分成</h3>
+                    <p>作品收益按以下方式分配：</p>
+                    <table class="contract-table">
+                        <tr>
+                            <th>收益类型</th>
+                            <th>平台分成</th>
+                            <th>创作者分成</th>
+                        </tr>
+                        <tr>
+                            <td>广告收益</td>
+                            <td>50%</td>
+                            <td>50%</td>
+                        </tr>
+                        <tr>
+                            <td>付费观看</td>
+                            <td>30%</td>
+                            <td>70%</td>
+                        </tr>
+                        <tr>
+                            <td>周边衍生品</td>
+                            <td>20%</td>
+                            <td>80%</td>
+                        </tr>
+                    </table>
+                    <p>注：如当月实际收益超过月保底金额，乙方按实际收益分成计算；如未超过，甲方按保底金额支付。</p>
+                `;
+            } else {
+                contractContent += `
+                    <h3>三、收益分成</h3>
+                    <p>作品收益按以下方式分配：</p>
+                    <table class="contract-table">
+                        <tr>
+                            <th>收益类型</th>
+                            <th>平台分成</th>
+                            <th>创作者分成</th>
+                        </tr>
+                        <tr>
+                            <td>广告收益</td>
+                            <td>50%</td>
+                            <td>50%</td>
+                        </tr>
+                        <tr>
+                            <td>付费观看</td>
+                            <td>30%</td>
+                            <td>70%</td>
+                        </tr>
+                        <tr>
+                            <td>周边衍生品</td>
+                            <td>20%</td>
+                            <td>80%</td>
+                        </tr>
+                    </table>
+                `;
+            }
+            
+            contractContent += `
+                <h3>${isGuaranteed ? '五' : '四'}、权利与义务</h3>
+                <div class="contract-clause">
+                    <p>1. 乙方保证对其作品拥有完整、合法的著作权，作品不侵犯任何第三方合法权益。</p>
+                    <p>2. 乙方应按照约定的更新频次持续更新作品。</p>
+                    <p>3. 甲方有权对作品进行推广、运营及商业化开发。</p>
+                    <p>4. 未经甲方书面同意，乙方不得在其他平台发布相同或类似内容。</p>
+                </div>
+                
+                <h3>${isGuaranteed ? '六' : '五'}、合同期限</h3>
+                <p>本合同自双方签署之日起生效，有效期为 ${isGuaranteed ? contract.period : 12} 个月。</p>
+                
+                <h3>${isGuaranteed ? '七' : '六'}、违约责任</h3>
+                <p>任何一方违反本合同约定，应承担相应的违约责任，并赔偿由此给对方造成的损失。</p>
+                
+                <div class="contract-sign-area">
+                    <div class="sign-block">
+                        <div class="sign-label">甲方签章</div>
+                        <div class="sign-line"></div>
+                        <div class="sign-date">日期：${contract.createTime}</div>
+                    </div>
+                    <div class="sign-block">
+                        <div class="sign-label">乙方签名</div>
+                        <div class="sign-line"></div>
+                        <div class="sign-date">日期：${contract.createTime}</div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('contractDocument').innerHTML = contractContent;
+            document.getElementById('contractPreviewModal').classList.add('show');
+            
+            // 保存当前预览的合同ID
+            document.getElementById('contractPreviewModal').dataset.currentContractId = contractId;
+        }
+
+        function closeContractPreviewModal() {
+            document.getElementById('contractPreviewModal').classList.remove('show');
+            delete document.getElementById('contractPreviewModal').dataset.currentContractId;
+        }
+
+        function previewContractFromConfig() {
+            if (!currentConfigTarget || !currentContractType) {
+                alert('请先选择合同类型');
+                return;
+            }
+            
+            // 创建临时合同对象用于预览
+            const tempContract = {
+                id: 'preview',
+                collectionName: currentConfigTarget.name,
+                author: currentConfigTarget.author,
+                type: currentContractType,
+                createTime: new Date().toISOString().split('T')[0]
+            };
+            
+            if (currentContractType === 'guaranteed') {
+                const amount = parseFloat(document.getElementById('contractAmount').value) || 0;
+                const period = parseInt(document.getElementById('contractPeriod').value) || 0;
+                const frequency = parseInt(document.getElementById('updateFrequency').value) || 0;
+                
+                if (!amount || !period || !frequency) {
+                    alert('请填写完整的保底合同信息');
+                    return;
+                }
+                
+                tempContract.amount = amount;
+                tempContract.period = period;
+                tempContract.frequency = frequency;
+            }
+            
+            // 显示预览
+            showContractPreviewDirect(tempContract);
+        }
+
+        function showContractPreviewDirect(contract) {
+            const typeTextMap = { 'general': '通用合同', 'guaranteed': '保底合同', 'exclusive': '独播合同' };
+            const isGuaranteed = contract.type === 'guaranteed';
+            const typeText = typeTextMap[contract.type] || '通用合同';
+            
+            let contractContent = `
+                <h2>《${contract.collectionName}》独家合作协议</h2>
+                
+                <div class="contract-party">
+                    <div class="party-item">
+                        <div class="party-label">甲方（平台方）</div>
+                        <div class="party-value">上海哔哩哔哩科技有限公司</div>
+                    </div>
+                    <div class="party-item">
+                        <div class="party-label">乙方（创作者）</div>
+                        <div class="party-value">${contract.author}</div>
+                    </div>
+                </div>
+                
+                <h3>一、合作内容</h3>
+                <p>乙方同意将其创作的作品《${contract.collectionName}》独家授权给甲方在哔哩哔哩平台进行发布、推广及商业化运营。</p>
+                
+                <h3>二、合同类型</h3>
+                <p>本合同为<strong>${typeText}</strong>。</p>
+            `;
+            
+            if (isGuaranteed && contract.amount) {
+                const monthlyAmount = (contract.amount / contract.period).toFixed(2);
+                contractContent += `
+                    <h3>三、保底条款</h3>
+                    <div class="contract-clause">
+                        <p>1. 合同总金额：人民币 <strong>${contract.amount.toLocaleString()}</strong> 元</p>
+                        <p>2. 合同周期：${contract.period} 个月</p>
+                        <p>3. 月保底金额：人民币 ${monthlyAmount} 元</p>
+                        <p>4. 更新频次：每月 ${contract.frequency} 集</p>
+                    </div>
+                    
+                    <h3>四、收益分成</h3>
+                    <table class="contract-table">
+                        <tr><th>收益类型</th><th>平台分成</th><th>创作者分成</th></tr>
+                        <tr><td>广告收益</td><td>50%</td><td>50%</td></tr>
+                        <tr><td>付费观看</td><td>30%</td><td>70%</td></tr>
+                        <tr><td>周边衍生品</td><td>20%</td><td>80%</td></tr>
+                    </table>
+                    <p>注：如当月实际收益超过月保底金额，乙方按实际收益分成计算；如未超过，甲方按保底金额支付。</p>
+                    
+                    <h3>五、权利与义务</h3>
+                    <div class="contract-clause">
+                        <p>1. 乙方保证对其作品拥有完整、合法的著作权。</p>
+                        <p>2. 乙方应按照约定的更新频次持续更新作品。</p>
+                        <p>3. 甲方有权对作品进行推广、运营及商业化开发。</p>
+                    </div>
+                    
+                    <h3>六、合同期限</h3>
+                    <p>本合同有效期为 ${contract.period} 个月。</p>
+                    
+                    <div class="contract-sign-area">
+                        <div class="sign-block"><div class="sign-label">甲方签章</div><div class="sign-line"></div></div>
+                        <div class="sign-block"><div class="sign-label">乙方签名</div><div class="sign-line"></div></div>
+                    </div>
+                `;
+            } else {
+                contractContent += `
+                    <h3>三、收益分成</h3>
+                    <table class="contract-table">
+                        <tr><th>收益类型</th><th>平台分成</th><th>创作者分成</th></tr>
+                        <tr><td>广告收益</td><td>50%</td><td>50%</td></tr>
+                        <tr><td>付费观看</td><td>30%</td><td>70%</td></tr>
+                        <tr><td>周边衍生品</td><td>20%</td><td>80%</td></tr>
+                    </table>
+                    
+                    <h3>四、权利与义务</h3>
+                    <div class="contract-clause">
+                        <p>1. 乙方保证对其作品拥有完整、合法的著作权。</p>
+                        <p>2. 乙方应按照约定的更新频次持续更新作品。</p>
+                        <p>3. 甲方有权对作品进行推广、运营及商业化开发。</p>
+                    </div>
+                    
+                    <h3>五、合同期限</h3>
+                    <p>本合同有效期为 12 个月。</p>
+                    
+                    <div class="contract-sign-area">
+                        <div class="sign-block"><div class="sign-label">甲方签章</div><div class="sign-line"></div></div>
+                        <div class="sign-block"><div class="sign-label">乙方签名</div><div class="sign-line"></div></div>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('contractDocument').innerHTML = contractContent;
+            document.getElementById('contractPreviewModal').classList.add('show');
+        }
+
+        function confirmContractFromPreview() {
+            const modal = document.getElementById('contractPreviewModal');
+            const contractId = modal.dataset.currentContractId;
+            
+            if (!contractId) {
+                closeContractPreviewModal();
+                return;
+            }
+            
+            const contract = contractData.find(c => c.id === contractId);
+            if (contract) {
+                contract.status = 'active';
+                contract.signTime = new Date().toISOString().split('T')[0];
+                const typeTextMap = { 'general': '通用合同', 'guaranteed': '保底合同', 'exclusive': '独播合同' };
+                const typeText = typeTextMap[contract.type] || '通用合同';
+                alert(`合同已生效！\n\n作品：${contract.collectionName}\n合同类型：${typeText}`);
+            }
+            
+            closeContractPreviewModal();
+            
+            // 如果在合同管理页面，刷新列表
+            if (document.getElementById('contractPage').style.display === 'block') {
+                renderContractList();
+                updateContractStats();
+            }
+        }
+
+        // ============ 合同列表渲染 ============
+        function renderContractList() {
+            const container = document.getElementById('contractListContainer');
+            const statusFilter = document.getElementById('contractStatusFilter').value;
+            const typeFilter = document.getElementById('contractTypeFilter').value;
+            
+            let filtered = contractData;
+            
+            if (statusFilter !== 'all') {
+                if (statusFilter === 'completed') {
+                    filtered = filtered.filter(c => c.status === 'completed' || c.status === 'terminated');
+                } else {
+                    filtered = filtered.filter(c => c.status === statusFilter);
+                }
+            }
+            if (typeFilter !== 'all') {
+                filtered = filtered.filter(c => c.type === typeFilter);
+            }
+            
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 80px; color: #999; font-size: 14px;">
+                            <div style="font-size: 48px; margin-bottom: 16px;">📄</div>
+                            暂无合同数据
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            container.innerHTML = filtered.map(contract => {
+                const typeTextMap = { 'general': '通用合同', 'guaranteed': '保底合同', 'exclusive': '独播合同' };
+                const typeText = typeTextMap[contract.type] || '通用合同';
+                const typeClass = contract.type;
+                
+                const statusClass = contract.status;
+                const statusTextMap = {
+                    'draft': '合同生成中',
+                    'pending_sign': '合同待签署',
+                    'active': '合同已生效',
+                    'completed': '合同已过期',
+                    'terminated': '合同已过期'
+                };
+                const statusText = statusTextMap[contract.status] || contract.status;
+                
+                let standardText = '-';
+                if (contract.type === 'guaranteed') {
+                    standardText = `¥${contract.amount?.toLocaleString() || '0'} / ${contract.period || '-'}个月 / 月${contract.frequency || '-'}集`;
+                } else {
+                    standardText = '标准分成协议';
+                }
+                
+                return `
+                    <tr>
+                        <td><strong>${contract.id}</strong></td>
+                        <td>
+                            <div>${contract.collectionName}</div>
+                            <div style="font-size: 12px; color: #999; margin-top: 4px;">sid: ${contract.collectionId}</div>
+                        </td>
+                        <td>
+                            <div>${contract.author}</div>
+                            <div style="font-size: 12px; color: #999; margin-top: 4px;">uid: ${contract.authorUid}</div>
+                        </td>
+                        <td><span class="contract-type-tag ${typeClass}">${typeText}</span></td>
+                        <td>${standardText}</td>
+                        <td><span class="contract-status-tag ${statusClass}">${statusText}</span></td>
+                        <td>${contract.createTime}</td>
+                        <td>
+                            <button class="btn btn-default btn-small" onclick="showContractPreview('${contract.id}')">📄 查看合同</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function updateContractStats() {
+            const stats = {
+                draft: contractData.filter(c => c.status === 'draft').length,
+                active: contractData.filter(c => c.status === 'active').length,
+                completed: contractData.filter(c => c.status === 'completed' || c.status === 'terminated').length,
+                total: contractData.length
+            };
+            
+            document.getElementById('contractStatDraft').textContent = stats.draft;
+            document.getElementById('contractStatActive').textContent = stats.active;
+            document.getElementById('contractStatCompleted').textContent = stats.completed;
+            document.getElementById('contractStatTotal').textContent = stats.total;
+        }
+
+        function filterContracts() {
+            renderContractList();
+        }
+
+        function resetContractFilter() {
+            document.getElementById('contractStatusFilter').value = 'all';
+            document.getElementById('contractTypeFilter').value = 'all';
+            renderContractList();
+        }
+
+        function editContract(contractId) {
+            const contract = contractData.find(c => c.id === contractId);
+            if (!contract) return;
+            
+            alert(`编辑合同：${contract.collectionName}\n\n合同类型：${contract.type === 'general' ? '通用合同' : '保底合同'}\n\n功能开发中...`);
+        }
+
+        // 点击遮罩关闭弹窗事件已移到 bindModalEvents() 中
+
+        // ============ Tab 切换 ============
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-item').forEach(item => {
+                item.classList.toggle('active', item.dataset.tab === tabName);
+            });
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.toggle('active', content.id === tabName + 'Tab');
+            });
+        }
+
+        // ============ 状态工具函数 ============
+        function getStatusClass(status) {
+            switch(status) {
+                case 'approved': return 'status-all-approved';
+                case 'rejected': return 'status-all-rejected';
+                case 'pending': return 'status-all-pending';
+                default: return 'status-all-pending';
+            }
+        }
+        function getStatusText(status) {
+            switch(status) {
+                case 'approved': return '已通过';
+                case 'rejected': return '已驳回';
+                case 'pending': return '待审核';
+                default: return '待审核';
+            }
+        }
+
+        // ============ 渲染视频列表 ============
+        function renderVideoTable() {
+            const tbody = document.getElementById('videoTableBody');
+            tbody.innerHTML = videoData.map(video => {
+                const statusClass = getStatusClass(video.status);
+                const statusText = getStatusText(video.status);
+                const actionButtons = video.status === 'pending' ? `
+                    <button class="btn btn-success btn-small" onclick="approveVideo('${video.id}')">通过</button>
+                    <button class="btn btn-danger btn-small" onclick="showRejectModal('video', '${video.id}')">驳回</button>
+                    <button class="btn btn-default btn-small" onclick="showApplyInfo('video', '${video.id}')">申请信息</button>
+                ` : video.status === 'approved' ? (
+                    contractConfigStatus[video.collectionOid] ? `
+                        <button class="btn btn-success btn-small" onclick="openContractConfigModalByVideo('${video.id}')">查看配置</button>
+                        <button class="btn btn-default btn-small" onclick="showApplyInfo('video', '${video.id}')">申请信息</button>
+                    ` : `
+                        <button class="btn btn-success btn-small" onclick="openContractConfigModalByVideo('${video.id}')">合同配置</button>
+                        <button class="btn btn-default btn-small" onclick="showApplyInfo('video', '${video.id}')">申请信息</button>
+                    `
+                ) : `
+                    <button class="btn btn-default btn-small" onclick="showApplyInfo('video', '${video.id}')">申请信息</button>
+                `;
+
+                return `
+                    <tr data-video-id="${video.id}">
+                        <td>
+                            <div class="video-cell">
+                                <div class="video-thumb" style="background: ${video.thumbGradient};">${video.emoji}</div>
+                                <div class="video-info">
+                                    <h4>${video.title}</h4>
+                                    <div class="video-meta">${video.bv}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="collection-title">${video.collectionName}</div>
+                            <div class="collection-oid">oid: ${video.collectionOid}</div>
+                        </td>
+                        <td>${video.author}</td>
+                        <td>${video.duration}</td>
+                        <td><span style="color: #52c41a; font-weight: 600;">${video.score}分</span></td>
+                        <td>${video.applyTime}</td>
+                        <td><span class="status-tag ${statusClass}">${statusText}</span></td>
+                        <td>${actionButtons}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ============ 渲染合集列表 ============
+        function renderCollectionTable() {
+            const tbody = document.getElementById('collectionTableBody');
+            tbody.innerHTML = collectionData.map(collection => {
+                const statusClass = getStatusClass(collection.status);
+                const statusText = getStatusText(collection.status);
+                const actionButtons = collection.status === 'pending' ? `
+                    <div class="audit-actions">
+                        <button class="btn btn-success btn-small" onclick="approveCollection('${collection.id}')">通过</button>
+                        <button class="btn btn-danger btn-small" onclick="showRejectModal('collection', '${collection.id}')">驳回</button>
+                        <button class="btn btn-default btn-small" onclick="showApplyInfo('collection', '${collection.id}')">申请信息</button>
+                    </div>
+                ` : collection.status === 'approved' ? (
+                    contractConfigStatus[collection.oid] ? `
+                        <div class="audit-actions">
+                            <button class="btn btn-success btn-small" onclick="openContractConfigModal('${collection.id}')">查看配置</button>
+                            <button class="btn btn-default btn-small" onclick="showApplyInfo('collection', '${collection.id}')">申请信息</button>
+                        </div>
+                    ` : `
+                        <div class="audit-actions">
+                            <button class="btn btn-success btn-small" onclick="openContractConfigModal('${collection.id}')">合同配置</button>
+                            <button class="btn btn-default btn-small" onclick="showApplyInfo('collection', '${collection.id}')">申请信息</button>
+                        </div>
+                    `
+                ) : `
+                    <div class="audit-actions">
+                        <button class="btn btn-default btn-small" onclick="showApplyInfo('collection', '${collection.id}')">申请信息</button>
+                    </div>
+                `;
+
+                return `
+                    <tr data-collection-id="${collection.id}">
+                        <td>
+                            <div class="series-card">
+                                <div class="series-card-thumb" style="background: ${collection.thumbGradient};">${collection.emoji}</div>
+                                <div class="series-card-info">
+                                    <h4>${collection.name}</h4>
+                                    <div class="series-card-meta">oid: ${collection.oid}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>${collection.author}</td>
+                        <td>
+                            ${collection.videoCount}集
+                            <div class="view-videos-link" onclick="showCollectionVideos('${collection.id}')">查看稿件</div>
+                        </td>
+                        <td><span style="color: #52c41a; font-weight: 600;">${collection.score}分</span></td>
+                        <td>${collection.applyTime}</td>
+                        <td><span class="status-tag ${statusClass}">${statusText}</span></td>
+                        <td>${actionButtons}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ============ 视频审核操作 ============
+        function approveVideo(videoId) {
+            const video = videoData.find(v => v.id === videoId);
+            if (!video) return;
+            video.status = 'approved';
+            renderVideoTable();
+            alert(`已通过稿件：${video.title}`);
+        }
+
+        // ============ 合集审核操作 ============
+        function approveCollection(collectionId) {
+            const collection = collectionData.find(c => c.id === collectionId);
+            if (!collection) return;
+            collection.status = 'approved';
+            renderCollectionTable();
+            alert(`已通过合集：${collection.name}`);
+        }
+
+        // ============ 查看合集稿件弹窗 ============
+        function showCollectionVideos(collectionId) {
+            const collection = collectionData.find(c => c.id === collectionId);
+            if (!collection) return;
+
+            // 更新预览
+            const preview = document.getElementById('collectionVideosPreview');
+            preview.innerHTML = `
+                <div class="collection-preview-thumb" style="background: ${collection.thumbGradient};">${collection.emoji}</div>
+                <div class="collection-preview-info">
+                    <h3>${collection.name}</h3>
+                    <p>oid: ${collection.oid} | ${collection.videoCount}集 | ${collection.author} | 合集审核状态：<span style="color: ${collection.status === 'approved' ? '#52c41a' : collection.status === 'rejected' ? '#ff4d4f' : '#00b5e5'}; font-weight: 600;">${getStatusText(collection.status)}</span></p>
+                </div>
+            `;
+
+            // 填充稿件列表（仅查看，无操作）
+            const tbody = document.getElementById('collectionVideosList');
+            tbody.innerHTML = collection.videos.map(video => {
+                const statusClass = getStatusClass(video.status);
+                const statusText = getStatusText(video.status);
+                return `
+                    <tr>
+                        <td>
+                            <div style="font-weight: 500;">${video.title}</div>
+                            <div style="font-size: 12px; color: #999; margin-top: 4px;">${video.bv}</div>
+                        </td>
+                        <td>${video.duration}</td>
+                        <td><span style="color: #52c41a; font-weight: 600;">${video.score}分</span></td>
+                        <td><span class="status-tag ${statusClass}">${statusText}</span></td>
+                    </tr>
+                `;
+            }).join('');
+
+            document.getElementById('collectionVideosModal').classList.add('show');
+        }
+
+        function closeCollectionVideosModal() {
+            document.getElementById('collectionVideosModal').classList.remove('show');
+        }
+
+        // ============ 驳回弹窗逻辑 ============
+        let currentRejectTarget = null; // { type: 'video'|'collection', id: string }
+
+        function showRejectModal(type, id) {
+            currentRejectTarget = { type, id };
+            document.getElementById('rejectModal').classList.add('show');
+            // 重置选择
+            document.querySelectorAll('input[name="rejectReason"]').forEach(radio => {
+                radio.checked = false;
+            });
+            document.getElementById('customReasonInput').style.display = 'none';
+            document.getElementById('customReasonInput').value = '';
+            document.getElementById('confirmRejectBtn').disabled = true;
+        }
+
+        function closeRejectModal() {
+            document.getElementById('rejectModal').classList.remove('show');
+            currentRejectTarget = null;
+        }
+
+        function confirmReject() {
+            const selectedRadio = document.querySelector('input[name="rejectReason"]:checked');
+            if (!selectedRadio) return;
+
+            let reason = selectedRadio.value;
+            if (reason === 'custom') {
+                reason = document.getElementById('customReasonInput').value.trim();
+                if (!reason) {
+                    alert('请输入驳回原因');
+                    return;
+                }
+            }
+
+            if (currentRejectTarget) {
+                if (currentRejectTarget.type === 'video') {
+                    const video = videoData.find(v => v.id === currentRejectTarget.id);
+                    if (video) {
+                        video.status = 'rejected';
+                        renderVideoTable();
+                        alert(`已驳回稿件：${video.title}\n原因：${reason}`);
+                    }
+                } else if (currentRejectTarget.type === 'collection') {
+                    const collection = collectionData.find(c => c.id === currentRejectTarget.id);
+                    if (collection) {
+                        collection.status = 'rejected';
+                        renderCollectionTable();
+                        alert(`已驳回合集：${collection.name}\n原因：${reason}`);
+                    }
+                }
+            }
+
+            closeRejectModal();
+        }
+
+        // 监听radio按钮变化
+        document.querySelectorAll('input[name="rejectReason"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const customInput = document.getElementById('customReasonInput');
+                if (this.value === 'custom') {
+                    customInput.style.display = 'block';
+                    customInput.focus();
+                    document.getElementById('confirmRejectBtn').disabled = customInput.value.trim() === '';
+                } else {
+                    customInput.style.display = 'none';
+                    document.getElementById('confirmRejectBtn').disabled = false;
+                }
+            });
+        });
+
+        // 监听自定义输入框
+        document.getElementById('customReasonInput').addEventListener('input', function() {
+            document.getElementById('confirmRejectBtn').disabled = this.value.trim() === '';
+        });
+
+        // 点击遮罩关闭弹窗
+        document.getElementById('collectionVideosModal').addEventListener('click', function(e) {
+            if (e.target === this) closeCollectionVideosModal();
+        });
+        document.getElementById('rejectModal').addEventListener('click', function(e) {
+            if (e.target === this) closeRejectModal();
+        });
+        document.getElementById('applyInfoModal').addEventListener('click', function(e) {
+            if (e.target === this) closeApplyInfoModal();
+        });
+
+        // ============ 查看申请信息弹窗 ============
+        function showApplyInfo(type, id) {
+            let item, title;
+            if (type === 'video') {
+                item = videoData.find(v => v.id === id);
+                title = item ? item.title : '';
+            } else {
+                item = collectionData.find(c => c.id === id);
+                title = item ? item.name : '';
+            }
+            if (!item || !item.applyInfo) {
+                alert('暂无申请信息');
+                return;
+            }
+
+            const info = item.applyInfo;
+            const body = document.getElementById('applyInfoBody');
+            body.innerHTML = `
+                <div style="margin-bottom: 16px; padding: 12px; background: #f8f9fa; border-radius: 8px;">
+                    <div style="font-weight: 600; font-size: 15px; color: #333;">${title}</div>
+                    <div style="font-size: 13px; color: #999; margin-top: 4px;">${type === 'video' ? '视频稿件' : '合集'} | ${item.author}</div>
+                </div>
+
+                <div class="apply-info-section">
+                    <div class="apply-info-section-title">申请人基础信息</div>
+                    <div class="apply-info-grid">
+                        <div class="apply-info-item">
+                            <div class="apply-info-label">姓名</div>
+                            <div class="apply-info-value">${info.name || '-'}</div>
+                        </div>
+                        <div class="apply-info-item">
+                            <div class="apply-info-label">作品名称</div>
+                            <div class="apply-info-value">${info.workName || '-'}</div>
+                        </div>
+                        <div class="apply-info-item">
+                            <div class="apply-info-label">国籍</div>
+                            <div class="apply-info-value">${info.nationality || '-'}</div>
+                        </div>
+                        <div class="apply-info-item">
+                            <div class="apply-info-label">联系电话</div>
+                            <div class="apply-info-value">${info.phone || '-'}</div>
+                        </div>
+                        <div class="apply-info-item">
+                            <div class="apply-info-label">微信号</div>
+                            <div class="apply-info-value">${info.wechat || '-'}</div>
+                        </div>
+                        <div class="apply-info-item">
+                            <div class="apply-info-label">电子邮件</div>
+                            <div class="apply-info-value">${info.email || '-'}</div>
+                        </div>
+                        <div class="apply-info-item apply-info-fullwidth">
+                            <div class="apply-info-label">联系地址</div>
+                            <div class="apply-info-value">${info.address || '-'}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="apply-info-section">
+                    <div class="apply-info-section-title">证件信息</div>
+                    <div class="apply-info-idcard-row">
+                        <div class="apply-info-idcard-box">
+                            <div style="font-size: 20px;">🪪</div>
+                            <div>身份证正面</div>
+                            <div style="color: ${info.idcardFront ? '#52c41a' : '#c0c0c0'}; font-weight: 500;">${info.idcardFront ? '已上传' : '未上传'}</div>
+                        </div>
+                        <div class="apply-info-idcard-box">
+                            <div style="font-size: 20px;">🪪</div>
+                            <div>身份证反面</div>
+                            <div style="color: ${info.idcardBack ? '#52c41a' : '#c0c0c0'}; font-weight: 500;">${info.idcardBack ? '已上传' : '未上传'}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('applyInfoModal').classList.add('show');
+        }
+
+        function closeApplyInfoModal() {
+            document.getElementById('applyInfoModal').classList.remove('show');
+        }
+
+        // ============ 初始化 ============
+        function init() {
+            renderVideoTable();
+            renderCollectionTable();
+            bindModalEvents();
+        }
+        if (document.readyState === 'loading' || document.readyState === 'interactive') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+    <!-- 合同配置弹窗 -->
+    <div class="modal-overlay" id="contractConfigModal">
+        <div class="contract-config-modal">
+            <button class="modal-close" onclick="closeContractConfigModal()">×</button>
+            <h3 class="modal-title">配置合同信息</h3>
+            <p style="color: #666; font-size: 13px; margin-bottom: 20px;">请为审核通过的剧集配置合同类型及信息</p>
+
+            <div class="contract-type-options">
+                <div class="contract-type-option" id="generalType" onclick="selectContractType('general')">
+                    <div class="type-label">通用合同</div>
+                    <div class="type-desc">标准分成协议</div>
+                </div>
+                <div class="contract-type-option" id="exclusiveType" onclick="selectContractType('exclusive')">
+                    <div class="type-label">独播合同</div>
+                    <div class="type-desc">独家授权协议</div>
+                </div>
+                <div class="contract-type-option" id="guaranteedType" onclick="selectContractType('guaranteed')">
+                    <div class="type-label">保底合同</div>
+                    <div class="type-desc">含保底金额</div>
+                </div>
+            </div>
+
+            <div class="contract-config-fields" id="guaranteedFields">
+                <div class="config-field">
+                    <div class="config-field-label"><span class="required">*</span>合同金额</div>
+                    <div class="config-input-group">
+                        <input type="number" class="config-input" id="contractAmount" placeholder="请输入金额">
+                        <span class="config-unit">元</span>
+                    </div>
+                    <div class="config-hint">保底金额将按月分期发放</div>
+                </div>
+                <div class="config-field">
+                    <div class="config-field-label"><span class="required">*</span>合同周期</div>
+                    <div class="config-input-group">
+                        <input type="number" class="config-input" id="contractPeriod" placeholder="请输入周期" min="1">
+                        <span class="config-unit">个月</span>
+                    </div>
+                </div>
+                <div class="config-field">
+                    <div class="config-field-label"><span class="required">*</span>更新频次</div>
+                    <div class="config-input-group">
+                        <input type="number" class="config-input" id="updateFrequency" placeholder="月数" min="1" style="width: 80px;">
+                        <span class="config-unit">月</span>
+                        <span class="config-unit">1集</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="contract-preview-btn" onclick="previewContractFromConfig()">
+                <span>📄</span> 预览电子合同
+            </button>
+
+            <div class="edit-status-actions">
+                <button class="btn btn-default" onclick="closeContractConfigModal()">取消</button>
+                <button class="btn btn-primary" id="saveContractConfigBtn" onclick="saveContractConfig()" disabled>确认并生成合同</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 电子合同预览弹窗 -->
+    <div class="modal-overlay" id="contractPreviewModal">
+        <div class="contract-preview-modal">
+            <div class="contract-preview-header">
+                <h3 class="modal-title">电子合同预览</h3>
+                <button class="modal-close" onclick="closeContractPreviewModal()">×</button>
+            </div>
+            <div class="contract-preview-body">
+                <div class="contract-document" id="contractDocument">
+                    <!-- 动态填充合同内容 -->
+                </div>
+            </div>
+            <div style="padding: 16px 24px; border-top: 1px solid #e8e8e8; display: flex; justify-content: flex-end; gap: 12px; background: white;">
+                <button class="btn btn-default" onclick="closeContractPreviewModal()">关闭</button>
+                <button class="btn btn-primary" id="confirmContractBtn" onclick="confirmContractFromPreview()">确认合同</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

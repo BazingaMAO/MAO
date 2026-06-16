@@ -1,0 +1,1017 @@
+{
+  "creator": "humin04",
+  "material_type": "navigation",
+  "fetch_time": "2026-03-16T17:38:45.222633",
+  "count": 20,
+  "items": [
+    {
+      "card_id": 185355,
+      "type": 3,
+      "title": "春节档惊蛰三阶段",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1771055204,
+      "mtime": 1771055204,
+      "c_uname": "humin04",
+      "m_uname": "humin04",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "投稿赢奖",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/3z8ffSAb2Sxt58Eq.html",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "影评福袋",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=igVrdWP9oa",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "影片解读",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=iHcFT6jVqK",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 185354,
+      "type": 3,
+      "title": "春节档镖人三阶段",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1771055118,
+      "mtime": 1771055118,
+      "c_uname": "humin04",
+      "m_uname": "humin04",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "投稿赢奖",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/DMU6ubyh569B747C.html",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "影评福袋",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=igVrdWP9oa",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "影片解读",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=iHcFT6jVqK",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 185353,
+      "type": 3,
+      "title": "春节档熊猫计划三阶段",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1771055043,
+      "mtime": 1771055043,
+      "c_uname": "humin04",
+      "m_uname": "humin04",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "投稿赢奖",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/k0hQMh4bzGSPYX4j.html",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "影评福袋",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=igVrdWP9oa",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "影片解读",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=iHcFT6jVqK",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 185352,
+      "type": 3,
+      "title": "春节档熊出没三阶段",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1771054743,
+      "mtime": 1771054743,
+      "c_uname": "humin04",
+      "m_uname": "humin04",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "投稿赢奖",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/gz9qdiUeSSp69SCU.html",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "影评福袋",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=igVrdWP9oa",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "影片解读",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=iHcFT6jVqK",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 185350,
+      "type": 3,
+      "title": "春节档星河三阶段",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1771052768,
+      "mtime": 1771052768,
+      "c_uname": "humin04",
+      "m_uname": "humin04",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "投稿赢奖",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/s7VNXnCejViSRDxT.html",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "影评福袋",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=igVrdWP9oa",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "影片解读",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=iHcFT6jVqK",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 185349,
+      "type": 3,
+      "title": "春节档飞驰三阶段",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1771052652,
+      "mtime": 1771052652,
+      "c_uname": "humin04",
+      "m_uname": "humin04",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "投稿赢奖",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/oPOIhRLUY7nbixCP.html",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "影评福袋",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=igVrdWP9oa",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "影片解读",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=iHcFT6jVqK",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 185346,
+      "type": 3,
+      "title": "春节档第三阶段",
+      "desc": "",
+      "cover": {
+        "cover_type": 5,
+        "sun_pic": "",
+        "night_pic": "",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1771051907,
+      "mtime": 1771814093,
+      "c_uname": "humin04",
+      "m_uname": "humin04",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "档期解读",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=iHcFT6jVqK",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/30977eed7e73a22e90db1d9a491c8805cded1e6c.png"
+          },
+          {
+            "title": "哔看排行",
+            "re_type": 1,
+            "re_value": "https://m.bilibili.com/bangumi/v2/rank-list?navhide=1",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/cb0e390c623622ed5a1a9a280797e571900c25a3.png"
+          },
+          {
+            "title": "影评福袋",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=igVrdWP9oa",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/9cd159943bf17be095d0b851f5a50fc60f02599a.png"
+          },
+          {
+            "title": "投稿赢奖",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=i1zGKY2TGR",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/d1f14654232c1dd86a43c4c7f360db6db2a1f15b.png"
+          },
+          {
+            "title": "观影必刷",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=iBoZXRSFyH",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/27f16f54ea64c65ac7f9d7b1824e3a5d962fe637.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 184142,
+      "type": 3,
+      "title": "春节档顶bar飞驰",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1770109222,
+      "mtime": 1770278309,
+      "c_uname": "humin04",
+      "m_uname": "humin04",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "投稿赢奖",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/oPOIhRLUY7nbixCP.html",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/30977eed7e73a22e90db1d9a491c8805cded1e6c.png"
+          },
+          {
+            "title": "影评福袋",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=igVrdWP9oa",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/9cd159943bf17be095d0b851f5a50fc60f02599a.png"
+          },
+          {
+            "title": "档期资讯",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=iHcFT6jVqK",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/d1f14654232c1dd86a43c4c7f360db6db2a1f15b.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 184138,
+      "type": 3,
+      "title": "春节档第一阶段-占高",
+      "desc": "",
+      "cover": {
+        "cover_type": 5,
+        "sun_pic": "",
+        "night_pic": "",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1770108268,
+      "mtime": 1770190305,
+      "c_uname": "humin04",
+      "m_uname": "humin04",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "档期资讯",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=iHcFT6jVqK",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/30977eed7e73a22e90db1d9a491c8805cded1e6c.png"
+          },
+          {
+            "title": "往年回顾",
+            "re_type": 1,
+            "re_value": "https://m.bilibili.com/bangumi/v2/rank-list?navhide=1&rank_type=SPRING_FESTIVAL_OLD",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/4b65fb57ff456476f672f6e5791517b582c30bbf.png"
+          },
+          {
+            "title": "影评福袋",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=igVrdWP9oa",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/9cd159943bf17be095d0b851f5a50fc60f02599a.png"
+          },
+          {
+            "title": "投稿赢奖",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=i1zGKY2TGR",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/d1f14654232c1dd86a43c4c7f360db6db2a1f15b.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 183713,
+      "type": 3,
+      "title": "春节档第二阶段-占高",
+      "desc": "",
+      "cover": {
+        "cover_type": 5,
+        "sun_pic": "",
+        "night_pic": "",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1769749201,
+      "mtime": 1771149826,
+      "c_uname": "humin04",
+      "m_uname": "humin04",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "特别短片",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=iHcFT6jVqK",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/30977eed7e73a22e90db1d9a491c8805cded1e6c.png"
+          },
+          {
+            "title": "往年回顾",
+            "re_type": 1,
+            "re_value": "https://m.bilibili.com/bangumi/v2/rank-list?navhide=1&rank_type=SPRING_FESTIVAL_OLD",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/27f16f54ea64c65ac7f9d7b1824e3a5d962fe637.png"
+          },
+          {
+            "title": "影评福袋",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=igVrdWP9oa",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/538cbd7a7f254431615cf0e49500b1ed60bb245c.png"
+          },
+          {
+            "title": "投稿赢奖",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=i1zGKY2TGR",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/d1f14654232c1dd86a43c4c7f360db6db2a1f15b.png"
+          },
+          {
+            "title": "兴趣房间",
+            "re_type": 1,
+            "re_value": "https://live.bilibili.com/8718281",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/e7ee830777dc2374127f9473107424f8fa753ce7.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 183712,
+      "type": 3,
+      "title": "春节档顶bar熊出没",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1769748997,
+      "mtime": 1770278503,
+      "c_uname": "humin04",
+      "m_uname": "humin04",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "投稿赢奖",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/gz9qdiUeSSp69SCU.html",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/30977eed7e73a22e90db1d9a491c8805cded1e6c.png"
+          },
+          {
+            "title": "影评福袋",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=igVrdWP9oa",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/9cd159943bf17be095d0b851f5a50fc60f02599a.png"
+          },
+          {
+            "title": "影片资讯",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=iHcFT6jVqK",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/d1f14654232c1dd86a43c4c7f360db6db2a1f15b.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 183711,
+      "type": 3,
+      "title": "春节档顶bar熊猫",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1769748952,
+      "mtime": 1770278473,
+      "c_uname": "humin04",
+      "m_uname": "humin04",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "投稿赢奖",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/k0hQMh4bzGSPYX4j.html",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/30977eed7e73a22e90db1d9a491c8805cded1e6c.png"
+          },
+          {
+            "title": "影评福袋",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=igVrdWP9oa",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/9cd159943bf17be095d0b851f5a50fc60f02599a.png"
+          },
+          {
+            "title": "影片资讯",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=iHcFT6jVqK",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/d1f14654232c1dd86a43c4c7f360db6db2a1f15b.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 183710,
+      "type": 3,
+      "title": "春节档顶bar惊蛰",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1769748905,
+      "mtime": 1770278435,
+      "c_uname": "humin04",
+      "m_uname": "humin04",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "投稿赢奖",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/3z8ffSAb2Sxt58Eq.html",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/30977eed7e73a22e90db1d9a491c8805cded1e6c.png"
+          },
+          {
+            "title": "影评福袋",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=igVrdWP9oa",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/9cd159943bf17be095d0b851f5a50fc60f02599a.png"
+          },
+          {
+            "title": "影片资讯",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=iHcFT6jVqK",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/d1f14654232c1dd86a43c4c7f360db6db2a1f15b.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 183709,
+      "type": 3,
+      "title": "春节档顶bar星河",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1769748839,
+      "mtime": 1770278404,
+      "c_uname": "humin04",
+      "m_uname": "humin04",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "投稿赢奖",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/s7VNXnCejViSRDxT.html",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/30977eed7e73a22e90db1d9a491c8805cded1e6c.png"
+          },
+          {
+            "title": "影评福袋",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=igVrdWP9oa",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/9cd159943bf17be095d0b851f5a50fc60f02599a.png"
+          },
+          {
+            "title": "影片资讯",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=iHcFT6jVqK",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/d1f14654232c1dd86a43c4c7f360db6db2a1f15b.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 183708,
+      "type": 3,
+      "title": "春节档顶bar镖人",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1769748769,
+      "mtime": 1770278369,
+      "c_uname": "humin04",
+      "m_uname": "humin04",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "投稿赢奖",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/DMU6ubyh569B747C.html",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/30977eed7e73a22e90db1d9a491c8805cded1e6c.png"
+          },
+          {
+            "title": "影评福袋",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=igVrdWP9oa",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/9cd159943bf17be095d0b851f5a50fc60f02599a.png"
+          },
+          {
+            "title": "影片资讯",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=iHcFT6jVqK",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/d1f14654232c1dd86a43c4c7f360db6db2a1f15b.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 183707,
+      "type": 3,
+      "title": "春节档顶bar测试",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/9d511541ba88db63162aa7da6ca32ccfe17005e9.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1769748699,
+      "mtime": 1770213643,
+      "c_uname": "humin04",
+      "m_uname": "humin04",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "投稿赢奖",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/zV4eubLZTj8GFIUm.html",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/30977eed7e73a22e90db1d9a491c8805cded1e6c.png"
+          },
+          {
+            "title": "影评福袋",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=igVrdWP9oa",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/9cd159943bf17be095d0b851f5a50fc60f02599a.png"
+          },
+          {
+            "title": "影片资讯",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=iHcFT6jVqK",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/d1f14654232c1dd86a43c4c7f360db6db2a1f15b.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 183705,
+      "type": 3,
+      "title": "春节档一-占高测试用",
+      "desc": "",
+      "cover": {
+        "cover_type": 5,
+        "sun_pic": "",
+        "night_pic": "",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1769747924,
+      "mtime": 1770378826,
+      "c_uname": "humin04",
+      "m_uname": "humin04",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "档期资讯",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/vA9YAPXip0rRqWRS.html?scrollIntoView=iHcFT6jVqK",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/30977eed7e73a22e90db1d9a491c8805cded1e6c.png"
+          },
+          {
+            "title": "哔看排行",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/cb0e390c623622ed5a1a9a280797e571900c25a3.png"
+          },
+          {
+            "title": "影评福袋",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/9cd159943bf17be095d0b851f5a50fc60f02599a.png"
+          },
+          {
+            "title": "投稿赢奖",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/d1f14654232c1dd86a43c4c7f360db6db2a1f15b.png"
+          },
+          {
+            "title": "观影必刷",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/27f16f54ea64c65ac7f9d7b1824e3a5d962fe637.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 181095,
+      "type": 3,
+      "title": "ai创作大赛",
+      "desc": "",
+      "cover": {
+        "cover_type": 5,
+        "sun_pic": "",
+        "night_pic": "",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1767592342,
+      "mtime": 1767602922,
+      "c_uname": "humin04",
+      "m_uname": "humin04",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "大赛详情",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/9qbSEy39uMMmRAF9.html?spm_id_from=333.337.0.0",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/7ef1805b9578677586b8cfbe21048480042eba17.png"
+          },
+          {
+            "title": "规则解说",
+            "re_type": 2,
+            "re_value": "BV1VMinBNEuP",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/aa30dfca8d89fb93c3617ba179da7d84692cd6ac.png"
+          },
+          {
+            "title": "参赛作品",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/medialist/detail/ml3755828387?spm_id_from=333.1365.list.card_medialist.click",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/f3881febbeea393d23f11feb85c10358fdb7deb7.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 179142,
+      "type": 3,
+      "title": "阿凡达",
+      "desc": "",
+      "cover": {
+        "cover_type": 5,
+        "sun_pic": "",
+        "night_pic": "",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1766148846,
+      "mtime": 1766153417,
+      "c_uname": "humin04",
+      "m_uname": "humin04",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "独家对谈",
+            "re_type": 2,
+            "re_value": "BV1pZqaBWENU",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/57030392da415f3c5790326b828219b274f7c91e.png"
+          },
+          {
+            "title": "主创交流",
+            "re_type": 2,
+            "re_value": "BV1RGqJBiEJT",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/676b7f8c93fb18a752c81ebd01fa3689d92e9898.png"
+          },
+          {
+            "title": "有奖征稿",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/CxEMaURVIQnUxMO9.html",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/53c7c2bfd9bb5a8c71d40b11dfebd0008fcd8ee7.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 173739,
+      "type": 3,
+      "title": "迪士尼",
+      "desc": "",
+      "cover": {
+        "cover_type": 5,
+        "sun_pic": "",
+        "night_pic": "",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1761806117,
+      "mtime": 1764141583,
+      "c_uname": "humin04",
+      "m_uname": "humin04",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "迪士尼入驻",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/jrGqOWLnr6x5xzEK.html",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/438eef8c89bae7a6687e49be8e4dff15553b8020.png"
+          },
+          {
+            "title": "独家短片",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/medialist/detail/ml1691077426?spm_id_from=333.1365.list.card_medialist.click",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/eca296f3b0cce4a8ac1cfca36e922e6b559326e9.png"
+          },
+          {
+            "title": "有奖征稿",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/tnCfDQ83miJpGtcE.html",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/7c8ff5bcfc3fe5c2ac01985bb9325ba5fc3147c2.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    }
+  ]
+}

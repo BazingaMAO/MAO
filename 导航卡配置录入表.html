@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>导航卡配置录入表</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .section-title {
+            font-size: 16px;
+            color: #333;
+            border-left: 4px solid #00a1d6;
+            padding-left: 12px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid #e8e8e8;
+        }
+        th {
+            background: #fafafa;
+            font-weight: 600;
+            color: #333;
+        }
+        .input-cell {
+            background: #fffbe6;
+            min-width: 200px;
+        }
+        .input-cell input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            outline: none;
+        }
+        .required::after {
+            content: "*";
+            color: #ff4d4f;
+            margin-left: 4px;
+        }
+        .note {
+            font-size: 12px;
+            color: #999;
+            margin-top: 4px;
+        }
+        .example {
+            font-size: 12px;
+            color: #52c41a;
+        }
+        .highlight {
+            background: #e6f7ff;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        .style-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .style-option {
+            padding: 4px 12px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .style-option:hover {
+            background: #e6f7ff;
+        }
+        .color-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .color-option {
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        .color-option:hover {
+            border-color: #333;
+        }
+        .section-desc {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 10px;
+            padding: 10px;
+            background: #f6ffed;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 导航卡配置录入表</h1>
+        <div class="subtitle">请填写以下配置信息，带 * 号的为必填项</div>
+
+        <!-- 基础配置 -->
+        <div class="section">
+            <h2 class="section-title">一、基础配置</h2>
+            <table>
+                <tr>
+                    <th style="width: 20%;">配置项</th>
+                    <th style="width: 30%;">填写值</th>
+                    <th style="width: 50%;">说明</th>
+                </tr>
+                <tr>
+                    <td class="required">卡片标题</td>
+                    <td class="input-cell"><input type="text" placeholder="如：笑晚导航卡"></td>
+                    <td>
+                        后台定位用，不对用户展示
+                        <div class="example">示例：2026大年初一联欢会-导航</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="required">卡片类型</td>
+                    <td><span class="highlight">图文导航卡（固定值）</span></td>
+                    <td>type = 3（固定）</td>
+                </tr>
+                <tr>
+                    <td class="required">卡片模式</td>
+                    <td class="input-cell"><input type="text" placeholder="如：4"></td>
+                    <td>
+                        节点数量（按钮个数）
+                        <div class="style-options">
+                            <span class="style-option">2个</span>
+                            <span class="style-option">3个</span>
+                            <span class="style-option">4个</span>
+                            <span class="style-option">5个</span>
+                            <span class="style-option">6个</span>
+                            <span class="style-option">8个</span>
+                            <span class="style-option">10个</span>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="required">卡片样式</td>
+                    <td class="input-cell"><input type="text" placeholder="如：金刚位样式"></td>
+                    <td>
+                        选择样式类型
+                        <div class="style-options">
+                            <span class="style-option">① 节点背景图（8色）</span>
+                            <span class="style-option">② 节点自定义图</span>
+                            <span class="style-option">③ 顶bar背景图</span>
+                            <span class="style-option">④ 【金刚位样式】</span>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 样式配置 -->
+        <div class="section">
+            <h2 class="section-title">二、样式配置</h2>
+            
+            <div class="section-desc">
+                <strong>注意：</strong>根据选择的"卡片样式"，填写对应的配置
+            </div>
+
+            <table>
+                <tr>
+                    <th style="width: 20%;">配置项</th>
+                    <th style="width: 30%;">填写值</th>
+                    <th style="width: 50%;">说明</th>
+                </tr>
+                <tr>
+                    <td>节点色</td>
+                    <td class="input-cell"><input type="text" placeholder="如：1"></td>
+                    <td>
+                        仅"节点背景图"和"顶bar背景图"样式需要填写
+                        <div class="color-options">
+                            <span class="color-option" style="background:#8B7CB3" title="1-紫色"></span>
+                            <span class="color-option" style="background:#6B8EC7" title="2-蓝色"></span>
+                            <span class="color-option" style="background:#7AB8C7" title="3-青色"></span>
+                            <span class="color-option" style="background:#7BC4A8" title="4-绿色"></span>
+                            <span class="color-option" style="background:#B8C47B" title="5-黄绿"></span>
+                            <span class="color-option" style="background:#C4A87B" title="6-黄色"></span>
+                            <span class="color-option" style="background:#C47B8E" title="7-粉色"></span>
+                            <span class="color-option" style="background:#B8A8C4" title="8-淡紫"></span>
+                        </div>
+                        <div class="note">金刚位样式不需要填，每个按钮单独传图</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>日间背景图</td>
+                    <td class="input-cell"><input type="text" placeholder="图片URL"></td>
+                    <td>
+                        仅"节点自定义图"样式需要填写
+                        <div class="note">规格：1053×204，JPG/PNG，≤5M</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>夜间背景图</td>
+                    <td class="input-cell"><input type="text" placeholder="图片URL"></td>
+                    <td>
+                        仅"节点自定义图"样式需要填写（可与日间相同）
+                        <div class="note">规格：1053×204，JPG/PNG，≤5M</div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 导航项配置 -->
+        <div class="section">
+            <h2 class="section-title">三、导航项配置</h2>
+            
+            <div class="section-desc">
+                <strong>【金刚位样式】特别提醒：</strong>每个按钮都需要上传独立的背景图（pic_url）
+            </div>
+
+            <table id="button-table">
+                <thead>
+                    <tr>
+                        <th style="width: 8%;">序号</th>
+                        <th style="width: 15%;">展示文案*</th>
+                        <th style="width: 12%;">跳转类型*</th>
+                        <th style="width: 35%;">跳转链接*</th>
+                        <th style="width: 30%;">背景图URL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td class="input-cell"><input type="text" placeholder="如：嘉宾"></td>
+                        <td class="input-cell"><input type="text" placeholder="1"></td>
+                        <td class="input-cell"><input type="text" placeholder="https://..."></td>
+                        <td class="input-cell"><input type="text" placeholder="金刚位样式必填"></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td class="input-cell"><input type="text" placeholder="如：节目单"></td>
+                        <td class="input-cell"><input type="text" placeholder="1"></td>
+                        <td class="input-cell"><input type="text" placeholder="https://..."></td>
+                        <td class="input-cell"><input type="text" placeholder="金刚位样式必填"></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td class="input-cell"><input type="text" placeholder="如：二创"></td>
+                        <td class="input-cell"><input type="text" placeholder="1"></td>
+                        <td class="input-cell"><input type="text" placeholder="https://..."></td>
+                        <td class="input-cell"><input type="text" placeholder="金刚位样式必填"></td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td class="input-cell"><input type="text" placeholder="如：讨论"></td>
+                        <td class="input-cell"><input type="text" placeholder="1"></td>
+                        <td class="input-cell"><input type="text" placeholder="https://..."></td>
+                        <td class="input-cell"><input type="text" placeholder="金刚位样式必填"></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="note" style="margin-top: 10px;">
+                <strong>跳转类型对照：</strong>1=URL链接 | 2=视频 | 3=专栏 | 4=活动 | 5=话题<br>
+                <strong>金刚位样式背景图规格：</strong>1053×204，JPG/PNG，≤5M
+            </div>
+        </div>
+
+        <!-- 备注说明 -->
+        <div class="section">
+            <h2 class="section-title">四、备注说明</h2>
+            <table>
+                <tr>
+                    <th style="width: 20%;">配置项</th>
+                    <th style="width: 80%;">说明</th>
+                </tr>
+                <tr>
+                    <td>展示文案规范</td>
+                    <td>建议2-4字，最多不超过8个字。如：嘉宾、节目单、二创、讨论、预约直播</td>
+                </tr>
+                <tr>
+                    <td>金刚位样式</td>
+                    <td>每个按钮都需要上传独立的背景图（pic_url），不依赖节点色</td>
+                </tr>
+                <tr>
+                    <td>卡片标题</td>
+                    <td>仅做后台定位查询使用，不对用户展示，但要填写清晰便于识别</td>
+                </tr>
+                <tr>
+                    <td>后续步骤</td>
+                    <td>确定生成卡片ID后，需到搜索2.0后台配置搜索干预</td>
+                </tr>
+            </table>
+        </div>
+
+        <div style="margin-top: 30px; padding: 15px; background: #e6f7ff; border-radius: 8px;">
+            <strong>💡 使用说明：</strong><br>
+            1. 复制以上内容到聊天框，填写后发给我<br>
+            2. 或直接在聊天框按以下格式发送：<pre style="margin-top:10px; background:#f0f0f0; padding:10px; border-radius:4px;">卡片标题: xxx
+卡片模式: 4
+卡片样式: 金刚位样式
+节点色: 
+
+按钮1: 嘉宾 | 1 | https://... | http://i0.hdslb.com/...
+按钮2: 节目单 | 1 | https://... | http://i0.hdslb.com/...
+...            </pre>
+        </div>
+    </div>
+</body>
+</html>

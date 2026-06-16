@@ -1,0 +1,314 @@
+# 搜索干预物料模板 - OGV结构化聚合卡（完整版 - 基于SOP）
+# 接口: POST /x/admin/feed/card/structured/ogv/add
+# 配置界面: 搜索管理→OGV聚合卡配置→新建
+# SOP参考: 3. OGV聚合卡（结构化）
+
+type: ogv_aggregate_card
+description: OGV结构化聚合卡 - 适用于头部IP跨品类聚合需求
+
+# ============================================
+# 一、卡片介绍
+# ============================================
+
+card_info:
+  name: "OGV结构化聚合卡"
+  purpose: "适用于头部IP跨品类聚合需求，避免官方内容离散和结果页混乱"
+  version_support: "仅支持版本>=v840，将逐步替换原有OGV专题卡"
+  permissions: "OGV业务分组绑定，无需单独申请"
+  inline_period: "热播期（首集正片上线时间<=当前日期<=最新集正片上线时间+14天）或预热期"
+  backend_url: "https://manager.bilibili.co/v2/#/search-mng/aggr-card"
+
+# ============================================
+# 二、三种卡片样式（核心）
+# ============================================
+
+card_styles:
+  # 样式1: 富态内容聚合卡
+  rich_aggregate:
+    name: "富态内容聚合卡"
+    api_value: 1
+    description: "当前IP有热播期内容或者预热期内容"
+    supported_types: ["OGV", "漫画"]
+    supported_formats: ["pgc单卡", "inline", "漫画"]
+    modules:
+      - "富态内容模块"
+      - "聚合内容模块"
+    
+  # 样式2: 聚合卡
+  aggregate_only:
+    name: "聚合卡"
+    api_value: 2
+    description: "当前IP无热播期或预热期内容"
+    supported_types: ["OGV", "漫画"]
+    modules:
+      - "聚合内容模块（仅）"
+    
+  # 样式3: 富态内容卡
+  rich_only:
+    name: "富态内容卡"
+    api_value: 3
+    description: "当前IP有热播期或预热期内容，且无其他需聚合内容"
+    supported_types: ["OGV", "漫画"]
+    supported_formats: ["pgc单卡", "inline"]
+    modules:
+      - "富态内容模块（仅）"
+
+# ============================================
+# 三、富态内容模块详解
+# ============================================
+
+richtext_module:
+  title:
+    field: "richtext_title"
+    required: false
+    limit: "15字以内"
+    description: "用户可见，非必填"
+    
+  content_type:               # 内容类型&样式
+    field: "child_type"
+    required: true
+    options:
+      18:
+        name: "PGC单卡"
+        id_field: "ssid"
+        placeholder: "PGC单卡:ssid"
+        id_example: "2801753"
+      9:
+        name: "OGV-inline"
+        id_field: "epid"
+        placeholder: "OGV-inline:epid"
+        id_example: "2801755"
+        note: "可选择是否展示xxx标题"
+      19:
+        name: "漫画"
+        id_field: "comic_id"
+        placeholder: "漫画:comic_id"
+        id_example: "36970"
+        
+  inline_title_style:         # inline标题展示方式
+    field: "inline_title_type"
+    options:
+      0:
+        name: "不展示标题"
+        description: "inline不展示标题"
+      1:
+        name: "仅展示内容标题"
+        description: "inline仅展示内容标题"
+      2:
+        name: "展示inline标题区"
+        description: "展示inline标题区"
+
+# ============================================
+# 四、聚合内容模块详解
+# ============================================
+
+aggregation_module:
+  title:
+    field: "group_title"
+    required: true
+    limit: "15字以内"
+    description: "用户可见，必填，建议格式：xx系列内容"
+    example: "奥特曼系列内容"
+    
+  structured_filter:          # 结构化筛选
+    field: "filter_level"
+    current_support: "目前暂只支持1级筛选，内容上游给定"
+    note: "2级筛选客户端已ready，待ogv建设好筛选内容源及配置能力后扩展到2级筛选"
+    options:
+      0: "无"
+      1: "1级结构化筛选"
+      2: "2级结构化筛选（待扩展）"
+    display_condition: "筛选项数量需>=2时展示，否则不展示"
+    
+  display_rows:               # 最大展示行数
+    field: "display_rows"
+    options:
+      1: "1行"
+      2: "2行"
+    default: 1
+    note: "默认1行聚合内容，最多两行"
+    
+  content_list:               # 内容列表
+    field: "group_content"
+    format: "类型,英文逗号,ID"
+    batch_add: true
+    note: "若数量较大可以批量添加"
+    example: |
+      OGV,1234
+      OGV,2345
+      漫画,36970
+
+# ============================================
+# 五、结构化筛选说明（重点）
+# ============================================
+
+structured_filter_rules:
+  current_support: "目前暂只支持1级筛选，内容上游给定"
+  future_plan: "2级筛选客户端已ready，待ogv建设好筛选内容源及配置能力后扩展到2级筛选"
+  
+  display_conditions:
+    - "筛选项数量需>=2时展示，否则不展示"
+    - "聚合内容为单行形式时，不支持展示内容筛选"
+    
+  category_sort_order: "默认为：番剧→国创→电影→电视剧→纪录片→综艺→漫画"
+
+# ============================================
+# 六、查看更多说明（重点）
+# ============================================
+
+view_more:
+  display_conditions:
+    - "展示行数为1时且内容数>3"
+    - "或展示行数为2且内容数>6"
+    note: "后台配置时需配置满足此条件会露出跳转配置项"
+    
+  jump_link:
+    supported_types:
+      - "指定url"
+      - "聚合页面"
+      - "番剧垂搜"
+      - "影视垂搜"
+
+# ============================================
+# 七、富态内容标题&OGV inline标题展示
+# ============================================
+
+inline_title_display:
+  option_1:
+    name: "不展示标题"
+    value: 0
+    description: "inline不展示标题"
+  option_2:
+    name: "仅展示内容标题"
+    value: 1
+    description: "inline仅展示内容标题"
+  option_3:
+    name: "展示inline标题区"
+    value: 2
+    description: "展示inline标题区"
+
+# ============================================
+# 八、后台配置界面详细对应
+# ============================================
+
+ui_mapping:
+  # 卡片信息
+  "卡片样式": "card_style (1=富态内容聚合卡, 2=聚合卡, 3=富态内容卡)"
+  "卡片标题": "title (15字以内，后台用，用户不可见)"
+  
+  # 富态内容模块
+  "富态内容-标题": "richtext_title (15字以内，用户可见，非必填)"
+  "内容类型&样式": |
+    child_type:
+      - PGC单卡: ssid
+      - OGV-inline: epid (可选择是否展示xxx标题)
+      - 漫画: comic_id
+  "inline标题": "inline_title_type (0=不展示, 1=仅内容, 2=展示标题区)"
+  "内容id": "child_value (ssid/epid/comic_id)"
+  
+  # 聚合内容模块
+  "聚合内容-标题": "group_title (15字以内，用户可见，必填，如：xx系列内容)"
+  "结构化筛选": "filter_level (0=无, 1=1级, 2=2级-待扩展)"
+  "最大展示行数": "display_rows (1=1行, 2=2行)"
+  "内容": "group_content (格式：类型+英文逗号+id，一行一条，支持批量添加)"
+
+# ============================================
+# 九、完整配置示例
+# ============================================
+
+examples:
+  # 示例1: 富态内容聚合卡（最完整）
+  - name: "富态内容聚合卡-奥特曼"
+    card_style: 1
+    config:
+      title: "奥特曼OGV聚合卡"
+      richtext:
+        title: "奥特曼系列"
+        child_type: 9           # OGV-inline
+        child_value: "2801755"  # epid
+        inline_title_type: 1    # 仅展示内容标题
+      aggregation:
+        group_title: "奥特曼系列内容"
+        filter_level: 1         # 1级结构化筛选
+        display_rows: 2         # 2行
+        group_content:
+          - child_type: 9
+            child_value: "2801753"
+          - child_type: 9
+            child_value: "2801754"
+          - child_type: 19      # 漫画
+            child_value: "36970"
+
+  # 示例2: 聚合卡（仅聚合内容）
+  - name: "聚合卡-无热播期"
+    card_style: 2
+    config:
+      title: "奥特曼聚合卡"
+      aggregation:
+        group_title: "奥特曼系列内容"
+        filter_level: 0
+        display_rows: 1
+        group_content:
+          - child_type: 9
+            child_value: "2801753"
+          - child_type: 9
+            child_value: "2801754"
+
+  # 示例3: 富态内容卡（仅富态内容）
+  - name: "富态内容卡-单内容"
+    card_style: 3
+    config:
+      title: "奥特曼富态卡"
+      richtext:
+        title: "奥特曼系列"
+        child_type: 18          # PGC单卡
+        child_value: "2801753"  # ssid
+        inline_title_type: 2    # 展示inline标题区
+
+# ============================================
+# 十、重要限制和注意事项
+# ============================================
+
+limitations:
+  - "仅支持版本>=v840，将逐步替换原有OGV专题卡"
+  - "OGV业务分组绑定，无需单独申请"
+  - "inline上线周期：热播期（首集正片上线时间<=当前日期<=最新集正片上线时间+14天）或预热期"
+  - "目前暂只支持1级筛选，2级筛选待扩展"
+  - "筛选项数量需>=2时展示，否则不展示"
+  - "聚合内容为单行形式时，不支持展示内容筛选"
+  - "查看更多：展示行数为1时且内容数>3 或 展示行数为2且内容数>6"
+  - "富态内容标题：15字以内，用户可见，非必填"
+  - "聚合内容标题：15字以内，用户可见，必填"
+  - "批量添加格式：类型,英文逗号,ID（如：OGV,1234）"
+
+# ============================================
+# 十一、内容类型对照表
+# ============================================
+
+content_types:
+  18:
+    name: "PGC单卡"
+    id_field: "ssid"
+    example: "2801753"
+  9:
+    name: "OGV-inline"
+    id_field: "epid"
+    example: "2801755"
+    note: "可选择是否展示xxx标题"
+  19:
+    name: "漫画"
+    id_field: "comic_id"
+    example: "36970"
+
+# ============================================
+# 十二、分类排序默认顺序
+# ============================================
+
+category_sort_order:
+  - "番剧"
+  - "国创"
+  - "电影"
+  - "电视剧"
+  - "纪录片"
+  - "综艺"
+  - "漫画"

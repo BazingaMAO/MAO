@@ -1,0 +1,339 @@
+# 搜索干预物料模板 - APP特殊小卡（完整版 - 基于SOP）
+# 接口: POST /x/admin/ai/mgr/basic/special/add
+# SOP参考: 搜索卡片SOP - 1.特殊小卡
+
+type: app_special_card
+description: APP特殊小卡 - 搜索结果页APP端特殊展示卡片
+
+# ============================================
+# 一、卡片说明
+# ============================================
+
+card_info:
+  name: "APP特殊小卡"
+  backend_name: "特殊小卡"
+  usage: "站内S级及以上活动、重点UP入驻、直播预约等场景"
+  note: "APP和WEB需要分别配置"
+
+# ============================================
+# 二、适用场景（来自SOP表格）
+# ============================================
+
+use_cases:
+  # 场景1: 征稿活动
+ 征稿活动:
+    intervention_query: "有明确征稿活动意图"
+    intervention_position: 1
+    query_example: "娱乐观察员"
+    result_example: "特殊小卡"
+    short_term: "特殊小卡"
+    long_term: "banner"
+    
+  # 场景2: 整合营销活动（含征稿）
+  整合营销活动:
+    intervention_query: "有明确征稿活动意图"
+    intervention_position: 1
+    query_example: "原神活动计划"
+    result_example: "特殊小卡"
+    short_term: "特殊小卡"
+    long_term: "banner"
+    
+  # 场景3: 宣发活动（非征稿）
+  宣发活动:
+    intervention_query: "无歧义外来活动引导词"
+    intervention_position: 1
+    query_example: "无语中国行"
+    result_example: "推荐理由或文案优化"
+    short_term: "banner"
+    
+  # 场景4: 课堂
+  课堂:
+    intervention_query: "UP主"
+    intervention_position: 2
+    query_example: "宋浩"
+    result_example: "保持现状，建议用课堂卡"
+    
+  # 场景5: 直播预约
+  直播预约:
+    intervention_query: "直播活动词"
+    intervention_position: 1
+    query_example: "暂无"
+    result_example: "保持预约样式"
+    
+  # 场景6: 游戏预约
+  游戏预约:
+    intervention_query: "游戏名&游戏预约相关词"
+    intervention_position: 1
+    query_example: "碧蓝航线预约"
+    result_example: "推荐理由或文案优化"
+    
+  # 场景7: 平台功能承接入口
+  平台功能承接入口:
+    intervention_query: "无歧义入口词"
+    intervention_position: 1
+    query_example: "公益"
+    result_example: "异化卡（小站）"
+
+# ============================================
+# 三、APP vs WEB 配置对比
+# ============================================
+
+platform_comparison:
+  app:
+    config_path: "搜索管理→APP特殊小卡配置→新建卡片"
+    features:
+      - "支持预约功能"
+      - "支持单列小图封面"
+      - "支持GIF封面"
+      - "描述10字以内"
+      - "封面1000×625"
+    
+  web:
+    config_path: "搜索管理→WEB特殊小卡配置→新建卡片"
+    features:
+      - "不支持预约功能"
+      - "不支持单列小图封面"
+      - "不支持GIF封面"
+      - "描述30字以内（更宽松）"
+      - "封面520×300"
+
+# ============================================
+# 四、配置字段详解
+# ============================================
+
+ui_fields:
+  # 1. 卡片类型
+  card_type:
+    field: "card"
+    value: 1
+    name: "特殊小卡"
+    required: true
+
+  # 2. 标题
+  title:
+    field: "title"
+    required: true
+    limit: "30字以内"
+    char_rule: "中英字符均计入字数"
+    placeholder: "30字以内（中英字符均为一个字）"
+    example: "2026哔哩哔哩大年初一联欢会"
+
+  # 3. 描述
+  desc:
+    field: "desc"
+    required: true
+    limit_app: "10字以内"
+    limit_web: "30字以内"
+    char_rule: "中英字符均计入字数"
+    placeholder: "10字以内（APP）/ 30字以内（WEB）"
+    example: "2月17日直播开启"
+
+  # 4. 卡片封面
+  cover:
+    field: "cover"
+    required: true
+    specs:
+      app:
+        width: 1000
+        height: 625
+        format: ["PNG", "JPG", "JPEG"]
+        max_size: "5M"
+      web:
+        width: 520
+        height: 300
+        format: ["PNG", "JPG", "JPEG"]
+        max_size: "5M"
+
+  # 5. 单列小图封面（仅APP）
+  scover:
+    field: "scover"
+    required: false
+    platform: "APP only"
+    specs:
+      width: 336
+      height: 336
+      format: ["PNG", "JPG", "JPEG"]
+      max_size: "5M"
+    note: "选择预约样式时封面图片需选择上传单列小图封面，否则可能线上展示不完整"
+
+  # 6. GIF封面（仅APP）
+  gifcover:
+    field: "gifcover"
+    required: false
+    platform: "APP only"
+    specs:
+      width: 640
+      height: 400
+      format: ["GIF"]
+      max_size: "4M"
+
+  # 7. 跳转类型
+  re_type:
+    field: "re_type"
+    required: true
+    options:
+      0: "URL"
+      1: "视频"
+      2: "专栏"
+      3: "活动"
+      4: "话题"
+      5: "空间"
+
+  # 8. 跳转链接
+  re_value:
+    field: "re_value"
+    required: true
+    note: "URL不含空格字符"
+
+  # 9. 预约ID（仅APP）
+  reserve_id:
+    field: "reserve_id"
+    required: false
+    platform: "APP only"
+    note: "填写直播预约id，注意非直播间id"
+    warning: "跳转链接≠直播间链接，不可直接配置未开播的直播间"
+
+  # 10. 角标文字
+  corner:
+    field: "corner"
+    required: false
+    limit: "4字以内"
+    note: "for重大项目，一般活动不建议使用"
+
+# ============================================
+# 五、预约功能说明（仅APP）
+# ============================================
+
+reserve_feature:
+  platform: "APP only"
+  applicable_scenarios:
+    - "热搜及公司S级以上的直播活动"
+    - "强样式，对query相关性要求高"
+  style: "仅APP端"
+  config_path: "APP特殊小卡配置→特殊卡片设置→预约"
+  fields:
+    reserve_id: "填写直播预约id（注意非直播间id）"
+    jump_url: "跳转链接≠直播间链接"
+  important_notes:
+    - "一般建议配置时间持续到直播开始前"
+    - "若直播已经开始，按钮会展示已结束"
+    - "请正确配置小卡活动跳转链接（跳转链接≠直播间链接），不可直接配置未开播的直播间"
+    - "配置完成后请及时确认线上效果"
+
+# ============================================
+# 六、批量创建（Excel模板）
+# ============================================
+
+batch_create:
+  applicable: "当前权限仅开放指定项目：CNY&百大&优酷合作"
+  permission_application:
+    url: "http://manager.bilibili.co/permil/roles?auth_status=all&page_number=1"
+    roles:
+      - id: 4982
+        name: "搜索管理/特殊小卡批量配置"
+      - id: 3600
+        name: "搜索批量干预角色"
+  workflow:
+    - "点击【批量导入】"
+    - "【模板下载】"
+    - "按照excel要求填写模板物料"
+    - "上传excel文件并确认数量"
+    - "确认无误点击【运行】"
+  
+  excel_template:
+    columns:
+      - name: "标题*"
+        description: "30字以内（中英字符均为一个字）"
+      - name: "描述*"
+        description: "10字以内（中英字符均为一个字）"
+      - name: "卡片封面*"
+        description: "图片链接（尺寸1000×625，格式png,jpg,jpeg，不超过5M）"
+      - name: "单列小图封面"
+        description: "图片链接（尺寸336×336，格式png,jpg,jpeg，不超过5M）"
+      - name: "GIF封面"
+        description: "图片链接（尺寸640×400，格式gif，不超过4M）"
+      - name: "跳转地址类型*"
+        description: "URL/游戏小卡/稿件/pgc-ep/pgc-season/直播/专栏/课堂season/课堂ep"
+      - name: "具体跳转地址*"
+        description: "URL"
+      - name: "预约"
+        description: "请输入预约ID"
+      - name: "角标文字"
+        description: "4字以内"
+  
+  important_notes:
+    - "Excel要求：请务必保证图片规范、字段名大小写和字段说明完全一致，文件上传时请删除所有备注文案"
+    - "图片质量不支持校验（尺寸/大小），务必提交人自行确保图片及所有配置信息内容符合规范且正确，谨慎使用批量功能！"
+  
+  image_upload:
+    method1:
+      name: "研发生成"
+      description: "由业务侧研发统一处理后批量生成链接，图片链接只能为站内链接，保证b站自己的域名hdslb.com"
+      example: "https://i1.hdslb.com/bfs/archive/ce64eb3e860313cc12531947e14d74e317fbe02.jpg"
+    method2:
+      name: "运营自行上传"
+      url: "https://activity-template.bilibili.co/assets/upload"
+      note: "图片上传后权限申请：【权限对接】活动平台X业务合作（非搜索平台，平台内使用问题咨询可联系@299）"
+
+# ============================================
+# 七、完整配置示例
+# ============================================
+
+examples:
+  # 示例1: APP基础配置
+  - name: "APP基础配置"
+    platform: "APP"
+    config:
+      card: 1
+      title: "2026哔哩哔哩大年初一联欢会"
+      desc: "2月17日直播开启"
+      cover: "http://i0.hdslb.com/bfs/archive/cover_1000x625.jpg"
+      re_type: 3
+      re_value: "https://www.bilibili.com/blackboard/era/xxx.html"
+
+  # 示例2: APP完整配置（含预约）
+  - name: "APP完整配置-直播预约"
+    platform: "APP"
+    config:
+      card: 1
+      title: "满级乐器的忧伤，二胡：这一千多年我白练了？"
+      desc: "直播预约"
+      cover: "http://i0.hdslb.com/bfs/archive/cover_1000x625.jpg"
+      scover: "http://i0.hdslb.com/bfs/archive/scover_336x336.jpg"  # 预约样式必填
+      re_type: 5  # 直播
+      re_value: "https://live.bilibili.com/xxx"
+      reserve_id: "12345678"
+      corner: "直播中"
+
+  # 示例3: WEB配置
+  - name: "WEB配置"
+    platform: "WEB"
+    config:
+      type: 1
+      title: "2026哔哩哔哩大年初一联欢会"
+      desc: "2月17日18:30直播开启，精彩不容错过"  # WEB描述可以更宽松
+      cover: "http://i0.hdslb.com/bfs/archive/web_cover_520x300.jpg"
+      re_type: 3
+      re_value: "https://www.bilibili.com/blackboard/era/xxx.html"
+
+# ============================================
+# 八、重要提醒
+# ============================================
+
+important_notes:
+  - "【重要】创建卡片≠搜索干预，卡片配置后必须创建干预，否则不生效"
+  - "APP和WEB需要分别配置"
+  - "预约功能仅APP端支持"
+  - "选择预约样式时封面图片需选择上传单列小图封面，否则可能线上展示不完整"
+  - "跳转链接≠直播间链接，不可直接配置未开播的直播间"
+  - "配置完成后请及时确认线上效果"
+  - "批量功能请谨慎使用，务必确保图片及配置信息符合规范"
+
+# ============================================
+# 九、后台配置入口
+# ============================================
+
+backend_urls:
+  app_config: "https://manager.bilibili.co/v2/#/search-mng/app-special-card"
+  web_config: "https://manager.bilibili.co/v2/#/search-mng/web-special-card"
+  batch_import: "http://manager.bilibili.co/permil/roles?auth_status=all&page_number=1"

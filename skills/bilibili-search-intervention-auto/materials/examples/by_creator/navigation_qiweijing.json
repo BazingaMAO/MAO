@@ -1,0 +1,118 @@
+{
+  "creator": "qiweijing",
+  "material_type": "navigation",
+  "fetch_time": "2026-03-16T17:38:39.900831",
+  "count": 2,
+  "items": [
+    {
+      "card_id": 173860,
+      "type": 3,
+      "title": "25国创发布会导航卡",
+      "desc": "",
+      "cover": {
+        "cover_type": 5,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/82e711a712a53dc4df9f12bb9e7ef3b90cab2b8c.png",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/82e711a712a53dc4df9f12bb9e7ef3b90cab2b8c.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1761902436,
+      "mtime": 1762525685,
+      "c_uname": "qiweijing",
+      "m_uname": "leixiaoyu",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "参与活动",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/S4VS0kNaIHgjjcf9.html",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/71e8f7ef7a52ca03361f69af04dc0f524b89f012.png"
+          },
+          {
+            "title": "往届回顾",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/list/sl83208?navhide=1",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/2484f7c2892dfb22b0cd1fea2da2033aec55e42c.png"
+          },
+          {
+            "title": "最新动态",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/opus/1132350956363579459",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/79d9f310bcc476fb3f5353d84c6dfa7b9a120c55.png"
+          },
+          {
+            "title": "话题讨论",
+            "re_type": 1,
+            "re_value": "bilibili://m.bilibili.com/topic-detail?topic_id=3911",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/14f3312004f82b42e1976605d1be6909f48c7db0.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 148480,
+      "type": 3,
+      "title": "凸变英雄X",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "https://i0.hdslb.com/bfs/legacy/798cab484f8eb0c4f11794b98dbd846689772310.png",
+        "night_pic": "https://i0.hdslb.com/bfs/legacy/798cab484f8eb0c4f11794b98dbd846689772310.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1743489595,
+      "mtime": 1753182957,
+      "c_uname": "panchenrui01",
+      "m_uname": "qiweijing",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "信赖助力",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/tbhx",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "追番日历",
+            "re_type": 1,
+            "re_value": "https://t.bilibili.com/1051098758575554565?spm_id_from=333.1387.list.card_time.click",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "凸变官方",
+            "re_type": 1,
+            "re_value": "https://space.bilibili.com/1203126943",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "导演拷问",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/video/BV1bggHzpEkT/?spm_id_from=333.337.search-card.all.click&vd_source=50a906fa3edc60aec7576de9483f7e08",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    }
+  ]
+}

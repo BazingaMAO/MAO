@@ -1,0 +1,48 @@
+{
+  "id": 187576,
+  "title": "【B站论坛】月亮计划小站",
+  "deleted": 0,
+  "cover": {
+    "cover_type": 2,
+    "cover_pic_url": "http://i0.hdslb.com/bfs/archive/6daa0445da910a34e7320cb8f50521e5518fcc7d.png",
+    "theme_color": "#000000",
+    "countdown_time": 0,
+    "countdown_pic_url": "",
+    "countdown_num_pic_url": "",
+    "countdown_num_color": "",
+    "countdown_time_color": "",
+    "button_type": 1,
+    "reserve_type": 0,
+    "reserve_value": "",
+    "button_pic_url": "",
+    "reserve_button_pic_url": "",
+    "fold_mode": 0,
+    "fold_count": 0,
+    "fold_title": ""
+  },
+  "jump": {
+    "jump_url": "https://www.bilibili.com/bubble/home/22?from_spmid=search.search-result.search-card.all",
+    "countdown_jump_url": ""
+  },
+  "extra_info": {
+    "is_show_title": false,
+    "is_avoidance": true,
+    "content": [
+      {
+        "child_type": 32,
+        "child_value": "187731",
+        "child_value_int": 0,
+        "child_title_style": 0,
+        "child_hang_style": 0,
+        "child_game_style": 1,
+        "show_more": 0,
+        "media_list_type": 0,
+        "is_fold": false
+      }
+    ]
+  },
+  "ctime": 1773135025,
+  "mtime": 1773380398,
+  "c_uname": "zhangzixuan02",
+  "m_uname": "zhangzixuan02"
+}

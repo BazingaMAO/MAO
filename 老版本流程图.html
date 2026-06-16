@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>线上老版本 - UP主签约流程</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        .step-box {
+            border: 2px solid #374151;
+            background: #fff;
+            position: relative;
+        }
+        .step-box::after {
+            content: '↓';
+            position: absolute;
+            bottom: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 18px;
+            color: #6b7280;
+            font-weight: bold;
+        }
+        .step-box.last::after { display: none; }
+        .dashed-box {
+            border: 2px dashed #9ca3af;
+            background: #f9fafb;
+        }
+        .arrow-right::after {
+            content: '→';
+            position: absolute;
+            right: -24px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: #6b7280;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen py-8">
+    <div class="max-w-4xl mx-auto px-4">
+        <!-- 标题 -->
+        <div class="text-center mb-10">
+            <h1 class="text-2xl font-bold text-gray-900 mb-1">线上老版本流程图</h1>
+            <p class="text-sm text-gray-500">UP主短剧激励计划 - 现有流程</p>
+        </div>
+
+        <!-- 主线流程 -->
+        <div class="bg-white rounded-lg shadow-sm p-8 mb-6">
+            <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-6 border-b pb-2">主线流程</h2>
+
+            <div class="space-y-6">
+                <!-- 步骤1 -->
+                <div class="step-box rounded-lg p-4 mx-auto max-w-md text-center">
+                    <div class="text-xs text-gray-400 mb-1">步骤 1</div>
+                    <div class="font-semibold text-gray-900">运营一对一对接UP主</div>
+                </div>
+
+                <!-- 步骤2 -->
+                <div class="step-box rounded-lg p-4 mx-auto max-w-md text-center">
+                    <div class="text-xs text-gray-400 mb-1">步骤 2</div>
+                    <div class="font-semibold text-gray-900 mb-1">运营发送短剧投稿链路文档</div>
+                    <div class="text-xs text-gray-500">📄 短剧投稿链路文档</div>
+                </div>
+
+                <!-- 步骤3 -->
+                <div class="step-box rounded-lg p-4 mx-auto max-w-md text-center">
+                    <div class="text-xs text-gray-400 mb-1">步骤 3</div>
+                    <div class="font-semibold text-gray-900">UP主后台走短剧备案投稿链路</div>
+                </div>
+
+                <!-- 步骤4 -->
+                <div class="step-box rounded-lg p-4 mx-auto max-w-md text-center">
+                    <div class="text-xs text-gray-400 mb-1">步骤 4</div>
+                    <div class="font-semibold text-gray-900">UP主登录「UP动画开放平台」</div>
+                </div>
+
+                <!-- 步骤5 - 分支 -->
+                <div class="step-box rounded-lg p-4 mx-auto max-w-md">
+                    <div class="text-xs text-gray-400 mb-2 text-center">步骤 5</div>
+                    <div class="font-semibold text-gray-900 text-center mb-3">勾选剧集 + 申请加入激励</div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="dashed-box rounded p-2 text-center text-sm">
+                            <div class="text-gray-500">☑️</div>
+                            <div class="text-gray-700">勾选已投剧集</div>
+                        </div>
+                        <div class="dashed-box rounded p-2 text-center text-sm">
+                            <div class="text-gray-500">☑️</div>
+                            <div class="text-gray-700">勾选同意线上协议</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 步骤6 -->
+                <div class="step-box rounded-lg p-4 mx-auto max-w-md text-center">
+                    <div class="text-xs text-gray-400 mb-1">步骤 6</div>
+                    <div class="font-semibold text-gray-900">加入激励计划</div>
+                </div>
+
+                <!-- 步骤7 - 物料上传 -->
+                <div class="step-box rounded-lg p-4 mx-auto max-w-md">
+                    <div class="text-xs text-gray-400 mb-2 text-center">步骤 7</div>
+                    <div class="font-semibold text-gray-900 text-center mb-3">上传频道页适配物料</div>
+                    <div class="space-y-2">
+                        <div class="dashed-box rounded p-2 flex items-center gap-3">
+                            <span class="text-lg">📱</span>
+                            <span class="text-sm text-gray-700">竖版封面</span>
+                        </div>
+                        <div class="dashed-box rounded p-2 flex items-center gap-3">
+                            <span class="text-lg">✍️</span>
+                            <span class="text-sm text-gray-700">推荐语</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 步骤8 -->
+                <div class="step-box last rounded-lg p-4 mx-auto max-w-md text-center bg-green-50 border-green-600">
+                    <div class="text-xs text-gray-400 mb-1">步骤 8</div>
+                    <div class="font-semibold text-green-900">完成 C端UP动画剧场内容展示</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 结算流程 -->
+        <div class="bg-white rounded-lg shadow-sm p-8">
+            <h2 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-6 border-b pb-2">结算流程（月度）</h2>
+
+            <div class="flex items-center justify-center gap-4">
+                <div class="step-box arrow-right rounded-lg p-4 w-48 text-center">
+                    <div class="text-xs text-gray-400 mb-1">每月 5号前</div>
+                    <div class="font-semibold text-gray-900">出账</div>
+                </div>
+
+                <div class="step-box arrow-right rounded-lg p-4 w-48 text-center">
+                    <div class="text-xs text-gray-400 mb-1">每月 20号前</div>
+                    <div class="font-semibold text-gray-900">完成财务对账</div>
+                </div>
+
+                <div class="step-box last rounded-lg p-4 w-48 text-center bg-blue-50 border-blue-600">
+                    <div class="text-xs text-gray-400 mb-1">每月 21号</div>
+                    <div class="font-semibold text-blue-900">贝壳打款结算</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 问题标注 -->
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-6 mt-6">
+            <h3 class="font-semibold text-amber-900 mb-3">⚠️ 老版本痛点</h3>
+            <ul class="space-y-2 text-sm text-amber-800">
+                <li>• 运营人工一对一对接，效率低</li>
+                <li>• 流程分散：备案投稿 → 开放平台 → 物料上传，多个系统跳转</li>
+                <li>• 无线上签约环节，协议仅靠勾选</li>
+                <li>• 结算周期长（月度），无实时数据</li>
+            </ul>
+        </div>
+
+    </div>
+</body>
+</html>

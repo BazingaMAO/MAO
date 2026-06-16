@@ -1,0 +1,268 @@
+{
+  "creator": "wumengjiao",
+  "material_type": "navigation",
+  "count": 5,
+  "items": [
+    {
+      "card_id": 184324,
+      "type": 3,
+      "title": "春晚-预热期2",
+      "desc": "",
+      "cover": {
+        "cover_type": 5,
+        "sun_pic": "",
+        "night_pic": "",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1770266241,
+      "mtime": 1771342532,
+      "c_uname": "wangzihan07",
+      "m_uname": "wumengjiao",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "兴趣房间",
+            "re_type": 1,
+            "re_value": "https://live.bilibili.com/p/html/cny-switch-room/index.html#/h5-list",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/0c2dec8e478bb1b23917c674e26bb263b3625206.png"
+          },
+          {
+            "title": "二创投稿",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/LnOeKRIDBIH9HJGM.html",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/a9b101ebae19810d9d42dba7f1a88f046e67b1db.png"
+          },
+          {
+            "title": "春晚官方",
+            "re_type": 1,
+            "re_value": "https://space.bilibili.com/501554611",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/9c66694141e2c116844e8d246d0187aae5ed293c.png"
+          },
+          {
+            "title": "B站春晚",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ep2801753",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/61fe251a34f6e8935c412bd298948cd0b664ac0f.png"
+          },
+          {
+            "title": "春晚话题",
+            "re_type": 1,
+            "re_value": "bilibili://m.bilibili.com/topic-detail?topic_id=1331907",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/85ca80fef2a76c219cfcfdd9af26ae395802807c.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 183677,
+      "type": 3,
+      "title": "春晚金刚位-4位测试",
+      "desc": "",
+      "cover": {
+        "cover_type": 5,
+        "sun_pic": "",
+        "night_pic": "",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1769703429,
+      "mtime": 1769703429,
+      "c_uname": "wumengjiao",
+      "m_uname": "wumengjiao",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "预约直播",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/jGSzgBKaqzDfC57Y.html",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/0c2dec8e478bb1b23917c674e26bb263b3625206.png"
+          },
+          {
+            "title": "春晚征稿",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/jGSzgBKaqzDfC57Y.html",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/a9b101ebae19810d9d42dba7f1a88f046e67b1db.png"
+          },
+          {
+            "title": "春晚官方",
+            "re_type": 1,
+            "re_value": "https://space.bilibili.com/501554611",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/61fe251a34f6e8935c412bd298948cd0b664ac0f.png"
+          },
+          {
+            "title": "往届春晚",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/list/sl80528?navhide=1",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/85ca80fef2a76c219cfcfdd9af26ae395802807c.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 178589,
+      "type": 3,
+      "title": "2025B站跨年晚会",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/5f7f81ae4c3a0f9780f20b6dbc4767806ae8fb15.jpg",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/5f7f81ae4c3a0f9780f20b6dbc4767806ae8fb15.jpg",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1765776623,
+      "mtime": 1767857081,
+      "c_uname": "weijiaxing",
+      "m_uname": "wumengjiao",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "单品合集",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/video/BV1JWiABcEiQ",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "UP主探班",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/video/BV1tBvsBTEdc",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "精彩直拍",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ep2649068",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "征稿活动",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/aRrPoQdlmNgrFmhq.html",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 170515,
+      "type": 3,
+      "title": "2025中秋晚会点播",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/fd9586c62796089aab689130953a98cf8b149825.png",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/fd9586c62796089aab689130953a98cf8b149825.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1759641093,
+      "mtime": 1759641324,
+      "c_uname": "wumengjiao",
+      "m_uname": "wumengjiao",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "纯享合集",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/video/BV1Gan3zXEym",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "看片抽奖",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/06trMWtZLq2LJWWB.html",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "特别企划",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/list/ml3648791098?oid=115315224682363&bvid=BV1aFxxzzEwF",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 169510,
+      "type": 3,
+      "title": "2025中秋晚会",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/e52b9393eb8164174e711f5676da8573ad4f91e3.png",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/e52b9393eb8164174e711f5676da8573ad4f91e3.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1759054283,
+      "mtime": 1759663848,
+      "c_uname": "wumengjiao",
+      "m_uname": "wumengjiao",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "看片抽奖",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/06trMWtZLq2LJWWB.html",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "话题讨论",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/v/topic/detail?topic_id=1227830",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    }
+  ]
+}

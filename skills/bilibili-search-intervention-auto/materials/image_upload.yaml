@@ -1,0 +1,48 @@
+# 图片上传接口
+# 接口: POST /x/admin/upload/file/upload/v2
+
+type: image_upload
+description: 物料图片上传接口
+
+# API 端点
+api:
+  upload: "https://manager.bilibili.co/x/admin/upload/file/upload/v2"
+
+# 请求方式
+method: POST
+content_type: "multipart/form-data"
+
+# 请求参数
+params:
+  content_type: "image/jpeg"  # 或 image/png
+  bucket: "archive"             # 存储桶
+  file: "@本地文件路径"         # 上传的文件
+
+# 支持的图片格式
+formats:
+  - "image/jpeg"
+  - "image/png"
+  - "image/gif"
+  - "image/webp"
+
+# 存储桶选项
+buckets:
+  archive: "归档存储（默认）"
+  # 其他存储桶待补充
+
+# 使用示例
+curl_example: |
+  curl 'https://manager.bilibili.co/x/admin/upload/file/upload/v2' \
+    -H 'accept: */*' \
+    -H 'content-type: multipart/form-data; boundary=----WebKitFormBoundaryxxx' \
+    -b 'cookie...' \
+    -H 'origin: https://manager.bilibili.co' \
+    --data-raw $'------WebKitFormBoundaryxxx\r\nContent-Disposition: form-data; name="content_type"\r\n\r\nimage/png\r\n------WebKitFormBoundaryxxx\r\nContent-Disposition: form-data; name="bucket"\r\n\r\narchive\r\n------WebKitFormBoundaryxxx\r\nContent-Disposition: form-data; name="file"; filename="image.png"\r\nContent-Type: image/png\r\n\r\n\r\n------WebKitFormBoundaryxxx--\r\n'
+
+# 预期响应
+response:
+  code: 0
+  message: "0"
+  data:
+    url: "http://i0.hdslb.com/bfs/archive/xxx.jpg"  # 上传后的图片URL
+    # 其他字段待补充

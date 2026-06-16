@@ -1,0 +1,1085 @@
+{
+  "code": 0,
+  "message": "0",
+  "ttl": 1,
+  "data": {
+    "list": [
+      {
+        "deleted": 0,
+        "title": "中东战争电影",
+        "jump_info": {
+          "re_type": 1,
+          "re_value": "https://www.bilibili.com/bangumi/list/sl84004?navhide=1"
+        },
+        "type": "",
+        "card_sub_type": 2,
+        "id": 187661,
+        "extra_info": {
+          "portly_params": null,
+          "group_params": {
+            "group_content": [
+              {
+                "child_value_int": 38563,
+                "child_value": "38563",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 11370,
+                "child_value": "11370",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 34789,
+                "child_value": "34789",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 35772,
+                "child_value": "35772",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 115505,
+                "child_value": "115505",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 33226,
+                "child_value": "33226",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 45204,
+                "child_value": "45204",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 35362,
+                "child_value": "35362",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 10100,
+                "child_value": "10100",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 32774,
+                "child_value": "32774",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 105655,
+                "child_value": "105655",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 43671,
+                "child_value": "43671",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 48108,
+                "child_value": "48108",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 47752,
+                "child_value": "47752",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 45992,
+                "child_value": "45992",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 45546,
+                "child_value": "45546",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 45543,
+                "child_value": "45543",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 45549,
+                "child_value": "45549",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 45337,
+                "child_value": "45337",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 45506,
+                "child_value": "45506",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 10074,
+                "child_value": "10074",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 42973,
+                "child_value": "42973",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 40032,
+                "child_value": "40032",
+                "child_type": 9
+              }
+            ],
+            "group_title": "相关作品",
+            "group_structured_select": 1,
+            "group_max_show_row": 1
+          }
+        },
+        "ctime": 1773221034,
+        "mtime": 1773221286,
+        "c_uname": "wanglantian",
+        "m_uname": "wanglantian"
+      },
+      {
+        "deleted": 0,
+        "title": "华语电视剧",
+        "jump_info": {
+          "re_type": 1,
+          "re_value": "https://www.bilibili.com/bangumi/list/sl75775?navhide=1"
+        },
+        "type": "",
+        "card_sub_type": 2,
+        "id": 187410,
+        "extra_info": {
+          "portly_params": null,
+          "group_params": {
+            "group_content": [
+              {
+                "child_value_int": 137163,
+                "child_value": "137163",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 33626,
+                "child_value": "33626",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 44480,
+                "child_value": "44480",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 21448,
+                "child_value": "21448",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 20117,
+                "child_value": "20117",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 45419,
+                "child_value": "45419",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 33622,
+                "child_value": "33622",
+                "child_type": 9
+              }
+            ],
+            "group_title": "华语电视剧",
+            "group_structured_select": 1,
+            "group_max_show_row": 1
+          }
+        },
+        "ctime": 1772974925,
+        "mtime": 1772974925,
+        "c_uname": "chenmingxin",
+        "m_uname": "chenmingxin"
+      },
+      {
+        "deleted": 0,
+        "title": "HBO电视剧",
+        "jump_info": {
+          "re_type": 1,
+          "re_value": "https://www.bilibili.com/blackboard/dynamic/315047"
+        },
+        "type": "",
+        "card_sub_type": 2,
+        "id": 187399,
+        "extra_info": {
+          "portly_params": null,
+          "group_params": {
+            "group_content": [
+              {
+                "child_value_int": 46681,
+                "child_value": "46681",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 45660,
+                "child_value": "45660",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 45860,
+                "child_value": "45860",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 45566,
+                "child_value": "45566",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 47471,
+                "child_value": "47471",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 47295,
+                "child_value": "47295",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 47469,
+                "child_value": "47469",
+                "child_type": 9
+              }
+            ],
+            "group_title": "HBO电视剧",
+            "group_structured_select": 1,
+            "group_max_show_row": 1
+          }
+        },
+        "ctime": 1772973576,
+        "mtime": 1772973576,
+        "c_uname": "chenmingxin",
+        "m_uname": "chenmingxin"
+      },
+      {
+        "deleted": 0,
+        "title": "中国台湾电视剧",
+        "jump_info": {
+          "re_type": 1,
+          "re_value": "https://www.bilibili.com/bangumi/list/sl83936?navhide=1"
+        },
+        "type": "",
+        "card_sub_type": 2,
+        "id": 187398,
+        "extra_info": {
+          "portly_params": null,
+          "group_params": {
+            "group_content": [
+              {
+                "child_value_int": 68632,
+                "child_value": "68632",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 45869,
+                "child_value": "45869",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 46131,
+                "child_value": "46131",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 41868,
+                "child_value": "41868",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 34348,
+                "child_value": "34348",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 68643,
+                "child_value": "68643",
+                "child_type": 9
+              }
+            ],
+            "group_title": "中国台湾电视剧",
+            "group_structured_select": 1,
+            "group_max_show_row": 1
+          }
+        },
+        "ctime": 1772972252,
+        "mtime": 1772972252,
+        "c_uname": "chenmingxin",
+        "m_uname": "chenmingxin"
+      },
+      {
+        "deleted": 0,
+        "title": "历年B站跨年晚会合集",
+        "jump_info": {
+          "re_type": 4,
+          "re_value": ""
+        },
+        "type": "",
+        "card_sub_type": 2,
+        "id": 185942,
+        "extra_info": {
+          "portly_params": null,
+          "group_params": {
+            "group_content": [
+              {
+                "child_value_int": 116324,
+                "child_value": "116324",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 48928,
+                "child_value": "48928",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 46239,
+                "child_value": "46239",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 44003,
+                "child_value": "44003",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 40078,
+                "child_value": "40078",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 35874,
+                "child_value": "35874",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 29067,
+                "child_value": "29067",
+                "child_type": 9
+              }
+            ],
+            "group_title": "历年B站跨年晚会合集",
+            "group_structured_select": 1,
+            "group_max_show_row": 1
+          }
+        },
+        "ctime": 1771492797,
+        "mtime": 1771492797,
+        "c_uname": "weijiaxing",
+        "m_uname": "weijiaxing"
+      },
+      {
+        "deleted": 0,
+        "title": "各种春晚合集",
+        "jump_info": {
+          "re_type": 1,
+          "re_value": "https://www.bilibili.com/blackboard/era/MUoXtzUFjhKCIneA.html"
+        },
+        "type": "",
+        "card_sub_type": 2,
+        "id": 185935,
+        "extra_info": {
+          "portly_params": null,
+          "group_params": {
+            "group_content": [
+              {
+                "child_value_int": 137216,
+                "child_value": "137216",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 165327,
+                "child_value": "165327",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 167836,
+                "child_value": "167836",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 165328,
+                "child_value": "165328",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 172487,
+                "child_value": "172487",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 167831,
+                "child_value": "167831",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 173247,
+                "child_value": "173247",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 174654,
+                "child_value": "174654",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 172447,
+                "child_value": "172447",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 161383,
+                "child_value": "161383",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 165507,
+                "child_value": "165507",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 172484,
+                "child_value": "172484",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 178827,
+                "child_value": "178827",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 178828,
+                "child_value": "178828",
+                "child_type": 9
+              }
+            ],
+            "group_title": "各种春晚合集",
+            "group_structured_select": 1,
+            "group_max_show_row": 2
+          }
+        },
+        "ctime": 1771489049,
+        "mtime": 1771489049,
+        "c_uname": "chengshuang01",
+        "m_uname": "chengshuang01"
+      },
+      {
+        "deleted": 0,
+        "title": "26年春晚剧集页",
+        "jump_info": {
+          "re_type": 1,
+          "re_value": ""
+        },
+        "type": "",
+        "card_sub_type": 2,
+        "id": 185341,
+        "extra_info": {
+          "portly_params": null,
+          "group_params": {
+            "group_content": [
+              {
+                "child_value_int": 136738,
+                "child_value": "136738",
+                "child_type": 9
+              }
+            ],
+            "group_title": "2026总台春晚",
+            "group_structured_select": 1,
+            "group_max_show_row": 1
+          }
+        },
+        "ctime": 1771048931,
+        "mtime": 1771048931,
+        "c_uname": "wangzihan07",
+        "m_uname": "wangzihan07"
+      },
+      {
+        "deleted": 0,
+        "title": "徐克电影",
+        "jump_info": {
+          "re_type": 2,
+          "re_value": ""
+        },
+        "type": "",
+        "card_sub_type": 2,
+        "id": 185252,
+        "extra_info": {
+          "portly_params": null,
+          "group_params": {
+            "group_content": [
+              {
+                "child_value_int": 32248,
+                "child_value": "32248",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 33367,
+                "child_value": "33367",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 10047,
+                "child_value": "10047",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 47278,
+                "child_value": "47278",
+                "child_type": 9
+              }
+            ],
+            "group_title": "相关作品",
+            "group_structured_select": 1,
+            "group_max_show_row": 1
+          }
+        },
+        "ctime": 1770964591,
+        "mtime": 1770964591,
+        "c_uname": "luxiaotian",
+        "m_uname": "luxiaotian"
+      },
+      {
+        "deleted": 0,
+        "title": "陈思诚电影",
+        "jump_info": {
+          "re_type": 2,
+          "re_value": ""
+        },
+        "type": "",
+        "card_sub_type": 2,
+        "id": 185250,
+        "extra_info": {
+          "portly_params": null,
+          "group_params": {
+            "group_content": [
+              {
+                "child_value_int": 48415,
+                "child_value": "48415",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 47838,
+                "child_value": "47838",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 38663,
+                "child_value": "38663",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 33470,
+                "child_value": "33470",
+                "child_type": 9
+              }
+            ],
+            "group_title": "相关作品",
+            "group_structured_select": 1,
+            "group_max_show_row": 1
+          }
+        },
+        "ctime": 1770964144,
+        "mtime": 1770964144,
+        "c_uname": "luxiaotian",
+        "m_uname": "luxiaotian"
+      },
+      {
+        "deleted": 0,
+        "title": "陈凯歌电影",
+        "jump_info": {
+          "re_type": 2,
+          "re_value": ""
+        },
+        "type": "",
+        "card_sub_type": 2,
+        "id": 185249,
+        "extra_info": {
+          "portly_params": null,
+          "group_params": {
+            "group_content": [
+              {
+                "child_value_int": 111031,
+                "child_value": "111031",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 48604,
+                "child_value": "48604",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 33133,
+                "child_value": "33133",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 33448,
+                "child_value": "33448",
+                "child_type": 9
+              }
+            ],
+            "group_title": "相关作品",
+            "group_structured_select": 1,
+            "group_max_show_row": 1
+          }
+        },
+        "ctime": 1770963915,
+        "mtime": 1770963915,
+        "c_uname": "luxiaotian",
+        "m_uname": "luxiaotian"
+      },
+      {
+        "deleted": 0,
+        "title": "张艺谋电影",
+        "jump_info": {
+          "re_type": 2,
+          "re_value": ""
+        },
+        "type": "",
+        "card_sub_type": 2,
+        "id": 185241,
+        "extra_info": {
+          "portly_params": null,
+          "group_params": {
+            "group_content": [
+              {
+                "child_value_int": 47187,
+                "child_value": "47187",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 35495,
+                "child_value": "35495",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 33404,
+                "child_value": "33404",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 41414,
+                "child_value": "41414",
+                "child_type": 9
+              }
+            ],
+            "group_title": "相关作品",
+            "group_structured_select": 1,
+            "group_max_show_row": 1
+          }
+        },
+        "ctime": 1770958008,
+        "mtime": 1770958008,
+        "c_uname": "luxiaotian",
+        "m_uname": "luxiaotian"
+      },
+      {
+        "deleted": 0,
+        "title": "卡梅隆电影",
+        "jump_info": {
+          "re_type": 2,
+          "re_value": ""
+        },
+        "type": "",
+        "card_sub_type": 2,
+        "id": 185234,
+        "extra_info": {
+          "portly_params": null,
+          "group_params": {
+            "group_content": [
+              {
+                "child_value_int": 46619,
+                "child_value": "46619",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 106518,
+                "child_value": "106518",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 46068,
+                "child_value": "46068",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 46244,
+                "child_value": "46244",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 106026,
+                "child_value": "106026",
+                "child_type": 9
+              }
+            ],
+            "group_title": "相关作品",
+            "group_structured_select": 1,
+            "group_max_show_row": 1
+          }
+        },
+        "ctime": 1770954999,
+        "mtime": 1770954999,
+        "c_uname": "luxiaotian",
+        "m_uname": "luxiaotian"
+      },
+      {
+        "deleted": 0,
+        "title": "斯皮尔伯格电影",
+        "jump_info": {
+          "re_type": 2,
+          "re_value": ""
+        },
+        "type": "",
+        "card_sub_type": 2,
+        "id": 185233,
+        "extra_info": {
+          "portly_params": null,
+          "group_params": {
+            "group_content": [
+              {
+                "child_value_int": 42384,
+                "child_value": "42384",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 45032,
+                "child_value": "45032",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 25844,
+                "child_value": "25844",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 42659,
+                "child_value": "42659",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 45294,
+                "child_value": "45294",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 43712,
+                "child_value": "43712",
+                "child_type": 9
+              }
+            ],
+            "group_title": "相关作品",
+            "group_structured_select": 1,
+            "group_max_show_row": 1
+          }
+        },
+        "ctime": 1770954730,
+        "mtime": 1770954730,
+        "c_uname": "luxiaotian",
+        "m_uname": "luxiaotian"
+      },
+      {
+        "deleted": 0,
+        "title": "诺兰电影",
+        "jump_info": {
+          "re_type": 2,
+          "re_value": ""
+        },
+        "type": "",
+        "card_sub_type": 2,
+        "id": 185232,
+        "extra_info": {
+          "portly_params": null,
+          "group_params": {
+            "group_content": [
+              {
+                "child_value_int": 28586,
+                "child_value": "28586",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 28585,
+                "child_value": "28585",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 28280,
+                "child_value": "28280",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 28304,
+                "child_value": "28304",
+                "child_type": 9
+              }
+            ],
+            "group_title": "相关作品",
+            "group_structured_select": 1,
+            "group_max_show_row": 1
+          }
+        },
+        "ctime": 1770954471,
+        "mtime": 1770954471,
+        "c_uname": "luxiaotian",
+        "m_uname": "luxiaotian"
+      },
+      {
+        "deleted": 0,
+        "title": "春节片单",
+        "jump_info": {
+          "re_type": 1,
+          "re_value": "https://www.bilibili.com/bangumi/list/sl83777?navhide=1"
+        },
+        "type": "",
+        "card_sub_type": 2,
+        "id": 185181,
+        "extra_info": {
+          "portly_params": null,
+          "group_params": {
+            "group_content": [
+              {
+                "child_value_int": 41121,
+                "child_value": "41121",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 39238,
+                "child_value": "39238",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 32523,
+                "child_value": "32523",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 45735,
+                "child_value": "45735",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 47168,
+                "child_value": "47168",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 44847,
+                "child_value": "44847",
+                "child_type": 9
+              }
+            ],
+            "group_title": "相关作品",
+            "group_structured_select": 1,
+            "group_max_show_row": 1
+          }
+        },
+        "ctime": 1770899114,
+        "mtime": 1770899114,
+        "c_uname": "wanglantian",
+        "m_uname": "wanglantian"
+      },
+      {
+        "deleted": 0,
+        "title": "梁家辉电影",
+        "jump_info": {
+          "re_type": 1,
+          "re_value": ""
+        },
+        "type": "",
+        "card_sub_type": 2,
+        "id": 184925,
+        "extra_info": {
+          "portly_params": null,
+          "group_params": {
+            "group_content": [
+              {
+                "child_value_int": 106375,
+                "child_value": "106375",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 12514,
+                "child_value": "12514",
+                "child_type": 9
+              }
+            ],
+            "group_title": "相关作品",
+            "group_structured_select": 1,
+            "group_max_show_row": 1
+          }
+        },
+        "ctime": 1770717222,
+        "mtime": 1770717222,
+        "c_uname": "luxiaotian",
+        "m_uname": "luxiaotian"
+      },
+      {
+        "deleted": 0,
+        "title": "黄渤电影",
+        "jump_info": {
+          "re_type": 2,
+          "re_value": ""
+        },
+        "type": "",
+        "card_sub_type": 2,
+        "id": 184924,
+        "extra_info": {
+          "portly_params": null,
+          "group_params": {
+            "group_content": [
+              {
+                "child_value_int": 111955,
+                "child_value": "111955",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 12432,
+                "child_value": "12432",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 12756,
+                "child_value": "12756",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 12417,
+                "child_value": "12417",
+                "child_type": 9
+              }
+            ],
+            "group_title": "相关作品",
+            "group_structured_select": 1,
+            "group_max_show_row": 1
+          }
+        },
+        "ctime": 1770717031,
+        "mtime": 1770717031,
+        "c_uname": "luxiaotian",
+        "m_uname": "luxiaotian"
+      },
+      {
+        "deleted": 0,
+        "title": "贾玲电影",
+        "jump_info": {
+          "re_type": 1,
+          "re_value": ""
+        },
+        "type": "",
+        "card_sub_type": 2,
+        "id": 184923,
+        "extra_info": {
+          "portly_params": null,
+          "group_params": {
+            "group_content": [
+              {
+                "child_value_int": 47186,
+                "child_value": "47186",
+                "child_type": 9
+              }
+            ],
+            "group_title": "相关作品",
+            "group_structured_select": 1,
+            "group_max_show_row": 1
+          }
+        },
+        "ctime": 1770716795,
+        "mtime": 1770716795,
+        "c_uname": "luxiaotian",
+        "m_uname": "luxiaotian"
+      },
+      {
+        "deleted": 0,
+        "title": "马丽电影",
+        "jump_info": {
+          "re_type": 1,
+          "re_value": ""
+        },
+        "type": "",
+        "card_sub_type": 2,
+        "id": 184922,
+        "extra_info": {
+          "portly_params": null,
+          "group_params": {
+            "group_content": [
+              {
+                "child_value_int": 48013,
+                "child_value": "48013",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 33354,
+                "child_value": "33354",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 37947,
+                "child_value": "37947",
+                "child_type": 9
+              }
+            ],
+            "group_title": "相关作品",
+            "group_structured_select": 1,
+            "group_max_show_row": 1
+          }
+        },
+        "ctime": 1770716596,
+        "mtime": 1770716596,
+        "c_uname": "luxiaotian",
+        "m_uname": "luxiaotian"
+      },
+      {
+        "deleted": 0,
+        "title": "徐峥电影",
+        "jump_info": {
+          "re_type": 1,
+          "re_value": ""
+        },
+        "type": "",
+        "card_sub_type": 2,
+        "id": 184920,
+        "extra_info": {
+          "portly_params": null,
+          "group_params": {
+            "group_content": [
+              {
+                "child_value_int": 48006,
+                "child_value": "48006",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 37836,
+                "child_value": "37836",
+                "child_type": 9
+              },
+              {
+                "child_value_int": 12432,
+                "child_value": "12432",
+                "child_type": 9
+              }
+            ],
+            "group_title": "相关作品",
+            "group_structured_select": 1,
+            "group_max_show_row": 1
+          }
+        },
+        "ctime": 1770716430,
+        "mtime": 1770716430,
+        "c_uname": "luxiaotian",
+        "m_uname": "luxiaotian"
+      }
+    ],
+    "total": 249
+  }
+}

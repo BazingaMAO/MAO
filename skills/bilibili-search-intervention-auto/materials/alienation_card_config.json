@@ -1,0 +1,57 @@
+{
+  "_comment": "异化卡（带内容区）完整配置示例 - 对应用户提供的curl",
+  "title": "异化卡test0313",
+  "cover_type": 2,
+  "pic_url": "http://i0.hdslb.com/bfs/archive/7a46490952569b7c78322506197703c30bc6159f.png",
+  "theme_color": "#1f082f",
+  "jump_url": "",
+  "is_jump": 0,
+  "fold_mode": 1,
+  "content": [
+    {
+      "child_type": 20,
+      "child_value": "183633",
+      "child_title_style": 0,
+      "child_game_style": 0,
+      "child_hang_style": 0,
+      "publish_status": 1,
+      "is_fold": false
+    },
+    {
+      "child_type": 16,
+      "child_value": "115955879382903",
+      "child_title_style": 2,
+      "child_game_style": 1,
+      "child_hang_style": 0,
+      "publish_status": 1,
+      "is_fold": false
+    },
+    {
+      "child_type": 29,
+      "child_value": "1467002680",
+      "child_title_style": 0,
+      "child_game_style": 1,
+      "child_hang_style": 0,
+      "publish_status": 1,
+      "is_fold": false
+    },
+    {
+      "child_type": 14,
+      "child_value": "501554611",
+      "child_title_style": 0,
+      "child_game_style": 1,
+      "child_hang_style": 1,
+      "publish_status": 1,
+      "is_fold": false
+    },
+    {
+      "child_type": 33,
+      "child_value": "183492",
+      "child_title_style": 0,
+      "child_game_style": 1,
+      "child_hang_style": 0,
+      "publish_status": 1,
+      "is_fold": false
+    }
+  ]
+}

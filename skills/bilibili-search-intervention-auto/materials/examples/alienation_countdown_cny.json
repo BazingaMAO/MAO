@@ -1,0 +1,97 @@
+{
+  "_comment": "异化卡-倒计时模式 完整示例（CNY春晚预热）",
+  "物料名称": "CNY项目词-春晚-预热期1",
+  "氛围图样式": "倒计时 (cover_type=3)",
+  
+  "title": "CNY项目词-春晚-预热期1",
+  "type": "alienation",
+  
+  "jump": {
+    "jump_url": "",
+    "is_jump": 0,
+    "countdown_jump_url": "",
+    "countdown_is_jump": 0
+  },
+  
+  "extra_info": {
+    "is_show_title": false,
+    "is_avoidance": true,
+    "publish_status": 1,
+    "content": [
+      {
+        "_comment": "模块1",
+        "child_type": 20,
+        "child_value": "183761",
+        "child_title_style": 0,
+        "child_game_style": 0,
+        "child_hang_style": 0,
+        "publish_status": 1,
+        "is_fold": false
+      },
+      {
+        "_comment": "模块2",
+        "child_type": 16,
+        "child_value": "115982102234601",
+        "child_title_style": 2,
+        "child_game_style": 1,
+        "child_hang_style": 0,
+        "publish_status": 1,
+        "is_fold": false
+      },
+      {
+        "_comment": "模块3",
+        "child_type": 14,
+        "child_value": "501554611",
+        "child_title_style": 0,
+        "child_game_style": 1,
+        "child_hang_style": 1,
+        "publish_status": 1,
+        "is_fold": false
+      },
+      {
+        "_comment": "模块4",
+        "child_type": 33,
+        "child_value": "183492",
+        "child_title_style": 0,
+        "child_game_style": 1,
+        "child_hang_style": 0,
+        "publish_status": 1,
+        "is_fold": false
+      }
+    ]
+  },
+  
+  "cover": {
+    "cover_type": 3,
+    "cover_pic_url": "http://i0.hdslb.com/bfs/archive/39d1a6a55eed5d872f3fbb9497639cac54892fdf.jpg",
+    "_cover_pic_type": "custom",
+    "theme_color": "#1f082f",
+    "_theme_color_type": "custom",
+    
+    "_comment_countdown": "倒计时核心配置",
+    "countdown_time": 1771243200,
+    "countdown_pic_url": "http://i0.hdslb.com/bfs/archive/ee1950ced854026ecc95a5b4c30c6caff4f5b94a.jpg",
+    "countdown_num_pic_url": "http://i0.hdslb.com/bfs/archive/6b95bd9af9b2214b18f88027c6896f3002e24722.png",
+    "countdown_num_color": "#cf070a",
+    "countdown_time_color": "#ffffff",
+    
+    "_comment_button": "预约按钮配置",
+    "button_type": 3,
+    "reserve_type": 2,
+    "reserve_value": "5356953",
+    "button_pic_url": "http://i0.hdslb.com/bfs/archive/167c6216eeabf167646f0268c0532951922dfc7e.png",
+    "reserve_button_pic_url": "http://i0.hdslb.com/bfs/archive/872417ac5b30d00f649a2b779e01f6954f83117b.png",
+    
+    "fold_mode": 1,
+    "fold_count": 0,
+    "_has_fold_title": 0,
+    "fold_title": ""
+  },
+  
+  "倒计时说明": {
+    "目标时间": "1771243200",
+    "目标时间_可阅读": "2026-02-17 20:00:00 (北京时间)",
+    "截图显示": "11天09时50分12秒",
+    "预约按钮": "已预约"
+  }
+}

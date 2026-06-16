@@ -1,0 +1,304 @@
+{
+  "creator": "huangminyuan01",
+  "material_type": "ogv_topic_old",
+  "fetch_time": "2026-03-16T17:39:30.067830",
+  "count": 14,
+  "items": [
+    {
+      "id": 845,
+      "color": 11,
+      "bg_image": "",
+      "title": "凸变英雄动画系列",
+      "pgc_ids": "43554,91575,5430,5554,22087,24277",
+      "pgc_more_url": "",
+      "pgc_more_type": 2,
+      "color_value": "#0e1726",
+      "c_uname": "wufeixiao02",
+      "m_uname": "huangminyuan01",
+      "ctime": 1740130784,
+      "mtime": 1742794842,
+      "deleted": 0,
+      "pgc_media_id": [
+        28340128,
+        25557812,
+        5430,
+        5554,
+        23352,
+        92572
+      ]
+    },
+    {
+      "id": 783,
+      "color": 10,
+      "bg_image": "",
+      "title": "时光代理人",
+      "pgc_ids": "48143,39666,35220",
+      "pgc_more_url": "",
+      "pgc_more_type": 2,
+      "color_value": "#363E53",
+      "c_uname": "huangminyuan01",
+      "m_uname": "huangminyuan01",
+      "ctime": 1722499296,
+      "mtime": 1722499296,
+      "deleted": 0,
+      "pgc_media_id": [
+        22203850,
+        28235360,
+        28230742
+      ]
+    },
+    {
+      "id": 262,
+      "color": 10,
+      "bg_image": "http://i0.hdslb.com/bfs/feed-admin/8ae4cde45da5f81e382337e58b93527bacd39a53.jpg",
+      "title": "少年歌行系列",
+      "pgc_ids": "45734,28761,24608",
+      "pgc_more_url": "",
+      "pgc_more_type": 2,
+      "color_value": "#363E53",
+      "c_uname": "huangminyuan01",
+      "m_uname": "xuxiaobo01",
+      "ctime": 1676003063,
+      "mtime": 1695631123,
+      "deleted": 0,
+      "pgc_media_id": [
+        20328226,
+        28223057,
+        101852
+      ]
+    },
+    {
+      "id": 263,
+      "color": 10,
+      "bg_image": "http://i0.hdslb.com/bfs/archive/f5f20748787ee329d7dac508db58df352adb22c7.jpg",
+      "title": "剑网3·侠肝义胆沈剑心",
+      "pgc_ids": "34277,28423,24267,34276",
+      "pgc_more_url": "",
+      "pgc_more_type": 2,
+      "color_value": "#363E53",
+      "c_uname": "huangminyuan01",
+      "m_uname": "huangminyuan01",
+      "ctime": 1676003202,
+      "mtime": 1676003202,
+      "deleted": 0,
+      "pgc_media_id": [
+        28229725,
+        28222316,
+        92272,
+        28229724
+      ]
+    },
+    {
+      "id": 261,
+      "color": 10,
+      "bg_image": "http://i0.hdslb.com/bfs/archive/8b8ecb23d2a9c403897712dd56f74e273f7dfefb.jpg",
+      "title": "妖神记系列",
+      "pgc_ids": "28769,6159",
+      "pgc_more_url": "",
+      "pgc_more_type": 2,
+      "color_value": "#363E53",
+      "c_uname": "huangminyuan01",
+      "m_uname": "huangminyuan01",
+      "ctime": 1676002937,
+      "mtime": 1676002937,
+      "deleted": 0,
+      "pgc_media_id": [
+        28223065,
+        6159
+      ]
+    },
+    {
+      "id": 260,
+      "color": 3,
+      "bg_image": "http://i0.hdslb.com/bfs/archive/9bef65a90c388dc75c85bdf8c639d151d2645811.jpg",
+      "title": "凹凸世界系列作品",
+      "pgc_ids": "41393,26311,6352,3043,33822,28254,25978",
+      "pgc_more_url": "",
+      "pgc_more_type": 2,
+      "color_value": "#D48735",
+      "c_uname": "huangminyuan01",
+      "m_uname": "huangminyuan01",
+      "ctime": 1676002795,
+      "mtime": 1676002795,
+      "deleted": 0,
+      "pgc_media_id": [
+        28237101,
+        4315962,
+        6352,
+        3043,
+        28229254,
+        28221892,
+        2349912
+      ]
+    },
+    {
+      "id": 259,
+      "color": 10,
+      "bg_image": "http://i0.hdslb.com/bfs/mgr-search/9877e0a3ef134a766d3880c84bf4e77b8c27d364.jpg",
+      "title": "明日方舟动画系列",
+      "pgc_ids": "43057,43058,38785",
+      "pgc_more_url": "",
+      "pgc_more_type": 2,
+      "color_value": "#363E53",
+      "c_uname": "huangminyuan01",
+      "m_uname": "huangminyuan01",
+      "ctime": 1675857539,
+      "mtime": 1675857539,
+      "deleted": 0,
+      "pgc_media_id": [
+        28339620,
+        28339621,
+        28234476
+      ]
+    },
+    {
+      "id": 258,
+      "color": 10,
+      "bg_image": "http://i0.hdslb.com/bfs/archive/595b95a9d4ca4c7e4784a896010e239795a28b4d.jpg",
+      "title": "崩坏3动画系列作品",
+      "pgc_ids": "44066,38966,33688,27991",
+      "pgc_more_url": "",
+      "pgc_more_type": 2,
+      "color_value": "#363E53",
+      "c_uname": "huangminyuan01",
+      "m_uname": "huangminyuan01",
+      "ctime": 1675856922,
+      "mtime": 1675856922,
+      "deleted": 0,
+      "pgc_media_id": [
+        28351532,
+        28234658,
+        28229117,
+        28221384
+      ]
+    },
+    {
+      "id": 257,
+      "color": 10,
+      "bg_image": "http://i0.hdslb.com/bfs/archive/f5f20748787ee329d7dac508db58df352adb22c7.jpg",
+      "title": "剑网3·侠肝义胆沈剑心",
+      "pgc_ids": "34277,28423,24267,34276",
+      "pgc_more_url": "",
+      "pgc_more_type": 2,
+      "color_value": "#363E53",
+      "c_uname": "huangminyuan01",
+      "m_uname": "huangminyuan01",
+      "ctime": 1675856717,
+      "mtime": 1675856717,
+      "deleted": 0,
+      "pgc_media_id": [
+        28229725,
+        28222316,
+        92272,
+        28229724
+      ]
+    },
+    {
+      "id": 255,
+      "color": 10,
+      "bg_image": "http://i0.hdslb.com/bfs/archive/64ca100cee031974adfc2201a572e7584d5e84dd.jpg",
+      "title": "少女前线系列作品",
+      "pgc_ids": "34426,27933,27935",
+      "pgc_more_url": "",
+      "pgc_more_type": 2,
+      "color_value": "#363E53",
+      "c_uname": "huangminyuan01",
+      "m_uname": "huangminyuan01",
+      "ctime": 1675856407,
+      "mtime": 1675856645,
+      "deleted": 0,
+      "pgc_media_id": [
+        28229895,
+        28221280,
+        28221282
+      ]
+    },
+    {
+      "id": 256,
+      "color": 10,
+      "bg_image": "http://i0.hdslb.com/bfs/archive/ab59376fb5bdb881fc7eb34e50309ab273d96fbb.jpg",
+      "title": "阴阳师动画系列",
+      "pgc_ids": "38642,27984,33309,26795,22189,33781,28331,24709,26357,24253",
+      "pgc_more_url": "https://www.bilibili.com/bangumi/list/sl18396?navhide=1",
+      "pgc_more_type": 1,
+      "color_value": "#363E53",
+      "c_uname": "huangminyuan01",
+      "m_uname": "huangminyuan01",
+      "ctime": 1675856594,
+      "mtime": 1675856594,
+      "deleted": 0,
+      "pgc_media_id": [
+        28234331,
+        28221367,
+        28228700,
+        22505673,
+        25732,
+        28229212,
+        28222110,
+        103832,
+        5622911,
+        91912
+      ]
+    },
+    {
+      "id": 254,
+      "color": 10,
+      "bg_image": "http://i0.hdslb.com/bfs/archive/88f3fe8e76d4c5bb3ddbc6efb1d95011acef6ceb.jpg",
+      "title": "从前有座灵剑山系列作品",
+      "pgc_ids": "5861,3042,5831,3614",
+      "pgc_more_url": "https://m.bilibili.com/bangumi/list/sl18136?navhide=1",
+      "pgc_more_type": 1,
+      "color_value": "#363E53",
+      "c_uname": "huangminyuan01",
+      "m_uname": "huangminyuan01",
+      "ctime": 1675856082,
+      "mtime": 1675856082,
+      "deleted": 0,
+      "pgc_media_id": [
+        5861,
+        3042,
+        5831,
+        3614
+      ]
+    },
+    {
+      "id": 253,
+      "color": 10,
+      "bg_image": "http://i0.hdslb.com/bfs/archive/466cebbe4d8d46ad7e190afbb2dd95b87f663631.jpg",
+      "title": "镇魂街系列",
+      "pgc_ids": "43547,5626,3863",
+      "pgc_more_url": "",
+      "pgc_more_type": 2,
+      "color_value": "#363E53",
+      "c_uname": "huangminyuan01",
+      "m_uname": "huangminyuan01",
+      "ctime": 1675855766,
+      "mtime": 1675855766,
+      "deleted": 0,
+      "pgc_media_id": [
+        28340121,
+        5626,
+        3863
+      ]
+    },
+    {
+      "id": 42,
+      "color": 11,
+      "bg_image": "http://i0.hdslb.com/bfs/mgr-search/a2bdaa42d486901ef4c472e332a673ff77ba0b0c.png",
+      "title": "两不疑系列",
+      "pgc_ids": "39722,28757",
+      "pgc_more_url": "",
+      "pgc_more_type": 2,
+      "color_value": "#f8cfd7",
+      "c_uname": "huangminyuan01",
+      "m_uname": "huangminyuan01",
+      "ctime": 1675330650,
+      "mtime": 1675330650,
+      "deleted": 0,
+      "pgc_media_id": [
+        28235416,
+        28223053
+      ]
+    }
+  ]
+}

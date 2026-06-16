@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>莫干山亲子游 · 两天一晚</title>
+<style>
+  :root { --primary: #0891b2; --primary-light: #cffafe; --text: #1f2937; --text-light: #6b7280; --bg: #ecfeff; --card: #ffffff; --border: #e5e7eb; --accent: #f59e0b; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
+  .container { max-width: 800px; margin: 0 auto; }
+  .header { background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%); color: white; padding: 40px 30px; border-radius: 16px; margin-bottom: 24px; text-align: center; }
+  .header h1 { font-size: 2rem; margin-bottom: 8px; }
+  .header .subtitle { opacity: 0.9; font-size: 1rem; }
+  .tag { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; margin: 4px; }
+  .info-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .info-card { background: var(--card); padding: 16px; border-radius: 12px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .info-card .label { font-size: 0.75rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .info-card .value { font-size: 1.1rem; font-weight: 600; color: var(--text); }
+  .day-section { background: var(--card); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .day-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 2px solid var(--primary-light); }
+  .day-badge { background: var(--primary); color: white; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; flex-shrink: 0; }
+  .day-title { flex: 1; }
+  .day-title h2 { font-size: 1.25rem; margin-bottom: 4px; }
+  .day-title .theme { color: var(--text-light); font-size: 0.9rem; }
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .activity { position: relative; padding: 16px 0; padding-left: 20px; }
+  .activity::before { content: ''; position: absolute; left: -24px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--primary); border: 2px solid var(--card); }
+  .activity-time { font-size: 0.85rem; color: var(--primary); font-weight: 600; margin-bottom: 4px; }
+  .activity-type { display: inline-block; font-size: 0.7rem; padding: 2px 8px; border-radius: 4px; background: var(--primary-light); color: var(--primary); margin-bottom: 6px; margin-right: 4px; }
+  .activity-name { font-size: 1.05rem; font-weight: 600; margin-bottom: 4px; }
+  .activity-desc { color: var(--text-light); font-size: 0.9rem; }
+  .activity-notes { margin-top: 8px; padding: 8px 12px; background: #fef3c7; border-radius: 8px; font-size: 0.85rem; color: #92400e; }
+  .hotel-card { background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%); border: 2px solid var(--primary); border-radius: 12px; padding: 16px; margin: 12px 0; }
+  .hotel-card h4 { color: var(--primary); margin-bottom: 8px; }
+  .hotel-card ul { list-style: none; font-size: 0.9rem; }
+  .hotel-card li { padding: 2px 0; }
+  .tips-section { background: var(--card); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .tips-section h3 { font-size: 1.1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .tips-section ul { list-style: none; }
+  .tips-section li { padding: 6px 0; padding-left: 20px; position: relative; }
+  .tips-section li::before { content: '•'; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
+  .budget-section { background: var(--card); border-radius: 16px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .budget-section h3 { font-size: 1.1rem; margin-bottom: 16px; }
+  .budget-table { width: 100%; border-collapse: collapse; }
+  .budget-table th, .budget-table td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .budget-table th { color: var(--text-light); font-weight: 500; font-size: 0.9rem; }
+  .budget-table .total { font-weight: 700; font-size: 1.1rem; color: var(--primary); }
+  .notice { background: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-bottom: 20px; font-size: 0.9rem; color: #991b1b; }
+  @media (max-width: 600px) { .header h1 { font-size: 1.5rem; } .day-header { flex-direction: column; align-items: flex-start; } .info-cards { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>🏔️ 莫干山亲子游</h1>
+    <div class="subtitle">两天一晚 · 上海自驾2h · 民国别墅与竹林溪流</div>
+    <div style="margin-top:12px">
+      <span class="tag">民国风情</span>
+      <span class="tag">竹林溯溪</span>
+      <span class="tag">亲子民宿</span>
+      <span class="tag">discovery探索</span>
+    </div>
+  </div>
+
+  <div class="notice">
+    ⚠️ 莫干山五一热门，庾村和民宿集群堵车严重。建议<strong>4月29-30日</strong>或<strong>5月4-5日</strong>出行，避开核心拥堵。
+  </div>
+
+  <div class="info-cards">
+    <div class="info-card"><div class="label">人数</div><div class="value">7人（5大2小）</div></div>
+    <div class="info-card"><div class="label">天数</div><div class="value">2天1晚</div></div>
+    <div class="info-card"><div class="label">交通</div><div class="value">自驾</div></div>
+    <div class="info-card"><div class="label">节奏</div><div class="value">悠闲亲子</div></div>
+  </div>
+
+  <!-- Day 1 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge">1</div>
+      <div class="day-title">
+        <h2>庾村 + 溪流戏水</h2>
+        <div class="theme">民国小镇 · 溪水浅滩</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="activity">
+        <div class="activity-time">08:00 - 10:00</div>
+        <span class="activity-type">交通</span>
+        <div class="activity-name">上海出发 → 莫干山庾村</div>
+        <div class="activity-desc">自驾约2小时。走G25长深高速，在德清出口下。</div>
+        <div class="activity-notes">💡 3岁娃准备零食，德清服务区可休息</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">10:00 - 12:00</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">庾村文化市集</div>
+        <div class="activity-desc">民国风情小镇，有老车站、广场鸽子、文创店。广场开阔，适合娃奔跑。</div>
+        <div class="activity-notes">🐦 可买鸽食喂鸽子，小朋友很喜欢。有咖啡馆，大人可休息。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">12:00 - 13:30</div>
+        <span class="activity-type">餐厅</span>
+        <div class="activity-name">庾村农家菜 / 金鱼妈妈</div>
+        <div class="activity-desc">本地网红餐厅，口味适中。可要求少盐淡口，适合孩子。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">14:00 - 16:30</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">莫干山溪流戏水（对河口村/后坞村）</div>
+        <div class="activity-desc">莫干山周边村落多有清澈溪流，水深到脚踝，可踩水、捞小鱼。</div>
+        <div class="activity-notes">🌊 对河口村溪水较浅且宽，适合幼儿。带溯溪鞋、水枪、小桶。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">16:30 - 17:30</div>
+        <span class="activity-type">交通</span>
+        <div class="activity-name">入住民宿/酒店</div>
+        <div class="activity-desc">莫干山民宿集群多，推荐选带泳池和庭院的亲子民宿。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">17:30 - 19:00</div>
+        <span class="activity-type">餐厅</span>
+        <div class="activity-name">民宿晚餐 / 周边餐厅</div>
+        <div class="activity-desc">很多民宿提供农家晚餐，可提前订。两家人可包栋民宿，私密性好。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">19:00 - 20:30</div>
+        <span class="activity-type">休闲</span>
+        <div class="activity-name">民宿庭院/泳池 / 观星</div>
+        <div class="activity-desc">莫干山光污染少，天气好可看星星。民宿庭院让娃自由活动。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 2 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge">2</div>
+      <div class="day-title">
+        <h2>discovery探索 / 义远农场</h2>
+        <div class="theme">户外探索 · 喂动物</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="activity">
+        <div class="activity-time">08:00 - 09:30</div>
+        <span class="activity-type">酒店</span>
+        <div class="activity-name">民宿早餐 + 院内玩耍</div>
+        <div class="activity-desc">亲子民宿通常有草坪、沙坑或小型滑梯，让娃上午放电。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">10:00 - 12:00</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">义远有机农场 / Discovery探索基地（二选一）</div>
+        <div class="activity-desc">义远农场：可喂牛羊、摘蔬菜、草坪奔跑；Discovery：高空项目（娃太小可能玩不了）。</div>
+        <div class="activity-notes">🐄 <strong>推荐义远农场</strong>：3岁娃可喂动物、坐小火车、在草坪野餐，门票便宜且体验好</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">12:00 - 13:30</div>
+        <span class="activity-type">餐厅</span>
+        <div class="activity-name">农场简餐 / 返程路边农家菜</div>
+        <div class="activity-desc">义远农场有餐厅，食材新鲜。或开车到德清县城吃。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">13:30 - 14:30</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">民宿附近最后玩水 / 休息</div>
+        <div class="activity-desc">部分民宿自带小溪或泳池，返程前让娃再玩一会儿。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">14:30 - 16:30</div>
+        <span class="activity-type">交通</span>
+        <div class="activity-name">返程回上海</div>
+        <div class="activity-desc">下午2:30出发，避开晚高峰。车程2h。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 酒店推荐 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge" style="background:#f59e0b">🏨</div>
+      <div class="day-title">
+        <h2>酒店/民宿推荐</h2>
+        <div class="theme">亲子民宿 · 包栋私密</div>
+      </div>
+    </div>
+    <div class="hotel-card">
+      <h4>🥇 亲子民宿包栋：大乐之野 / 裸心谷 / 宿里</h4>
+      <ul>
+        <li>✅ 莫干山头部民宿品牌，设计好、服务稳</li>
+        <li>✅ 有泳池、草坪、儿童设施，部分带小溪</li>
+        <li>✅ 两家人可包一栋（3-4间房），私密性强</li>
+        <li>⚠️ 五一价格暴涨（2000-5000+/栋），需提前很久订</li>
+      </ul>
+    </div>
+    <div class="hotel-card">
+      <h4>🥈 性价比亲子民宿：欢喜欢喜 / 莫干山开元森泊</h4>
+      <ul>
+        <li>✅ 开元森泊：水乐园+儿童乐园，亲子设施天花板</li>
+        <li>✅ 欢喜欢喜：有农场、手工体验，适合低龄娃</li>
+        <li>✅ 价格相对透明（1000-2500/晚）</li>
+        <li>⚠️ 森泊五一可能人挤人，建议平日或错峰</li>
+      </ul>
+    </div>
+    <div class="hotel-card">
+      <h4>🥉 小而美民宿：若干设计师民宿</h4>
+      <ul>
+        <li>✅ 莫干山有几百家民宿，很多带庭院和泳池</li>
+        <li>✅ 价格跨度大（500-2000/晚），选择丰富</li>
+        <li>✅ 直接联系老板通常比平台便宜</li>
+        <li>⚠️ 品质参差，需看真实评价确认亲子设施</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 实用贴士 -->
+  <div class="tips-section">
+    <h3>💡 莫干山出行贴士</h3>
+    <ul>
+      <li>莫干山民宿五一溢价严重，4月底价格可能只有五一当天的一半</li>
+      <li>带娃不建议上莫干山景区（剑池/大坑），需要爬山且五一拥挤</li>
+      <li>庾村到各民宿集群有盘山小路，开车注意弯道和会车</li>
+      <li>溪流蚊虫多，备驱蚊液；水温凉，正午踩水最合适</li>
+      <li>义远农场有奶牛，可体验挤牛奶（需预约），小朋友很喜欢</li>
+    </ul>
+  </div>
+
+  <!-- 预算 -->
+  <div class="budget-section">
+    <h3>💰 预算参考（7人2天1晚）</h3>
+    <table class="budget-table">
+      <tr><th>项目</th><th>预估金额</th></tr>
+      <tr><td>住宿（民宿1晚×2-3间或包栋）</td><td>1500 - 5000</td></tr>
+      <tr><td>餐饮（4顿）</td><td>1000 - 1800</td></tr>
+      <tr><td>门票（农场/探索基地）</td><td>300 - 600</td></tr>
+      <tr><td>油费+高速</td><td>350 - 450</td></tr>
+      <tr class="total"><td>合计</td><td>3150 - 7850</td></tr>
+      <tr><td colspan="2" style="font-size:0.85rem;color:var(--text-light);padding-top:8px">* 莫干山民宿价差极大，包栋高端民宿会显著拉高预算</td></tr>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>

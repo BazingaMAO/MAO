@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI创作者后台 - 账号管理</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+            background: #f5f6fa;
+            min-height: 100vh;
+        }
+
+        /* 顶部导航 - B站风格 */
+        .header {
+            background: #fff;
+            padding: 0 20px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e3e5e7;
+        }
+        .logo { 
+            font-size: 18px; 
+            font-weight: 600; 
+            color: #18191c;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+        .nav-link {
+            font-size: 14px;
+            color: #61666d;
+            text-decoration: none;
+        }
+        .nav-link:hover {
+            color: #00a1d6;
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #fff;
+            border: 1px solid #e3e5e7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .avatar img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+        .username {
+            font-size: 14px;
+            color: #18191c;
+        }
+
+        /* 布局容器 */
+        .layout-container {
+            display: flex;
+            padding-top: 64px;
+            min-height: 100vh;
+        }
+
+        /* 左侧边栏 - B站风格 */
+        .sidebar {
+            width: 200px;
+            background: #fff;
+            border-right: 1px solid #e3e5e7;
+            position: fixed;
+            left: 0;
+            top: 64px;
+            bottom: 0;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+
+        /* 投稿按钮 */
+        .publish-btn-wrapper {
+            padding: 0 16px 20px;
+        }
+        .publish-btn {
+            width: 100%;
+            padding: 12px 20px;
+            background: #00a1d6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+        .publish-btn:hover {
+            background: #008fc1;
+        }
+
+        /* 菜单 */
+        .menu {
+            list-style: none;
+            padding: 0;
+        }
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: #61666d;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin: 2px 8px;
+            border-radius: 6px;
+        }
+        .menu-item:hover {
+            background: #f1f2f3;
+            color: #18191c;
+        }
+        .menu-item.active {
+            background: #e8f6fc;
+            color: #00a1d6;
+            font-weight: 500;
+        }
+        .menu-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        /* 主内容区 */
+        .main-content {
+            flex: 1;
+            margin-left: 200px;
+            padding: 24px;
+            background: #f1f2f3;
+            min-height: calc(100vh - 64px);
+        }
+
+        /* 页面标题 */
+        .page-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #18191c;
+            margin-bottom: 24px;
+        }
+
+        /* 卡片 */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        /* 头像区域 */
+        .avatar-section {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00a1d6 0%, #00b5e5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            font-size: 24px;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* 信息区块标题 */
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #18191c;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e3e5e7;
+        }
+
+        /* 信息列表 */
+        .info-list {
+            display: flex;
+            flex-direction: column;
+        }
+        .info-item {
+            display: flex;
+            padding: 16px 0;
+            border-bottom: 1px solid #f1f2f3;
+        }
+        .info-item:last-child {
+            border-bottom: none;
+        }
+        .info-label {
+            width: 120px;
+            color: #9499a0;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .info-value {
+            flex: 1;
+            color: #18191c;
+            font-size: 14px;
+        }
+        .info-link {
+            color: #00a1d6;
+            text-decoration: none;
+        }
+        .info-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main-content { margin-left: 0; }
+            .info-item { flex-direction: column; gap: 8px; }
+            .info-label { width: auto; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="logo">
+            <img src="images/biliicon.png" alt="logo" style="width: 24px; height: 24px; border-radius: 6px;">
+            <span>AI动画创作中心</span>
+        </div>
+        <div class="user-info">
+            <nav class="nav-links">
+                <a href="#" class="nav-link">帮助中心</a>
+                <a href="#" class="nav-link">创作公约</a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">
+                    <img src="images/biliicon.png" alt="avatar">
+                </div>
+                <span class="username">garbtest001</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 布局容器 -->
+    <div class="layout-container">
+        <!-- 左侧边栏 -->
+        <aside class="sidebar">
+            <!-- 发布作品按钮 -->
+            <div class="publish-btn-wrapper">
+                <button class="publish-btn" onclick="window.open('https://member.bilibili.com/platform/upload/video/frame', '_blank')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    发布作品
+                </button>
+            </div>
+
+            <!-- 菜单 -->
+            <ul class="menu">
+                <li class="menu-item" onclick="window.location.href='AI_creator_C_apply.html'">
+                    <span class="menu-icon">🏠</span>
+                    <span>首页</span>
+                </li>
+
+                <li class="menu-item" onclick="window.location.href='AI_creator_C_list.html'">
+                    <span class="menu-icon">📊</span>
+                    <span>数据中心</span>
+                </li>
+
+                <li class="menu-item" onclick="window.location.href='AI_creator_settlement.html'">
+                    <span class="menu-icon">💰</span>
+                    <span>结算中心（二期）</span>
+                </li>
+
+                <li class="menu-item active">
+                    <span class="menu-icon">⚙️</span>
+                    <span>账号信息（二期）</span>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+
+            <div class="card">
+                <!-- 头像 -->
+                <div class="avatar-section">
+                    <div class="user-avatar">测</div>
+                </div>
+
+                <!-- 账号信息 -->
+                <div class="section-title">账号信息</div>
+                <div class="info-list">
+                    <div class="info-item">
+                        <div class="info-label">账号名称</div>
+                        <div class="info-value">garbtest001</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">账号性质</div>
+                        <div class="info-value">个人</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">账号UID</div>
+                        <div class="info-value">3546788155885966</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">主营类目</div>
+                        <div class="info-value">独立IP</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">首次登录时间</div>
+                        <div class="info-value">2025-05-15</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">账号主页</div>
+                        <div class="info-value">
+                            <a href="https://space.bilibili.com/3546788155885966" class="info-link" target="_blank">
+                                https://space.bilibili.com/3546788155885966
+                            </a>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">激励作品数量</div>
+                        <div class="info-value">12个</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 个人信息 -->
+            <div class="card">
+                <div class="section-title">个人信息</div>
+
+                <div class="info-list">
+                    <div class="info-item">
+                        <div class="info-label">姓名</div>
+                        <div class="info-value">测**</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">手机号</div>
+                        <div class="info-value">418****022</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

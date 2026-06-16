@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>安吉亲子游 · 两天一晚</title>
+<style>
+  :root { --primary: #059669; --primary-light: #d1fae5; --text: #1f2937; --text-light: #6b7280; --bg: #f0fdf4; --card: #ffffff; --border: #e5e7eb; --accent: #f59e0b; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
+  .container { max-width: 800px; margin: 0 auto; }
+  .header { background: linear-gradient(135deg, #059669 0%, #047857 100%); color: white; padding: 40px 30px; border-radius: 16px; margin-bottom: 24px; text-align: center; }
+  .header h1 { font-size: 2rem; margin-bottom: 8px; }
+  .header .subtitle { opacity: 0.9; font-size: 1rem; }
+  .tag { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; margin: 4px; }
+  .info-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .info-card { background: var(--card); padding: 16px; border-radius: 12px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .info-card .label { font-size: 0.75rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .info-card .value { font-size: 1.1rem; font-weight: 600; color: var(--text); }
+  .day-section { background: var(--card); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .day-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 2px solid var(--primary-light); }
+  .day-badge { background: var(--primary); color: white; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; flex-shrink: 0; }
+  .day-title { flex: 1; }
+  .day-title h2 { font-size: 1.25rem; margin-bottom: 4px; }
+  .day-title .theme { color: var(--text-light); font-size: 0.9rem; }
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .activity { position: relative; padding: 16px 0; padding-left: 20px; }
+  .activity::before { content: ''; position: absolute; left: -24px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--primary); border: 2px solid var(--card); }
+  .activity-time { font-size: 0.85rem; color: var(--primary); font-weight: 600; margin-bottom: 4px; }
+  .activity-type { display: inline-block; font-size: 0.7rem; padding: 2px 8px; border-radius: 4px; background: var(--primary-light); color: var(--primary); margin-bottom: 6px; margin-right: 4px; }
+  .activity-name { font-size: 1.05rem; font-weight: 600; margin-bottom: 4px; }
+  .activity-desc { color: var(--text-light); font-size: 0.9rem; }
+  .activity-notes { margin-top: 8px; padding: 8px 12px; background: #fef3c7; border-radius: 8px; font-size: 0.85rem; color: #92400e; }
+  .hotel-card { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border: 2px solid var(--primary); border-radius: 12px; padding: 16px; margin: 12px 0; }
+  .hotel-card h4 { color: var(--primary); margin-bottom: 8px; }
+  .hotel-card ul { list-style: none; font-size: 0.9rem; }
+  .hotel-card li { padding: 2px 0; }
+  .tips-section { background: var(--card); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .tips-section h3 { font-size: 1.1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .tips-section ul { list-style: none; }
+  .tips-section li { padding: 6px 0; padding-left: 20px; position: relative; }
+  .tips-section li::before { content: '•'; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
+  .budget-section { background: var(--card); border-radius: 16px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .budget-section h3 { font-size: 1.1rem; margin-bottom: 16px; }
+  .budget-table { width: 100%; border-collapse: collapse; }
+  .budget-table th, .budget-table td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .budget-table th { color: var(--text-light); font-weight: 500; font-size: 0.9rem; }
+  .budget-table .total { font-weight: 700; font-size: 1.1rem; color: var(--primary); }
+  .notice { background: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-bottom: 20px; font-size: 0.9rem; color: #991b1b; }
+  @media (max-width: 600px) { .header h1 { font-size: 1.5rem; } .day-header { flex-direction: column; align-items: flex-start; } .info-cards { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>🎋 安吉亲子游</h1>
+    <div class="subtitle">两天一晚 · 上海自驾2h · 竹林溯溪</div>
+    <div style="margin-top:12px">
+      <span class="tag">溯溪玩水</span>
+      <span class="tag">喂小动物</span>
+      <span class="tag">亲子游乐园</span>
+      <span class="tag">竹海风景</span>
+    </div>
+  </div>
+
+  <div class="notice">
+    ⚠️ 五一期间安吉热门，建议提前2周订房。本方案推荐<strong>4月29-30日</strong>出行，避开五一高峰，酒店价格未涨。
+  </div>
+
+  <div class="info-cards">
+    <div class="info-card"><div class="label">人数</div><div class="value">7人（5大2小）</div></div>
+    <div class="info-card"><div class="label">天数</div><div class="value">2天1晚</div></div>
+    <div class="info-card"><div class="label">交通</div><div class="value">自驾</div></div>
+    <div class="info-card"><div class="label">节奏</div><div class="value">悠闲亲子</div></div>
+  </div>
+
+  <!-- Day 1 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge">1</div>
+      <div class="day-title">
+        <h2>抵达安吉 · 溯溪玩水</h2>
+        <div class="theme">竹林溪流 · 亲近自然</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="activity">
+        <div class="activity-time">08:00 - 10:00</div>
+        <span class="activity-type">交通</span>
+        <div class="activity-name">上海出发 → 安吉</div>
+        <div class="activity-desc">自驾约2小时，走S14杭长高速。建议早出发避开拥堵。</div>
+        <div class="activity-notes">💡 3岁娃可准备零食/绘本，中途在德清服务区休息</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">10:30 - 12:00</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">余村 / 小杭坑</div>
+        <div class="activity-desc">"两山理论"发源地，竹林环抱的小村庄。溪流水浅清澈，适合幼儿踩水。</div>
+        <div class="activity-notes">🌊 溯溪浅滩区水深仅到脚踝，可带水枪、小桶。免费景点。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">12:00 - 13:30</div>
+        <span class="activity-type">餐厅</span>
+        <div class="activity-name">农家土菜馆</div>
+        <div class="activity-desc">安吉本地菜：土鸡煲、笋干烧肉、清蒸鱼。可要求少盐淡口。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">14:00 - 17:00</div>
+        <span class="activity-type">酒店</span>
+        <div class="activity-name">入住酒店 + 下午茶/休息</div>
+        <div class="activity-desc">酒店内自由活动，儿童乐园、泳池或喂小动物。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">17:00 - 18:30</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">酒店周边散步 / 溪流边玩水</div>
+        <div class="activity-desc">傍晚气温适宜，带孩子在酒店附近浅溪打水漂、捞小鱼。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">18:30 - 20:00</div>
+        <span class="activity-type">餐厅</span>
+        <div class="activity-name">酒店晚餐 / 周边餐厅</div>
+        <div class="activity-desc">建议选择酒店餐厅，省去找餐厅和停车麻烦。提前告知有幼儿。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">20:00 - 21:00</div>
+        <span class="activity-type">休闲</span>
+        <div class="activity-name">酒店夜景 / 观星</div>
+        <div class="activity-desc">安吉光污染少，天气好可看星星。酒店户外区散步消食。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 2 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge">2</div>
+      <div class="day-title">
+        <h2>亲子乐园 · 返程</h2>
+        <div class="theme">游乐园 + 小动物 · 轻松返程</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="activity">
+        <div class="activity-time">08:00 - 09:30</div>
+        <span class="activity-type">酒店</span>
+        <div class="activity-name">酒店早餐 + 儿童乐园</div>
+        <div class="activity-desc">亲子酒店早餐通常有儿童餐区。饭后让小朋友在游乐园放电。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">09:30 - 11:30</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">安吉竹博园 / 中南百草原（二选一）</div>
+        <div class="activity-desc">竹博园可看大熊猫、喂小动物；百草原有小型游乐场和动物区。</div>
+        <div class="activity-notes">🐼 竹博园有2只大熊猫+宠物乐园（喂兔子、羊驼）；百草原更适合想玩游乐设施的家庭</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">11:30 - 13:00</div>
+        <span class="activity-type">餐厅</span>
+        <div class="activity-name">景区附近午餐</div>
+        <div class="activity-desc">简餐为主，或开车10分钟到县城吃本地面/馄饨。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">13:00 - 14:00</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">溪流边最后玩水</div>
+        <div class="activity-desc">返程前再让小朋友玩一次水，换好干净衣服直接上车睡觉。</div>
+        <div class="activity-notes">💡 备一套干净衣物+毛巾在车上，玩完水直接返程</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">14:00 - 16:00</div>
+        <span class="activity-type">交通</span>
+        <div class="activity-name">返程回上海</div>
+        <div class="activity-desc">下午2点出发避开晚高峰，娃可在车上午睡。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 酒店推荐 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge" style="background:#f59e0b">🏨</div>
+      <div class="day-title">
+        <h2>酒店推荐</h2>
+        <div class="theme">亲子设施齐全 · 溯溪便利</div>
+      </div>
+    </div>
+    <div class="hotel-card">
+      <h4>🥇 安吉悦榕庄 / Club Med 安吉</h4>
+      <ul>
+        <li>✅ 顶级亲子酒店，室内儿童乐园+户外泳池</li>
+        <li>✅ 酒店旁有溪流/小瀑布，可直接溯溪</li>
+        <li>✅ 亲子活动丰富：烘焙、手工、小动物喂养</li>
+        <li>⚠️ 价格较高（1500-3000+/晚），五一可能满房</li>
+      </ul>
+    </div>
+    <div class="hotel-card">
+      <h4>🥈 安吉涵田度假村 / 君澜度假酒店</h4>
+      <ul>
+        <li>✅ 老牌亲子酒店，口碑稳定</li>
+        <li>✅ 有温泉/泳池，适合玩水</li>
+        <li>✅ 性价比高（800-1500/晚）</li>
+        <li>⚠️ 溯溪需开车5-10分钟到附近溪流</li>
+      </ul>
+    </div>
+    <div class="hotel-card">
+      <h4>🥉 民宿选择：小瘾·半日村 / 尧珈·仲夏Dream</h4>
+      <ul>
+        <li>✅ 设计感强，适合拍照</li>
+        <li>✅ 部分民宿有泳池/小溪</li>
+        <li>✅ 两家人可包整栋，私密性好</li>
+        <li>⚠️ 亲子设施不如酒店完善，需提前确认</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 实用贴士 -->
+  <div class="tips-section">
+    <h3>💡 安吉出行贴士</h3>
+    <ul>
+      <li>五一前安吉气温约18-25℃，备薄外套，下水建议中午时段</li>
+      <li>溯溪必备：防滑溯溪鞋（或凉鞋）、换洗衣物、水枪、捞鱼网</li>
+      <li>防蚊：竹林蚊虫多，备儿童驱蚊液</li>
+      <li>自驾注意：安吉山路多弯，晕车的娃提前贴晕车贴</li>
+      <li>3岁娃午睡习惯：Day2返程时间可配合娃的午睡节奏调整</li>
+    </ul>
+  </div>
+
+  <!-- 预算 -->
+  <div class="budget-section">
+    <h3>💰 预算参考（7人2天1晚）</h3>
+    <table class="budget-table">
+      <tr><th>项目</th><th>预估金额</th></tr>
+      <tr><td>住宿（1晚×2-3间房）</td><td>1600 - 4500</td></tr>
+      <tr><td>餐饮（4顿）</td><td>1200 - 2000</td></tr>
+      <tr><td>门票（竹博园/百草原）</td><td>300 - 600</td></tr>
+      <tr><td>油费+高速</td><td>400 - 500</td></tr>
+      <tr class="total"><td>合计</td><td>3500 - 7600</td></tr>
+      <tr><td colspan="2" style="font-size:0.85rem;color:var(--text-light);padding-top:8px">* 按酒店档次浮动，民宿可更低，高端酒店可能更高</td></tr>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>

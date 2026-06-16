@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI创作者入驻 - 对公验证</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+            background: linear-gradient(135deg, #00a1d6 0%, #00b5e5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        .container {
+            background: rgba(255,255,255,0.98);
+            border-radius: 24px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.4);
+            width: 100%;
+            max-width: 720px;
+            padding: 48px;
+        }
+        
+        /* 步骤条 */
+        .step-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .step-item.completed .step-num {
+            background: #52c41a;
+            color: white;
+        }
+        .step-item.active .step-num {
+            background: linear-gradient(135deg, #00b5e5 0%, #00a1d6 100%);
+            color: white;
+        }
+        .step-item.active .step-text {
+            color: #00b5e5;
+            font-weight: 600;
+        }
+        .step-num {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #e8e8e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #999;
+        }
+        .step-text {
+            font-size: 15px;
+            color: #999;
+        }
+        .step-line {
+            width: 80px;
+            height: 2px;
+            background: #52c41a;
+            margin: 0 20px;
+        }
+        
+        .title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1a1a1a;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #999;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        /* 验证方式卡片 */
+        .verify-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        .method-card {
+            border: 2px solid #e8e8e8;
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .method-card:hover {
+            border-color: #00b5e5;
+            box-shadow: 0 8px 24px rgba(0,181,229,0.1);
+        }
+        .method-card.selected {
+            border-color: #00b5e5;
+            background: #f0f9ff;
+        }
+        .method-card.selected::after {
+            content: "✓";
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 24px;
+            height: 24px;
+            background: #00b5e5;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .method-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin: 0 auto 20px;
+        }
+        .method-card.selected .method-icon {
+            background: linear-gradient(135deg, #00b5e5 0%, #00a1d6 100%);
+        }
+        .method-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+        }
+        .method-card.selected .method-name {
+            color: #00b5e5;
+        }
+        .method-desc {
+            font-size: 13px;
+            color: #999;
+            line-height: 1.6;
+        }
+        
+        /* 打款验证详情 */
+        .transfer-info {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .transfer-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .info-row {
+            display: flex;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+        .info-label {
+            color: #666;
+            width: 100px;
+            flex-shrink: 0;
+        }
+        .info-value {
+            color: #333;
+            font-weight: 500;
+            flex: 1;
+        }
+        .amount-highlight {
+            color: #ff4d4f;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .copy-btn {
+            margin-left: 12px;
+            padding: 4px 12px;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #666;
+            cursor: pointer;
+        }
+        .copy-btn:hover {
+            border-color: #00b5e5;
+            color: #00b5e5;
+        }
+        
+        /* 提示框 */
+        .tip-box {
+            background: #fff7e6;
+            border: 1px solid #ffd591;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .tip-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .tip-content {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+        .tip-content strong {
+            color: #333;
+            display: block;
+            margin-bottom: 4px;
+        }
+        
+        /* 底部按钮 */
+        .footer-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 24px;
+            border-top: 1px solid #f0f0f0;
+        }
+        .btn {
+            padding: 12px 32px;
+            border-radius: 24px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        .btn-default {
+            background: #f5f5f5;
+            color: #666;
+        }
+        .btn-default:hover {
+            background: #e8e8e8;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #00b5e5 0%, #00a1d6 100%);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,181,229,0.4);
+        }
+        
+        @media (max-width: 600px) {
+            .container { padding: 32px 24px; }
+            .verify-methods { grid-template-columns: 1fr; }
+            .footer-actions {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 步骤条 -->
+        <div class="step-header">
+            <div class="step-item completed">
+                <div class="step-num">✓</div>
+                <span class="step-text">填写主体资质</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item active">
+                <div class="step-num">2</div>
+                <span class="step-text">对公验证</span>
+            </div>
+            <div class="step-line" style="background: #e8e8e8;"></div>
+            <div class="step-item">
+                <div class="step-num">3</div>
+                <span class="step-text">提交成功</span>
+            </div>
+        </div>
+        
+        <h1 class="title">对公验证</h1>
+        <p class="subtitle">请选择以下任意一种方式完成企业认证</p>
+        
+        <!-- 验证方式选择 -->
+        <div class="verify-methods">
+            <div class="method-card selected" onclick="selectMethod(this)">
+                <div class="method-icon">💳</div>
+                <div class="method-name">对公打款验证</div>
+                <div class="method-desc">
+                    使用对公账户向平台指定账户<br>
+                    转入指定金额完成验证<br>
+                    验证金额将原路退回
+                </div>
+            </div>
+            
+            <div class="method-card" onclick="selectMethod(this)">
+                <div class="method-icon">📱</div>
+                <div class="method-name">法人扫码验证</div>
+                <div class="method-desc">
+                    法人使用B站APP扫码<br>
+                    完成人脸识别验证<br>
+                    快速便捷，即时完成
+                </div>
+            </div>
+        </div>
+        
+        <!-- 打款验证详情 -->
+        <div class="transfer-info">
+            <div class="transfer-title">🏦 收款账户信息</div>
+            
+            <div class="info-row">
+                <span class="info-label">账户名称</span>
+                <span class="info-value">
+                    北京××科技有限公司
+                    <button class="copy-btn">复制</button>
+                </span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">收款银行</span>
+                <span class="info-value">招商银行北京分行中关村支行</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">银行账号</span>
+                <span class="info-value">
+                    1109××××××××××01
+                    <button class="copy-btn">复制</button>
+                </span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">验证金额</span>
+                <span class="info-value amount-highlight">
+                    ¥0.37
+                    <button class="copy-btn">复制</button>
+                </span>
+            </div>
+        </div>
+        
+        <!-- 提示 -->
+        <div class="tip-box">
+            <span class="tip-icon">💡</span>
+            <div class="tip-content">
+                <strong>验证说明</strong>
+                请使用上一步填写的对公账户进行打款，打款金额必须与验证金额完全一致（包含小数点）。验证成功后金额将在1-3个工作日内原路退回。
+            </div>
+        </div>
+        
+        <!-- 底部操作 -->
+        <div class="footer-actions">
+            <button class="btn btn-default" onclick="history.back()">上一步</button>
+            <button class="btn btn-primary" onclick="submit()">已完成打款</button>
+        </div>
+    </div>
+    
+    <script>
+        function selectMethod(card) {
+            document.querySelectorAll('.method-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+        }
+        
+        function submit() {
+            window.location.href = 'AI_creator_step3_success.html';
+        }
+    </script>
+</body>
+</html>

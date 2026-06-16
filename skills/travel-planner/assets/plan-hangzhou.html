@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>杭州亲子游 · 两天一晚</title>
+<style>
+  :root { --primary: #7c3aed; --primary-light: #ede9fe; --text: #1f2937; --text-light: #6b7280; --bg: #faf5ff; --card: #ffffff; --border: #e5e7eb; --accent: #f59e0b; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
+  .container { max-width: 800px; margin: 0 auto; }
+  .header { background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%); color: white; padding: 40px 30px; border-radius: 16px; margin-bottom: 24px; text-align: center; }
+  .header h1 { font-size: 2rem; margin-bottom: 8px; }
+  .header .subtitle { opacity: 0.9; font-size: 1rem; }
+  .tag { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; margin: 4px; }
+  .info-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .info-card { background: var(--card); padding: 16px; border-radius: 12px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .info-card .label { font-size: 0.75rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .info-card .value { font-size: 1.1rem; font-weight: 600; color: var(--text); }
+  .day-section { background: var(--card); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .day-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 2px solid var(--primary-light); }
+  .day-badge { background: var(--primary); color: white; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; flex-shrink: 0; }
+  .day-title { flex: 1; }
+  .day-title h2 { font-size: 1.25rem; margin-bottom: 4px; }
+  .day-title .theme { color: var(--text-light); font-size: 0.9rem; }
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .activity { position: relative; padding: 16px 0; padding-left: 20px; }
+  .activity::before { content: ''; position: absolute; left: -24px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--primary); border: 2px solid var(--card); }
+  .activity-time { font-size: 0.85rem; color: var(--primary); font-weight: 600; margin-bottom: 4px; }
+  .activity-type { display: inline-block; font-size: 0.7rem; padding: 2px 8px; border-radius: 4px; background: var(--primary-light); color: var(--primary); margin-bottom: 6px; margin-right: 4px; }
+  .activity-name { font-size: 1.05rem; font-weight: 600; margin-bottom: 4px; }
+  .activity-desc { color: var(--text-light); font-size: 0.9rem; }
+  .activity-notes { margin-top: 8px; padding: 8px 12px; background: #fef3c7; border-radius: 8px; font-size: 0.85rem; color: #92400e; }
+  .hotel-card { background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); border: 2px solid var(--primary); border-radius: 12px; padding: 16px; margin: 12px 0; }
+  .hotel-card h4 { color: var(--primary); margin-bottom: 8px; }
+  .hotel-card ul { list-style: none; font-size: 0.9rem; }
+  .hotel-card li { padding: 2px 0; }
+  .tips-section { background: var(--card); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .tips-section h3 { font-size: 1.1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .tips-section ul { list-style: none; }
+  .tips-section li { padding: 6px 0; padding-left: 20px; position: relative; }
+  .tips-section li::before { content: '•'; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
+  .budget-section { background: var(--card); border-radius: 16px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .budget-section h3 { font-size: 1.1rem; margin-bottom: 16px; }
+  .budget-table { width: 100%; border-collapse: collapse; }
+  .budget-table th, .budget-table td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .budget-table th { color: var(--text-light); font-weight: 500; font-size: 0.9rem; }
+  .budget-table .total { font-weight: 700; font-size: 1.1rem; color: var(--primary); }
+  .notice { background: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-bottom: 20px; font-size: 0.9rem; color: #991b1b; }
+  .highlight { background: #fef9c3; padding: 2px 6px; border-radius: 4px; }
+  @media (max-width: 600px) { .header h1 { font-size: 1.5rem; } .day-header { flex-direction: column; align-items: flex-start; } .info-cards { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>🍃 杭州亲子游</h1>
+    <div class="subtitle">两天一晚 · 上海自驾2h · 西湖山水</div>
+    <div style="margin-top:12px">
+      <span class="tag">西湖风光</span>
+      <span class="tag">动物园</span>
+      <span class="tag">溪涧玩水</span>
+      <span class="tag">茶园竹林</span>
+    </div>
+  </div>
+
+  <div class="notice">
+    ⚠️ 五一期间<span class="highlight">杭州市区及西湖周边极度拥堵</span>，本方案聚焦<strong>杭州外围</strong>（九溪/西溪/动物园），避开西湖断桥等热门景点。若坚持去西湖，建议地铁出行。
+  </div>
+
+  <div class="info-cards">
+    <div class="info-card"><div class="label">人数</div><div class="value">7人（5大2小）</div></div>
+    <div class="info-card"><div class="label">天数</div><div class="value">2天1晚</div></div>
+    <div class="info-card"><div class="label">交通</div><div class="value">自驾+地铁</div></div>
+    <div class="info-card"><div class="label">节奏</div><div class="value">悠闲亲子</div></div>
+  </div>
+
+  <!-- Day 1 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge">1</div>
+      <div class="day-title">
+        <h2>九溪十八涧 · 溯溪之旅</h2>
+        <div class="theme">茶园溪流 · 杭州最美徒步线</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="activity">
+        <div class="activity-time">08:00 - 10:00</div>
+        <span class="activity-type">交通</span>
+        <div class="activity-name">上海出发 → 杭州九溪</div>
+        <div class="activity-desc">自驾约2小时。直接导航"九溪烟树停车场"，避开杭州市区。</div>
+        <div class="activity-notes">💡 五一期间杭州限行，建议查询当日限行政策（外地车牌注意）</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">10:00 - 12:30</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">九溪十八涧徒步 + 玩水</div>
+        <div class="activity-desc">杭州最适合带娃溯溪的地方！溪水浅而清，溪涧多，可一路踩水。</div>
+        <div class="activity-notes">🌊 溪水冰凉清澈，穿溯溪鞋踩石过溪。带换洗衣物+ towel。可推婴儿车走大路。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">12:30 - 14:00</div>
+        <span class="activity-type">餐厅</span>
+        <div class="activity-name">龙井村 / 九溪农家菜</div>
+        <div class="activity-desc">龙井村有农家茶楼，可吃饭+品茶。景色好，孩子可在院里玩。</div>
+        <div class="activity-notes">🍵 龙井村离九溪很近，开车5分钟。农家菜口味清淡，适合孩子。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">14:00 - 16:00</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">龙井村茶园 / 继续溯溪</div>
+        <div class="activity-desc">茶园拍照，或在九溪下游继续玩水。孩子可在浅水区捞小虾。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">16:00 - 17:00</div>
+        <span class="activity-type">交通</span>
+        <div class="activity-name">驱车前往酒店入住</div>
+        <div class="activity-desc">推荐住西溪湿地或动物园附近，方便Day2行程。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">17:30 - 19:00</div>
+        <span class="activity-type">餐厅</span>
+        <div class="activity-name">酒店晚餐 / 周边餐饮</div>
+        <div class="activity-desc">城西银泰/西溪印象城餐饮选择多，有宝宝椅的连锁餐厅。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">19:30 - 20:30</div>
+        <span class="activity-type">休闲</span>
+        <div class="activity-name">酒店休息 / 夜游西溪（可选）</div>
+        <div class="activity-desc">若住西溪附近，可乘摇橹船夜游西溪（约45分钟），非常静谧。</div>
+        <div class="activity-notes">⚠️ 夜游摇橹船需提前预订，且晚上微凉，带外套</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 2 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge">2</div>
+      <div class="day-title">
+        <h2>动物园/湿地 · 返程</h2>
+        <div class="theme">动物探秘 · 自然教育</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="activity">
+        <div class="activity-time">08:00 - 09:30</div>
+        <span class="activity-type">酒店</span>
+        <div class="activity-name">早餐 + 酒店设施</div>
+        <div class="activity-desc">让小朋友在儿童乐园/泳池玩一会儿。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">09:30 - 12:00</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">杭州动物园 / 杭州野生动物园（二选一）</div>
+        <div class="activity-desc">杭州动物园（西湖边，便宜但五一极堵）vs 野生动物园（富阳，可自驾进园）。</div>
+        <div class="activity-notes">🦓 <strong>推荐野生动物园</strong>：可自驾进入猛兽区，小朋友在车上很安全；有动物表演和游乐园</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">12:00 - 13:30</div>
+        <span class="activity-type">餐厅</span>
+        <div class="activity-name">动物园餐厅 / 富阳农家菜</div>
+        <div class="activity-desc">野生动物园内餐厅选择较少，可自带零食，或出园后吃农家菜。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">13:30 - 14:30</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">动物园游乐园 / 最后一站</div>
+        <div class="activity-desc">野生动物园内有小型旋转木马/小火车等，让小朋友再玩一会儿。</div>
+        <div class="activity-notes">💡 游乐园项目需另付费，可提前买套票</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">14:30 - 16:30</div>
+        <span class="activity-type">交通</span>
+        <div class="activity-name">返程回上海</div>
+        <div class="activity-desc">下午2:30出发，避开晚高峰。富阳回上海约2小时。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 酒店推荐 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge" style="background:#f59e0b">🏨</div>
+      <div class="day-title">
+        <h2>酒店推荐</h2>
+        <div class="theme">西溪/城西 · 亲子便利</div>
+      </div>
+    </div>
+    <div class="hotel-card">
+      <h4>🥇 杭州西溪宾馆 / 西溪悦榕庄</h4>
+      <ul>
+        <li>✅ 西溪湿地内，环境清幽，可直接进湿地</li>
+        <li>✅ 酒店有摇橹船体验，适合带娃</li>
+        <li>✅ 园林大，孩子可奔跑探索</li>
+        <li>⚠️ 价格高（1200-3000+/晚），五一需提前订</li>
+      </ul>
+    </div>
+    <div class="hotel-card">
+      <h4>🥈 杭州动物园附近：六通宾馆 / 千禧度假酒店</h4>
+      <ul>
+        <li>✅ 离动物园/九溪都很近（10-15分钟）</li>
+        <li>✅ 老牌酒店，服务稳定，有儿童设施</li>
+        <li>✅ 性价比高（600-1200/晚）</li>
+        <li>⚠️ 设施相对老旧，但位置优越</li>
+      </ul>
+    </div>
+    <div class="hotel-card">
+      <h4>🥉 西溪印象城周边连锁：全季/亚朵/美居</h4>
+      <ul>
+        <li>✅ 商场配套，吃饭方便，有儿童餐</li>
+        <li>✅ 连锁品牌标准化，干净可控</li>
+        <li>✅ 价格透明（400-800/晚）</li>
+        <li>⚠️ 无亲子特色设施，偏商务型</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 实用贴士 -->
+  <div class="tips-section">
+    <h3>💡 杭州出行贴士</h3>
+    <ul>
+      <li>五一杭州<span class="highlight">外地车牌限行</span>，提前查"杭州交警"公众号当日政策</li>
+      <li>九溪十八涧溪水较凉，中午时段玩水最合适，备溯溪鞋+换洗衣物</li>
+      <li>西湖景区五一基本沦陷，带娃不建议去断桥/苏堤，选九溪/西溪更明智</li>
+      <li>野生动物园自驾进园需另购车票（约200/车），但体验好很多</li>
+      <li>3岁娃走不了太远，九溪可推婴儿车走大路，不一定要走十八涧全段</li>
+    </ul>
+  </div>
+
+  <!-- 预算 -->
+  <div class="budget-section">
+    <h3>💰 预算参考（7人2天1晚）</h3>
+    <table class="budget-table">
+      <tr><th>项目</th><th>预估金额</th></tr>
+      <tr><td>住宿（1晚×2-3间房）</td><td>1200 - 4500</td></tr>
+      <tr><td>餐饮（4顿）</td><td>1200 - 2000</td></tr>
+      <tr><td>门票（动物园/西溪）</td><td>500 - 1000</td></tr>
+      <tr><td>油费+高速+停车</td><td>400 - 600</td></tr>
+      <tr class="total"><td>合计</td><td>3300 - 8100</td></tr>
+      <tr><td colspan="2" style="font-size:0.85rem;color:var(--text-light);padding-top:8px">* 杭州酒店价差大，西溪悦榕庄等高端酒店会拉高预算</td></tr>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>

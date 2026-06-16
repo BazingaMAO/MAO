@@ -1,0 +1,22 @@
+{
+  "creator": "tanqisheng",
+  "material_type": "web_special",
+  "fetch_time": "2026-03-16T17:35:51.991992",
+  "count": 1,
+  "items": [
+    {
+      "id": 42422,
+      "type": 1,
+      "title": "2026拜年纪正在直播中！",
+      "desc": "豪华嘉宾阵容空降直播间，立即前往>",
+      "cover": "https://i0.hdslb.com/bfs/legacy/69e040b700b62cedd38f81a32cd49db79551c8c0.png",
+      "re_type": 1,
+      "re_value": "https://live.bilibili.com/22747055",
+      "corner": "",
+      "person": "tanqisheng",
+      "deleted": 0,
+      "ctime": 1771137987,
+      "mtime": 1771137987
+    }
+  ]
+}

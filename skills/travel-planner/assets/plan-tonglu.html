@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>桐庐亲子游 · 两天一晚</title>
+<style>
+  :root { --primary: #16a34a; --primary-light: #dcfce7; --text: #1f2937; --text-light: #6b7280; --bg: #f0fdf4; --card: #ffffff; --border: #e5e7eb; --accent: #f59e0b; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
+  .container { max-width: 800px; margin: 0 auto; }
+  .header { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); color: white; padding: 40px 30px; border-radius: 16px; margin-bottom: 24px; text-align: center; }
+  .header h1 { font-size: 2rem; margin-bottom: 8px; }
+  .header .subtitle { opacity: 0.9; font-size: 1rem; }
+  .tag { display: inline-block; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; margin: 4px; }
+  .info-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .info-card { background: var(--card); padding: 16px; border-radius: 12px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .info-card .label { font-size: 0.75rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .info-card .value { font-size: 1.1rem; font-weight: 600; color: var(--text); }
+  .day-section { background: var(--card); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .day-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 2px solid var(--primary-light); }
+  .day-badge { background: var(--primary); color: white; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.2rem; flex-shrink: 0; }
+  .day-title { flex: 1; }
+  .day-title h2 { font-size: 1.25rem; margin-bottom: 4px; }
+  .day-title .theme { color: var(--text-light); font-size: 0.9rem; }
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .activity { position: relative; padding: 16px 0; padding-left: 20px; }
+  .activity::before { content: ''; position: absolute; left: -24px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--primary); border: 2px solid var(--card); }
+  .activity-time { font-size: 0.85rem; color: var(--primary); font-weight: 600; margin-bottom: 4px; }
+  .activity-type { display: inline-block; font-size: 0.7rem; padding: 2px 8px; border-radius: 4px; background: var(--primary-light); color: var(--primary); margin-bottom: 6px; margin-right: 4px; }
+  .activity-name { font-size: 1.05rem; font-weight: 600; margin-bottom: 4px; }
+  .activity-desc { color: var(--text-light); font-size: 0.9rem; }
+  .activity-notes { margin-top: 8px; padding: 8px 12px; background: #fef3c7; border-radius: 8px; font-size: 0.85rem; color: #92400e; }
+  .hotel-card { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border: 2px solid var(--primary); border-radius: 12px; padding: 16px; margin: 12px 0; }
+  .hotel-card h4 { color: var(--primary); margin-bottom: 8px; }
+  .hotel-card ul { list-style: none; font-size: 0.9rem; }
+  .hotel-card li { padding: 2px 0; }
+  .tips-section { background: var(--card); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .tips-section h3 { font-size: 1.1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .tips-section ul { list-style: none; }
+  .tips-section li { padding: 6px 0; padding-left: 20px; position: relative; }
+  .tips-section li::before { content: '•'; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
+  .budget-section { background: var(--card); border-radius: 16px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .budget-section h3 { font-size: 1.1rem; margin-bottom: 16px; }
+  .budget-table { width: 100%; border-collapse: collapse; }
+  .budget-table th, .budget-table td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .budget-table th { color: var(--text-light); font-weight: 500; font-size: 0.9rem; }
+  .budget-table .total { font-weight: 700; font-size: 1.1rem; color: var(--primary); }
+  .notice { background: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-bottom: 20px; font-size: 0.9rem; color: #991b1b; }
+  .highlight { background: #fef9c3; padding: 2px 6px; border-radius: 4px; }
+  @media (max-width: 600px) { .header h1 { font-size: 1.5rem; } .day-header { flex-direction: column; align-items: flex-start; } .info-cards { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>🏞️ 桐庐亲子游</h1>
+    <div class="subtitle">两天一晚 · 上海自驾2.5h · 富春江慢生活</div>
+    <div style="margin-top:12px">
+      <span class="tag">富春江</span>
+      <span class="tag">芦茨村玩水</span>
+      <span class="tag">垂云通天河</span>
+      <span class="tag">慢生活</span>
+    </div>
+  </div>
+
+  <div class="notice">
+    ⚠️ 桐庐相对<strong>小众</strong>，五一不会像安吉/莫干山那样拥挤，是<span class="highlight">躲避人潮的好选择</span>。芦茨村溪水极佳，亲子民宿正在崛起。
+  </div>
+
+  <div class="info-cards">
+    <div class="info-card"><div class="label">人数</div><div class="value">7人（5大2小）</div></div>
+    <div class="info-card"><div class="label">天数</div><div class="value">2天1晚</div></div>
+    <div class="info-card"><div class="label">交通</div><div class="value">自驾</div></div>
+    <div class="info-card"><div class="label">节奏</div><div class="value">悠闲亲子</div></div>
+  </div>
+
+  <!-- Day 1 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge">1</div>
+      <div class="day-title">
+        <h2>芦茨村 · 溪水慢生活</h2>
+        <div class="theme">富春江边 · 浅滩踩水</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="activity">
+        <div class="activity-time">07:30 - 10:00</div>
+        <span class="activity-type">交通</span>
+        <div class="activity-name">上海出发 → 桐庐芦茨村</div>
+        <div class="activity-desc">自驾约2.5小时。走G60沪昆高速→S31杭新景高速，桐庐出口下。</div>
+        <div class="activity-notes">💡 早出发避开拥堵，3岁娃可在车上午睡（如果上车就睡的话）</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">10:00 - 12:30</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">芦茨村溪水戏水</div>
+        <div class="activity-desc">富春江支流穿村而过，溪水清澈见底，有浅滩区可踩水、打水漂、捞小鱼。</div>
+        <div class="activity-notes">🌊 <strong>桐庐最佳溯溪地</strong>：溪水宽且浅，3岁娃可在岸边安全玩水。村民友好，环境原生态。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">12:30 - 14:00</div>
+        <span class="activity-type">餐厅</span>
+        <div class="activity-name">芦茨村农家菜</div>
+        <div class="activity-desc">江边农家乐，吃富春江鱼、土鸡汤、时令蔬菜。口味清淡，可要求少盐。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">14:00 - 16:00</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">富春江慢生活体验区 / 马岭古道（平缓段）</div>
+        <div class="activity-desc">沿江步道推车散步，或走马岭古道最平缓的一段（约1km，石板路好走）。</div>
+        <div class="activity-notes">🚶 马岭古道是古时驿道，平坦石板路，推婴儿车可走，沿途竹林遮阴</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">16:00 - 17:00</div>
+        <span class="activity-type">交通</span>
+        <div class="activity-name">入住民宿</div>
+        <div class="activity-desc">芦茨村和周边（茆坪村、石舍村）有大量民宿，建议选临江带露台的。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">17:00 - 18:30</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">江边日落 / 民宿泳池玩水</div>
+        <div class="activity-desc">富春江日落极美。很多民宿有泳池，傍晚再让娃玩一次水。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">18:30 - 20:00</div>
+        <span class="activity-type">餐厅</span>
+        <div class="activity-name">民宿晚餐</div>
+        <div class="activity-desc">民宿通常提供农家晚餐，需提前订。江鲜+土菜，新鲜实惠。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 2 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge">2</div>
+      <div class="day-title">
+        <h2>垂云通天河 / 返程</h2>
+        <div class="theme">溶洞探秘 · 轻松返程</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="activity">
+        <div class="activity-time">08:00 - 09:30</div>
+        <span class="activity-type">酒店</span>
+        <div class="activity-name">民宿早餐 + 江边散步</div>
+        <div class="activity-desc">清晨富春江面有薄雾，景色极美。让娃在民宿院子里玩。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">10:00 - 12:00</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">垂云通天河（OMG心跳乐园/溶洞）</div>
+        <div class="activity-desc">地下暗河乘船游溶洞，恒温18℃，夏天极凉爽。OMG有玻璃栈道和小火车。</div>
+        <div class="activity-notes">🚣 <strong>推荐暗河游船</strong>：坐船进溶洞，娃不费力且很新奇。注意洞内微凉，带薄外套</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">12:00 - 13:30</div>
+        <span class="activity-type">餐厅</span>
+        <div class="activity-name">景区周边午餐</div>
+        <div class="activity-desc">简餐为主，或开车15分钟到桐庐县城吃。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">13:30 - 14:30</div>
+        <span class="activity-type">景点</span>
+        <div class="activity-name">最后再玩一次水 / 买当地特产</div>
+        <div class="activity-desc">桐庐产茶叶、蜂蜜，可顺路买一点。或在村口溪水边再玩半小时。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">14:30 - 17:00</div>
+        <span class="activity-type">交通</span>
+        <div class="activity-name">返程回上海</div>
+        <div class="activity-desc">下午2:30出发，车程2.5h，娃可在车上午睡。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 酒店推荐 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge" style="background:#f59e0b">🏨</div>
+      <div class="day-title">
+        <h2>民宿推荐</h2>
+        <div class="theme">临江民宿 · 慢生活体验</div>
+      </div>
+    </div>
+    <div class="hotel-card">
+      <h4>🥇 原乡芦茨 / 静庐澜栅</h4>
+      <ul>
+        <li>✅ 芦茨村头部民宿，临江而建，露台可看江景</li>
+        <li>✅ 有泳池、庭院，设计感强</li>
+        <li>✅ 距离溪水步行2分钟，随时可玩水</li>
+        <li>⚠️ 五一需提前订，价格1000-2500/晚</li>
+      </ul>
+    </div>
+    <div class="hotel-card">
+      <h4>🥈 石舍村 / 茆坪村 民宿</h4>
+      <ul>
+        <li>✅ 石舍村更安静，古村风貌保存好</li>
+        <li>✅ 同样临江，溪水质量与芦茨相当</li>
+        <li>✅ 价格相对便宜（600-1500/晚）</li>
+        <li>⚠️ 村更小，餐饮选择不如芦茨多</li>
+      </ul>
+    </div>
+    <div class="hotel-card">
+      <h4>🥉 桐庐县城酒店：富春江励骏 / 开元名都</h4>
+      <ul>
+        <li>✅ 县城酒店设施全、服务标准化</li>
+        <li>✅ 到芦茨村/垂云通天河开车20-30分钟</li>
+        <li>✅ 性价比高（500-1000/晚）</li>
+        <li>⚠️ 无亲子特色，需每天开车往返景点</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 实用贴士 -->
+  <div class="tips-section">
+    <h3>💡 桐庐出行贴士</h3>
+    <ul>
+      <li>桐庐<strong>芦茨村-茆坪村-石舍村</strong>是经典慢生活线，三个村都有溪水，可任选其一</li>
+      <li>芦茨村相对成熟，餐厅和民宿选择最多，首次去建议选这里</li>
+      <li>垂云通天河溶洞内恒温18℃，夏天进洞很舒服，但3岁娃可能怕黑，提前做心理建设</li>
+      <li>富春江鱼（白鱼、鳊鱼）是特色，但刺多，给娃吃注意挑刺</li>
+      <li>桐庐相对小众，五一期间仍可订到房，但好民宿仍需提前</li>
+    </ul>
+  </div>
+
+  <!-- 预算 -->
+  <div class="budget-section">
+    <h3>💰 预算参考（7人2天1晚）</h3>
+    <table class="budget-table">
+      <tr><th>项目</th><th>预估金额</th></tr>
+      <tr><td>住宿（民宿1晚×2-3间）</td><td>1200 - 4500</td></tr>
+      <tr><td>餐饮（4顿）</td><td>1000 - 1600</td></tr>
+      <tr><td>门票（垂云通天河）</td><td>400 - 700</td></tr>
+      <tr><td>油费+高速</td><td>400 - 500</td></tr>
+      <tr class="total"><td>合计</td><td>3000 - 7300</td></tr>
+      <tr><td colspan="2" style="font-size:0.85rem;color:var(--text-light);padding-top:8px">* 桐庐整体消费低于安吉/莫干山，性价比突出</td></tr>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>

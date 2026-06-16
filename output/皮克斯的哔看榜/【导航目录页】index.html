@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, viewport-fit=cover">
+    <title>皮克斯的哔看榜</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html {
+            font-size: 50px;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: rgb(157, 2, 2);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* 顶部导航 */
+        .TabHeader_container {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(157, 2, 2, 0);
+        }
+        
+        .TabHeader_header {
+            display: flex;
+            align-items: center;
+            height: 0.88rem;
+            padding: 0 0.24rem;
+            background: rgb(157, 2, 2);
+            position: relative;
+        }
+        
+        .TabHeader_backIcon {
+            width: 0.48rem;
+            height: 0.48rem;
+            flex-shrink: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z'/%3E%3C/svg%3E") center/contain no-repeat;
+        }
+        
+        .TabHeader_tabsWrap {
+            flex: 1;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            margin: 0 0.2rem;
+        }
+        
+        .TabHeader_tabsWrap::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .TabHeader_tabs {
+            display: flex;
+            list-style: none;
+            gap: 0.32rem;
+            white-space: nowrap;
+            padding: 0;
+        }
+        
+        .TabHeader_tabItem {
+            font-size: 0.28rem;
+            color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            position: relative;
+            padding-bottom: 0.08rem;
+        }
+        
+        .TabHeader_tabItem.TabHeader_actived {
+            color: #fff;
+            font-weight: 600;
+        }
+        
+        .TabHeader_indicator {
+            position: absolute;
+            bottom: 0;
+            height: 0.04rem;
+            width: 0.4rem;
+            background: #fff;
+            border-radius: 0.02rem;
+            transition: transform 0.3s;
+        }
+        
+        .TabHeader_shareIcon {
+            width: 0.48rem;
+            height: 0.48rem;
+            flex-shrink: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z'/%3E%3C/svg%3E") center/contain no-repeat;
+        }
+        
+        /* 榜单内容区 */
+        .RankContent_container {
+            background: linear-gradient(rgb(157, 2, 2) 100px, rgb(157, 2, 2) 100px);
+            min-height: calc(100vh - 0.88rem);
+        }
+        
+        .RankContent_header {
+            position: relative;
+        }
+        
+        .RankContent_headerShadow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 0.4rem;
+            background: linear-gradient(rgb(157, 2, 2) 0%, rgba(157, 2, 2, 0) 100%);
+            z-index: 1;
+        }
+        
+        /* Banner */
+        .RankContent_bannerWrap {
+            height: 5.38rem;
+            background-size: cover;
+            background-position: center;
+            background-image: url('https://i1.hdslb.com/bfs/activity-plat/static/20260209/ac42a64944b270ce34d21d3ee72bfd10/g4048eIfAP.png@750w_538h.png');
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+        
+        .RankContent_bottomShadowBox {
+            background: linear-gradient(178.83deg, rgba(157, 2, 2, 0) 12.45%, rgb(157, 2, 2) 63.47%, rgb(157, 2, 2) 99%);
+            padding: 1.2rem 0 0.24rem;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .RankContent_subtitleWrap {
+            display: flex;
+            align-items: center;
+            gap: 0.08rem;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.08rem 0.16rem;
+            border-radius: 0.24rem;
+        }
+        
+        .RankContent_subtitleText {
+            font-size: 0.22rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .RankContent_entryIcon {
+            width: 0.24rem;
+            height: 0.24rem;
+            color: rgba(255, 255, 255, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .RankContent_entryIcon svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* 列表区域 */
+        .RankContent_listWrap {
+            background: rgb(157, 2, 2);
+            padding: 0 0.24rem;
+        }
+        
+        .ListModule_container {
+            background: rgb(157, 2, 2);
+        }
+        
+        /* 列表卡片 */
+        .ListModule_listCard {
+            display: flex;
+            align-items: center;
+            padding: 0.24rem 0;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        /* 排名序号 */
+        .ListModule_sortNum {
+            position: relative;
+            width: 0.44rem;
+            height: 0.44rem;
+            flex-shrink: 0;
+            margin-right: 0.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .ListModule_sortNum svg {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .ListModule_sortNumText {
+            position: relative;
+            z-index: 1;
+            font-size: 0.28rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* 前三名特殊样式 */
+        .ListModule_listCard:nth-child(1) .ListModule_sortNum svg,
+        .ListModule_listCard:nth-child(2) .ListModule_sortNum svg,
+        .ListModule_listCard:nth-child(3) .ListModule_sortNum svg {
+            color: #ff6b6b;
+        }
+        
+        .ListModule_listCard:nth-child(1) .ListModule_sortNumText,
+        .ListModule_listCard:nth-child(2) .ListModule_sortNumText,
+        .ListModule_listCard:nth-child(3) .ListModule_sortNumText {
+            color: #fff;
+        }
+        
+        /* 海报 */
+        .ListModule_seasonCover {
+            width: 1.05rem;
+            height: 1.41rem;
+            border-radius: 0.08rem;
+            overflow: hidden;
+            flex-shrink: 0;
+            margin-right: 0.2rem;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .ListModule_seasonCover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* 电影信息 */
+        .ListModule_seasonInfo {
+            flex: 1;
+            min-width: 0;
+            padding-right: 0.2rem;
+        }
+        
+        .ListModule_title {
+            font-size: 0.3rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 0.08rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .ListModule_style {
+            font-size: 0.24rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* 分数 */
+        .ListModule_scoreInfo {
+            flex-shrink: 0;
+            text-align: right;
+        }
+        
+        .ListModule_biScoreBox {
+            display: flex;
+            align-items: center;
+            gap: 0.04rem;
+        }
+        
+        .ListModule_biScoreIcon {
+            width: 0.32rem;
+            height: 0.32rem;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff6b6b'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") center/contain no-repeat;
+        }
+        
+        .ListModule_biScoreNum {
+            font-size: 0.36rem;
+            font-weight: 700;
+            color: #ff6b6b;
+        }
+        
+        .ListModule_biScoreUnit {
+            font-size: 0.24rem;
+            color: #ff6b6b;
+        }
+        
+        /* 标题覆盖层 */
+        .banner-title {
+            position: absolute;
+            top: 1.5rem;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 10;
+        }
+        
+        .banner-title h1 {
+            font-size: 0.64rem;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 0.04rem 0.12rem rgba(0, 0, 0, 0.3);
+            letter-spacing: 0.02rem;
+        }
+    </style>
+</head>
+<body>
+    <div id="__next">
+        <!-- 顶部导航 -->
+        <div class="TabHeader_container">
+            <div class="TabHeader_header">
+                <div class="TabHeader_backIcon"></div>
+                <div class="TabHeader_tabsWrap">
+                    <ul class="TabHeader_tabs">
+                        <li class="TabHeader_tabItem TabHeader_actived">2026春节档</li>
+                        <li class="TabHeader_tabItem">往年春节档</li>
+                        <li class="TabHeader_tabItem">哔看榜</li>
+                        <li class="TabHeader_tabItem">星榜</li>
+                        <li class="TabHeader_tabItem">电影</li>
+                        <li class="TabHeader_tabItem">动画</li>
+                        <li class="TabHeader_tabItem">剧集</li>
+                        <li class="TabHeader_tabItem">综艺</li>
+                    </ul>
+                </div>
+                <div class="TabHeader_shareIcon"></div>
+            </div>
+        </div>
+        
+        <!-- 榜单内容 -->
+        <div class="RankContent_container">
+            <div class="RankContent_header">
+                <div class="RankContent_headerShadow"></div>
+            </div>
+            
+            <!-- Banner -->
+            <div class="RankContent_bannerWrap">
+                <div class="banner-title">
+                    <h1>皮克斯的哔看榜</h1>
+                </div>
+                <div class="RankContent_bottomShadowBox">
+                    <div class="RankContent_subtitleWrap">
+                        <span class="RankContent_subtitleText">根据UP影评团的哔看度排序</span>
+                        <div class="RankContent_entryIcon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 3.49902C7.30558 3.49902 3.5 7.3046 3.5 11.999C3.5 16.69345 7.30558 20.499 12 20.499C16.6944 20.499 20.5 16.69345 20.5 11.999C20.5 7.3046 16.6944 3.49902 12 3.49902zM2 11.999C2 6.47618 6.47715 1.99902 12 1.99902C17.52285 1.99902 22 6.47618 22 11.999C22 17.52185 17.52285 21.999 12 21.999C6.47715 21.999 2 17.52185 2 11.999z"/>
+                                <path d="M12.87455 15.9365C12.87455 16.4195 12.483 16.81105 12 16.81105C11.51705 16.81105 11.1255 16.4195 11.1255 15.9365C11.1255 15.4535 11.51705 15.062 12 15.062C12.483 15.062 12.87455 15.4535 12.87455 15.9365z"/>
+                                <path d="M12 8.87402C11.30965 8.87402 10.75 9.43367 10.75 10.12401C10.75 10.53825 10.4142 10.874 10 10.874C9.58579 10.874 9.25 10.53825 9.25 10.12401C9.25 8.60524 10.4812 7.37402 12 7.37402C13.5188 7.37402 14.75 8.60524 14.75 10.12401C14.75 10.86115 14.4838 11.3976 14.1329 11.8241C13.9676 12.0251 13.78525 12.19975 13.62245 12.3502C13.5741 12.39495 13.5283 12.43675 13.48425 12.477C13.37 12.5814 13.26735 12.67515 13.16315 12.77935C12.91175 13.0307 12.82335 13.2082 12.78785 13.31075C12.75255 13.4127 12.75 13.49035 12.75 13.624C12.75 14.03825 12.4142 14.374 12 14.374C11.5858 14.374 11.25 14.03825 11.25 13.624C11.25 13.42125 11.26105 13.1359 11.37035 12.8201C11.49305 12.46565 11.72105 12.1001 12.1025 11.7187C12.23275 11.58845 12.372 11.4612 12.4935 11.35025C12.53255 11.3146 12.5698 11.2806 12.60435 11.2486C12.7572 11.10735 12.87715 10.9896 12.9745 10.8712C13.149 10.65905 13.25 10.4494 13.25 10.12401C13.25 9.43367 12.69035 8.87402 12 8.87402z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 列表 -->
+            <div class="RankContent_listWrap">
+                <div class="ListModule_container">
+                    <!-- 第1名 -->
+                    <div class="ListModule_listCard">
+                        <div class="ListModule_sortNum">
+                            <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 6C0 2.68629 2.68629 0 6 0H22V15.4503C22 17.172 20.8983 18.7006 19.2649 19.245L12.8974 21.3675C11.6658 21.7781 10.3342 21.7781 9.10263 21.3675L2.73509 19.245C1.10172 18.7006 0 17.172 0 15.4503V6Z" fill="currentColor"/>
+                            </svg>
+                            <span class="ListModule_sortNumText">1</span>
+                        </div>
+                        <div class="ListModule_seasonCover">
+                            <img src="https://i1.hdslb.com/bfs/bangumi/image/87dd128a522df072df15582ac23816e4b7fc2da7.png@105w_141h.png" alt="飞驰人生3" loading="lazy">
+                        </div>
+                        <div class="ListModule_seasonInfo">
+                            <div class="ListModule_title">飞驰人生3</div>
+                            <div class="ListModule_style">剧情 / 喜剧</div>
+                        </div>
+                        <div class="ListModule_scoreInfo">
+                            <div class="ListModule_biScoreBox">
+                                <div class="ListModule_biScoreIcon"></div>
+                                <span class="ListModule_biScoreNum">83</span>
+                                <span class="ListModule_biScoreUnit">%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 第2名 -->
+                    <div class="ListModule_listCard">
+                        <div class="ListModule_sortNum">
+                            <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 6C0 2.68629 2.68629 0 6 0H22V15.4503C22 17.172 20.8983 18.7006 19.2649 19.245L12.8974 21.3675C11.6658 21.7781 10.3342 21.7781 9.10263 21.3675L2.73509 19.245C1.10172 18.7006 0 17.172 0 15.4503V6Z" fill="currentColor"/>
+                            </svg>
+                            <span class="ListModule_sortNumText">2</span>
+                        </div>
+                        <div class="ListModule_seasonCover">
+                            <img src="https://i1.hdslb.com/bfs/bangumi/image/b3eacf82a0a437efb2583614f605280afda041f7.png@105w_141h.png" alt="镖人：风起大漠" loading="lazy">
+                        </div>
+                        <div class="ListModule_seasonInfo">
+                            <div class="ListModule_title">镖人：风起大漠</div>
+                            <div class="ListModule_style">剧情 / 动作</div>
+                        </div>
+                        <div class="ListModule_scoreInfo">
+                            <div class="ListModule_biScoreBox">
+                                <div class="ListModule_biScoreIcon"></div>
+                                <span class="ListModule_biScoreNum">76</span>
+                                <span class="ListModule_biScoreUnit">%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 第3名 -->
+                    <div class="ListModule_listCard">
+                        <div class="ListModule_sortNum">
+                            <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 6C0 2.68629 2.68629 0 6 0H22V15.4503C22 17.172 20.8983 18.7006 19.2649 19.245L12.8974 21.3675C11.6658 21.7781 10.3342 21.7781 9.10263 21.3675L2.73509 19.245C1.10172 18.7006 0 17.172 0 15.4503V6Z" fill="currentColor"/>
+                            </svg>
+                            <span class="ListModule_sortNumText">3</span>
+                        </div>
+                        <div class="ListModule_seasonCover">
+                            <img src="https://i1.hdslb.com/bfs/bangumi/image/609d3d89fb3d194535699daef8e4cc0ee20ab493.png@105w_141h.png" alt="熊出没：年年有熊" loading="lazy">
+                        </div>
+                        <div class="ListModule_seasonInfo">
+                            <div class="ListModule_title">熊出没：年年有熊</div>
+                            <div class="ListModule_style">喜剧 / 动画 / 奇幻</div>
+                        </div>
+                        <div class="ListModule_scoreInfo">
+                            <div class="ListModule_biScoreBox">
+                                <div class="ListModule_biScoreIcon"></div>
+                                <span class="ListModule_biScoreNum">68</span>
+                                <span class="ListModule_biScoreUnit">%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 第4名 -->
+                    <div class="ListModule_listCard">
+                        <div class="ListModule_sortNum">
+                            <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 6C0 2.68629 2.68629 0 6 0H22V15.4503C22 17.172 20.8983 18.7006 19.2649 19.245L12.8974 21.3675C11.6658 21.7781 10.3342 21.7781 9.10263 21.3675L2.73509 19.245C1.10172 18.7006 0 17.172 0 15.4503V6Z" fill="currentColor"/>
+                            </svg>
+                            <span class="ListModule_sortNumText">4</span>
+                        </div>
+                        <div class="ListModule_seasonCover">
+                            <img src="https://i1.hdslb.com/bfs/bangumi/image/01071dbe83ba07644add83c36f6919d28f5eb834.png@105w_141h.png" alt="星河入梦" loading="lazy">
+                        </div>
+                        <div class="ListModule_seasonInfo">
+                            <div class="ListModule_title">星河入梦</div>
+                            <div class="ListModule_style">动作 / 科幻 / 冒险</div>
+                        </div>
+                        <div class="ListModule_scoreInfo">
+                            <div class="ListModule_biScoreBox">
+                                <div class="ListModule_biScoreIcon"></div>
+                                <span class="ListModule_biScoreNum">67</span>
+                                <span class="ListModule_biScoreUnit">%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 第5名 -->
+                    <div class="ListModule_listCard">
+                        <div class="ListModule_sortNum">
+                            <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 6C0 2.68629 2.68629 0 6 0H22V15.4503C22 17.172 20.8983 18.7006 19.2649 19.245L12.8974 21.3675C11.6658 21.7781 10.3342 21.7781 9.10263 21.3675L2.73509 19.245C1.10172 18.7006 0 17.172 0 15.4503V6Z" fill="currentColor"/>
+                            </svg>
+                            <span class="ListModule_sortNumText">5</span>
+                        </div>
+                        <div class="ListModule_seasonCover">
+                            <img src="https://i1.hdslb.com/bfs/bangumi/image/8758a8f539cfb9807733a854950235580ec99b75.png@105w_141h.png" alt="惊蛰无声" loading="lazy">
+                        </div>
+                        <div class="ListModule_seasonInfo">
+                            <div class="ListModule_title">惊蛰无声</div>
+                            <div class="ListModule_style">剧情 / 犯罪</div>
+                        </div>
+                        <div class="ListModule_scoreInfo">
+                            <div class="ListModule_biScoreBox">
+                                <div class="ListModule_biScoreIcon"></div>
+                                <span class="ListModule_biScoreNum">60</span>
+                                <span class="ListModule_biScoreUnit">%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 第6名 -->
+                    <div class="ListModule_listCard">
+                        <div class="ListModule_sortNum">
+                            <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 6C0 2.68629 2.68629 0 6 0H22V15.4503C22 17.172 20.8983 18.7006 19.2649 19.245L12.8974 21.3675C11.6658 21.7781 10.3342 21.7781 9.10263 21.3675L2.73509 19.245C1.10172 18.7006 0 17.172 0 15.4503V6Z" fill="currentColor"/>
+                            </svg>
+                            <span class="ListModule_sortNumText">6</span>
+                        </div>
+                        <div class="ListModule_seasonCover">
+                            <img src="https://i1.hdslb.com/bfs/bangumi/kt/58fdcf68e5ea245faa2265b37b9f6acc5cf6a396.jpg@105w_141h.jpg" alt="熊猫计划之部落奇遇记" loading="lazy">
+                        </div>
+                        <div class="ListModule_seasonInfo">
+                            <div class="ListModule_title">熊猫计划之部落奇遇记</div>
+                            <div class="ListModule_style">喜剧 / 奇幻</div>
+                        </div>
+                        <div class="ListModule_scoreInfo">
+                            <div class="ListModule_biScoreBox">
+                                <div class="ListModule_biScoreIcon"></div>
+                                <span class="ListModule_biScoreNum">46</span>
+                                <span class="ListModule_biScoreUnit">%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 第7名 -->
+                    <div class="ListModule_listCard">
+                        <div class="ListModule_sortNum">
+                            <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 6C0 2.68629 2.68629 0 6 0H22V15.4503C22 17.172 20.8983 18.7006 19.2649 19.245L12.8974 21.3675C11.6658 21.7781 10.3342 21.7781 9.10263 21.3675L2.73509 19.245C1.10172 18.7006 0 17.172 0 15.4503V6Z" fill="currentColor"/>
+                            </svg>
+                            <span class="ListModule_sortNumText">7</span>
+                        </div>
+                        <div class="ListModule_seasonCover">
+                            <img src="https://i1.hdslb.com/bfs/bangumi/image/a7f36d731442527d796ae541aa7df2c7be1a80b7.png@105w_141h.png" alt="英雄出少年" loading="lazy">
+                        </div>
+                        <div class="ListModule_seasonInfo">
+                            <div class="ListModule_title">英雄出少年</div>
+                            <div class="ListModule_style">动作 / 武侠</div>
+                        </div>
+                        <div class="ListModule_scoreInfo">
+                            <div class="ListModule_biScoreBox">
+                                <div class="ListModule_biScoreIcon"></div>
+                                <span class="ListModule_biScoreNum">42</span>
+                                <span class="ListModule_biScoreUnit">%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 第8名 -->
+                    <div class="ListModule_listCard">
+                        <div class="ListModule_sortNum">
+                            <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 6C0 2.68629 2.68629 0 6 0H22V15.4503C22 17.172 20.8983 18.7006 19.2649 19.245L12.8974 21.3675C11.6658 21.7781 10.3342 21.7781 9.10263 21.3675L2.73509 19.245C1.10172 18.7006 0 17.172 0 15.4503V6Z" fill="currentColor"/>
+                            </svg>
+                            <span class="ListModule_sortNumText">8</span>
+                        </div>
+                        <div class="ListModule_seasonCover">
+                            <img src="https://i1.hdslb.com/bfs/bangumi/image/22f32f67b5c143d06c4aedb0e0a0ba30cf8dbdfb.png@105w_141h.png" alt="蛟龙行动" loading="lazy">
+                        </div>
+                        <div class="ListModule_seasonInfo">
+                            <div class="ListModule_title">蛟龙行动</div>
+                            <div class="ListModule_style">剧情 / 动作 / 战争</div>
+                        </div>
+                        <div class="ListModule_scoreInfo">
+                            <div class="ListModule_biScoreBox">
+                                <div class="ListModule_biScoreIcon"></div>
+                                <span class="ListModule_biScoreNum">38</span>
+                                <span class="ListModule_biScoreUnit">%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 第9名 -->
+                    <div class="ListModule_listCard">
+                        <div class="ListModule_sortNum">
+                            <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 6C0 2.68629 2.68629 0 6 0H22V15.4503C22 17.172 20.8983 18.7006 19.2649 19.245L12.8974 21.3675C11.6658 21.7781 10.3342 21.7781 9.10263 21.3675L2.73509 19.245C1.10172 18.7006 0 17.172 0 15.4503V6Z" fill="currentColor"/>
+                            </svg>
+                            <span class="ListModule_sortNumText">9</span>
+                        </div>
+                        <div class="ListModule_seasonCover">
+                            <img src="https://i1.hdslb.com/bfs/bangumi/image/274220a0bcf7a31c78fa1406752e7d4b357657c4.png@105w_141h.png" alt="封神第二部：战火西岐" loading="lazy">
+                        </div>
+                        <div class="ListModule_seasonInfo">
+                            <div class="ListModule_title">封神第二部：战火西岐</div>
+                            <div class="ListModule_style">奇幻 / 战争 / 动作</div>
+                        </div>
+                        <div class="ListModule_scoreInfo">
+                            <div class="ListModule_biScoreBox">
+                                <div class="ListModule_biScoreIcon"></div>
+                                <span class="ListModule_biScoreNum">35</span>
+                                <span class="ListModule_biScoreUnit">%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 第10名 -->
+                    <div class="ListModule_listCard">
+                        <div class="ListModule_sortNum">
+                            <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 6C0 2.68629 2.68629 0 6 0H22V15.4503C22 17.172 20.8983 18.7006 19.2649 19.245L12.8974 21.3675C11.6658 21.7781 10.3342 21.7781 9.10263 21.3675L2.73509 19.245C1.10172 18.7006 0 17.172 0 15.4503V6Z" fill="currentColor"/>
+                            </svg>
+                            <span class="ListModule_sortNumText">10</span>
+                        </div>
+                        <div class="ListModule_seasonCover">
+                            <img src="https://i1.hdslb.com/bfs/bangumi/image/9dc2f0d812b22413439e7317e067aa3cb54f84ff.png@105w_141h.png" alt="射雕英雄传：侠之大者" loading="lazy">
+                        </div>
+                        <div class="ListModule_seasonInfo">
+                            <div class="ListModule_title">射雕英雄传：侠之大者</div>
+                            <div class="ListModule_style">剧情 / 动作</div>
+                        </div>
+                        <div class="ListModule_scoreInfo">
+                            <div class="ListModule_biScoreBox">
+                                <div class="ListModule_biScoreIcon"></div>
+                                <span class="ListModule_biScoreNum">28</span>
+                                <span class="ListModule_biScoreUnit">%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

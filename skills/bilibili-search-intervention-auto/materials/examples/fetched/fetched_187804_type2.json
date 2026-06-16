@@ -1,0 +1,36 @@
+{
+  "id": 187804,
+  "title": "【B站论坛】战锤小站",
+  "deleted": 0,
+  "cover": {
+    "cover_type": 2,
+    "cover_pic_url": "http://i0.hdslb.com/bfs/archive/628934a37ed6ae83f00be86cca6c70e6fba7a428.jpg",
+    "theme_color": "#171310",
+    "countdown_time": 0,
+    "countdown_pic_url": "",
+    "countdown_num_pic_url": "",
+    "countdown_num_color": "",
+    "countdown_time_color": "",
+    "button_type": 1,
+    "reserve_type": 0,
+    "reserve_value": "",
+    "button_pic_url": "",
+    "reserve_button_pic_url": "",
+    "fold_mode": 0,
+    "fold_count": 0,
+    "fold_title": ""
+  },
+  "jump": {
+    "jump_url": "https://www.bilibili.com/bubble/home/40000?from_spmid=search.search-result.search-card.all",
+    "countdown_jump_url": ""
+  },
+  "extra_info": {
+    "is_show_title": false,
+    "is_avoidance": true,
+    "content": []
+  },
+  "ctime": 1773384110,
+  "mtime": 1773384110,
+  "c_uname": "dingyi",
+  "m_uname": "dingyi"
+}

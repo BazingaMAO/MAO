@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>运营后台 - 账单管理</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+            background: #f5f5f5;
+            font-size: 14px;
+        }
+        .header {
+            background: #00b5e5;
+            color: white;
+            padding: 0 20px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        .header h1 { font-size: 18px; font-weight: 600; }
+        .header .nav { font-size: 14px; opacity: 0.9; }
+        .container { display: flex; min-height: calc(100vh - 60px); }
+        .sidebar {
+            width: 200px;
+            background: #fff;
+            border-right: 1px solid #e8e8e8;
+            padding: 20px 0;
+        }
+        .sidebar-item {
+            padding: 12px 20px;
+            color: #666;
+            cursor: pointer;
+        }
+        .sidebar-item:hover { background: #f5f5f5; }
+        .sidebar-item.active {
+            background: #00b5e5;
+            color: white;
+        }
+        .main {
+            flex: 1;
+            padding: 24px;
+            background: #f5f5f5;
+        }
+        
+        /* 筛选区域 */
+        .filter-section {
+            background: white;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .filter-row {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .filter-row:last-child { margin-bottom: 0; }
+        .filter-label { color: #666; min-width: 70px; }
+        .filter-input, .filter-select {
+            padding: 8px 12px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            width: 160px;
+            font-size: 14px;
+        }
+        .filter-select { cursor: pointer; }
+        .btn {
+            padding: 8px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+        }
+        .btn-primary { background: #00b5e5; color: white; }
+        .btn-primary:hover { background: #00a1d6; }
+        .btn-default {
+            background: white;
+            color: #666;
+            border: 1px solid #d9d9d9;
+        }
+        .btn-default:hover { border-color: #00b5e5; color: #00b5e5; }
+        .btn-export {
+            background: white;
+            color: #00b5e5;
+            border: 1px solid #00b5e5;
+        }
+        .btn-export:hover { background: #e6f7ff; }
+        .filter-actions {
+            display: flex;
+            gap: 12px;
+            margin-left: auto;
+        }
+        
+        /* 批量操作栏 */
+        .batch-bar {
+            background: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-height: 48px;
+        }
+        .batch-bar.hidden {
+            display: none;
+        }
+        .batch-info {
+            color: #666;
+            font-size: 14px;
+        }
+        .batch-info strong {
+            color: #00b5e5;
+        }
+        .batch-actions {
+            display: flex;
+            gap: 12px;
+            margin-left: auto;
+        }
+        .btn-batch {
+            padding: 6px 16px;
+            font-size: 13px;
+        }
+        
+        /* 表格复选框 */
+        .checkbox {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: #00b5e5;
+        }
+        th .checkbox {
+            cursor: pointer;
+        }
+        
+        /* 统计信息 */
+        .stats-bar {
+            background: white;
+            padding: 16px 24px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        .stats-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .stats-label { color: #666; font-size: 13px; }
+        .stats-value { color: #333; font-weight: 600; font-size: 16px; }
+        .stats-value.highlight { color: #ff4d4f; }
+        
+        /* 表格 */
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th {
+            background: #fafafa;
+            padding: 14px 12px;
+            text-align: left;
+            font-weight: 500;
+            color: #666;
+            font-size: 13px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        td { padding: 14px 12px; border-bottom: 1px solid #f0f0f0; }
+        tr:hover { background: #fafafa; }
+        
+        .creator-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .creator-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+        }
+        .collection-title {
+            color: #333;
+            font-weight: 500;
+        }
+        .collection-oid {
+            font-size: 12px;
+            color: #999;
+            margin-top: 2px;
+        }
+        .amount-positive { color: #ff4d4f; font-weight: 600; }
+        
+        .status-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .status-tag:hover { opacity: 0.8; }
+        .status-pending { background: #fff7e6; color: #fa8c16; }
+        .status-processing { background: #e6f7ff; color: #00b5e5; }
+        .status-settled { background: #f6ffed; color: #52c41a; }
+        .status-paid { background: #f6ffed; color: #52c41a; }
+        .status-auto { border: 2px dashed #ccc; }
+        
+        .btn-small {
+            padding: 4px 12px;
+            font-size: 12px;
+        }
+        .btn-detail {
+            background: white;
+            color: #00b5e5;
+            border: 1px solid #00b5e5;
+        }
+        .btn-detail:hover { background: #e6f7ff; }
+        .btn-edit {
+            background: white;
+            color: #666;
+            border: 1px solid #d9d9d9;
+            margin-left: 8px;
+        }
+        .btn-edit:hover { border-color: #00b5e5; color: #00b5e5; }
+        
+        /* 分页 */
+        .pagination {
+            display: flex;
+            justify-content: flex-end;
+            padding: 20px;
+            gap: 8px;
+        }
+        .page-btn {
+            padding: 6px 12px;
+            border: 1px solid #d9d9d9;
+            background: white;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .page-btn.active {
+            background: #00b5e5;
+            color: white;
+            border-color: #00b5e5;
+        }
+        
+        /* 弹窗样式 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.show { display: flex; }
+        .modal-container {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow: hidden;
+        }
+        .modal-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #e8e8e8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-title { font-size: 18px; font-weight: 600; }
+        .modal-close { width: 32px; height: 32px; border: none; background: none; font-size: 24px; color: #999; cursor: pointer; }
+        .modal-close:hover { color: #333; }
+        .modal-body { padding: 20px 24px; max-height: 60vh; overflow-y: auto; }
+        .detail-row {
+            display: flex;
+            margin-bottom: 16px;
+        }
+        .detail-label {
+            width: 120px;
+            color: #666;
+            font-size: 14px;
+        }
+        .detail-value {
+            flex: 1;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        /* 状态选择弹窗 */
+        .status-modal-container {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            padding: 24px;
+        }
+        .status-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .status-option {
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .status-option:hover {
+            border-color: #00b5e5;
+            background: #f5f9ff;
+        }
+        .status-option.selected {
+            border-color: #00b5e5;
+            background: #e6f7ff;
+        }
+        .status-option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #00b5e5;
+        }
+        .status-option-text {
+            font-size: 14px;
+            color: #333;
+        }
+        .status-hint {
+            font-size: 12px;
+            color: #999;
+            margin-left: auto;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        .modal-btn {
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+        }
+        .modal-btn-secondary {
+            background: #f5f5f5;
+            color: #666;
+        }
+        .modal-btn-secondary:hover { background: #e8e8e8; }
+        .modal-btn-primary {
+            background: #00b5e5;
+            color: white;
+        }
+        .modal-btn-primary:hover { background: #00a1d6; }
+        .modal-btn-primary:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        /* 时间线 */
+        .timeline {
+            margin: 20px 0;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .timeline-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+        }
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+        .timeline-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #d9d9d9;
+        }
+        .timeline-dot.active { background: #00b5e5; }
+        .timeline-dot.completed { background: #52c41a; }
+        .timeline-text {
+            color: #666;
+        }
+        .timeline-text.active { color: #00b5e5; font-weight: 500; }
+        .timeline-text.completed { color: #52c41a; }
+        .timeline-date {
+            margin-left: auto;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>B站管理后台</h1>
+        <span class="nav">AI创作者 - 账单管理</span>
+    </div>
+    
+    <div class="container">
+        <div class="sidebar">
+            <div class="sidebar-item" onclick="location.href='AI_creator_B_creator.html'">创作者管理</div>
+            <div class="sidebar-item" onclick="location.href='AI_creator_B_audit_v2.html'">剧集审核</div>
+            <div class="sidebar-item active">账单管理（本期不做）</div>
+        </div>
+        
+        <div class="main">
+            <!-- 筛选区域 -->
+            <div class="filter-section">
+                <div class="filter-row">
+                    <span class="filter-label">结算月份:</span>
+                    <select class="filter-select" id="filterMonth">
+                        <option value="">全部</option>
+                        <option value="2026-03">2026-03</option>
+                        <option value="2026-02">2026-02</option>
+                        <option value="2026-01">2026-01</option>
+                    </select>
+                    
+                    <span class="filter-label">结算状态:</span>
+                    <select class="filter-select" id="filterStatus">
+                        <option value="">全部</option>
+                        <option value="待结算">待结算</option>
+                        <option value="结算中">结算中</option>
+                        <option value="已结算">已结算</option>
+                        <option value="已打款">已打款</option>
+                    </select>
+                    
+                    <span class="filter-label">创作者UID:</span>
+                    <input type="text" class="filter-input" id="filterUid" placeholder="请输入UID">
+                </div>
+                <div class="filter-row">
+                    <span class="filter-label">合集oid:</span>
+                    <input type="text" class="filter-input" id="filterOid" placeholder="请输入合集oid">
+                    
+                    <span class="filter-label">合集标题:</span>
+                    <input type="text" class="filter-input" id="filterTitle" placeholder="请输入标题">
+                    
+                    <div class="filter-actions">
+                        <button class="btn btn-export" onclick="exportData()">📥 导出账单</button>
+                        <button class="btn btn-default" onclick="resetFilter()">重置</button>
+                        <button class="btn btn-primary" onclick="queryData()">查询</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 统计栏 -->
+            <div class="stats-bar">
+                <div class="stats-item">
+                    <span class="stats-label">本月待结算总额:</span>
+                    <span class="stats-value highlight" id="pendingAmount">¥156,800.00</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">本月已结算总额:</span>
+                    <span class="stats-value" id="settledAmount">¥328,560.00</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">本月已打款总额:</span>
+                    <span class="stats-value" id="paidAmount">¥298,400.00</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">待结算创作者数:</span>
+                    <span class="stats-value" id="pendingCount">48人</span>
+                </div>
+            </div>
+            
+            <!-- 批量操作栏 -->
+            <div class="batch-bar hidden" id="batchBar">
+                <span class="batch-info">已选择 <strong id="batchCount">0</strong> 条账单</span>
+                <div class="batch-actions">
+                    <button class="btn btn-primary btn-batch" onclick="batchEditStatus()">批量修改状态</button>
+                    <button class="btn btn-default btn-batch" onclick="clearSelection()">取消选择</button>
+                </div>
+            </div>
+            
+            <!-- 数据表格 -->
+            <div class="table-container">
+                <table id="billTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 40px;"><input type="checkbox" class="checkbox" id="selectAll" onclick="toggleSelectAll()"></th>
+                            <th>创作者信息</th>
+                            <th>合集信息</th>
+                            <th>结算月份</th>
+                            <th>激励收益</th>
+                            <th>创作积分</th>
+                            <th>结算状态 <span style="font-size: 11px; color: #999;">(点击修改)</span></th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- 动态填充 -->
+                    </tbody>
+                </table>
+                
+                <!-- 分页 -->
+                <div class="pagination">
+                    <button class="page-btn">&lt;</button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">...</button>
+                    <button class="page-btn">&gt;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 详情弹窗 -->
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">账单详情</h3>
+                <button class="modal-close" onclick="closeDetail()">×</button>
+            </div>
+            <div class="modal-body" id="detailContent">
+                <!-- 动态填充 -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- 修改状态弹窗 -->
+    <div class="modal-overlay" id="statusModal">
+        <div class="status-modal-container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <h3 class="modal-title" style="margin: 0;">修改结算状态</h3>
+                <button class="modal-close" onclick="closeStatusModal()" style="position: static;">×</button>
+            </div>
+            
+            <p style="color: #666; font-size: 13px; margin-bottom: 16px;">
+                当前账单: <strong id="currentBillName"></strong><br>
+                结算月份: <span id="currentBillMonth"></span>
+            </p>
+            
+            <div class="status-options">
+                <label class="status-option" onclick="selectStatus('待结算')">
+                    <input type="radio" name="newStatus" value="待结算">
+                    <span class="status-option-text">待结算</span>
+                    <span class="status-hint">当月</span>
+                </label>
+                <label class="status-option" onclick="selectStatus('结算中')">
+                    <input type="radio" name="newStatus" value="结算中">
+                    <span class="status-option-text">结算中</span>
+                    <span class="status-hint">次月9日前</span>
+                </label>
+                <label class="status-option" onclick="selectStatus('已结算')">
+                    <input type="radio" name="newStatus" value="已结算">
+                    <span class="status-option-text">已结算</span>
+                    <span class="status-hint">次月10日出账</span>
+                </label>
+                <label class="status-option" onclick="selectStatus('已打款')">
+                    <input type="radio" name="newStatus" value="已打款">
+                    <span class="status-option-text">已打款</span>
+                    <span class="status-hint">次月15日前</span>
+                </label>
+            </div>
+            
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-secondary" onclick="closeStatusModal()">取消</button>
+                <button class="modal-btn modal-btn-primary" id="confirmStatusBtn" onclick="confirmStatusChange()" disabled>确认修改</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 账单数据
+        let billData = [
+            {
+                id: 'bill-1',
+                creator: 'AI创作者小王',
+                uid: '12345678',
+                collection: '未来都市科幻系列',
+                oid: '123456789',
+                month: '2026-03',
+                amount: 1285.80,
+                points: 258,
+                status: '待结算',
+                videos: 3,
+                views: '385,380',
+                formula: '播放量/万 × 单价(200元) × 合作系数(1.0)',
+                avatar: '王',
+                avatarBg: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                manualStatus: false
+            },
+            {
+                id: 'bill-2',
+                creator: 'AI动画师小李',
+                uid: '23456789',
+                collection: '治愈系小猫系列',
+                oid: '987654321',
+                month: '2026-03',
+                amount: 892.30,
+                points: 178,
+                status: '结算中',
+                videos: 3,
+                views: '267,690',
+                formula: '播放量/万 × 单价(150元) × 合作系数(0.8)',
+                avatar: '李',
+                avatarBg: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+                manualStatus: false
+            },
+            {
+                id: 'bill-3',
+                creator: '古风创作者',
+                uid: '34567890',
+                collection: '古风武侠系列',
+                oid: '456789123',
+                month: '2026-02',
+                amount: 4280.00,
+                points: 856,
+                status: '已结算',
+                videos: 5,
+                views: '1,284,000',
+                formula: '播放量/万 × 单价(250元) × 合作系数(1.2)',
+                avatar: '古',
+                avatarBg: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+                manualStatus: false
+            },
+            {
+                id: 'bill-4',
+                creator: '风景创作者',
+                uid: '45678901',
+                collection: '秋意浓：AI生成的唯美风景短片',
+                oid: '789123456',
+                month: '2026-02',
+                amount: 1284.00,
+                points: 256,
+                status: '已打款',
+                videos: 3,
+                views: '428,000',
+                formula: '播放量/万 × 单价(200元) × 合作系数(1.0)',
+                avatar: '风',
+                avatarBg: 'linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)',
+                avatarColor: '#333',
+                manualStatus: false
+            }
+        ];
+
+        // 当前编辑的账单ID
+        let currentEditId = null;
+        let selectedNewStatus = null;
+
+        // 批量选择的账单ID集合
+        let selectedBills = new Set();
+
+        // 根据时间自动计算状态
+        function calculateStatus(bill) {
+            // 如果手动修改过状态，直接返回当前状态
+            if (bill.manualStatus) {
+                return bill.status;
+            }
+
+            const today = new Date('2026-03-23'); // 模拟当前日期
+            const billMonth = bill.month; // 格式: 2026-03
+            const [year, month] = billMonth.split('-').map(Number);
+            
+            // 计算关键日期
+            const billDate = new Date(year, month - 1, 1); // 账单月份第一天
+            const nextMonth9 = new Date(year, month, 9); // 次月9日
+            const nextMonth10 = new Date(year, month, 10); // 次月10日
+            const nextMonth15 = new Date(year, month, 15); // 次月15日
+            
+            // 根据当前日期判断状态
+            if (today < nextMonth9) {
+                return '待结算';
+            } else if (today >= nextMonth9 && today < nextMonth10) {
+                return '结算中';
+            } else if (today >= nextMonth10 && today < nextMonth15) {
+                return '已结算';
+            } else {
+                return '已打款';
+            }
+        }
+
+        // 渲染表格
+        function renderTable(data = billData) {
+            const tbody = document.getElementById('tableBody');
+            
+            // 更新所有账单的自动状态
+            data.forEach(bill => {
+                if (!bill.manualStatus) {
+                    bill.status = calculateStatus(bill);
+                }
+            });
+            
+            tbody.innerHTML = data.map(bill => {
+                const statusClass = {
+                    '待结算': 'status-pending',
+                    '结算中': 'status-processing',
+                    '已结算': 'status-settled',
+                    '已打款': 'status-paid'
+                }[bill.status];
+                
+                const isAuto = !bill.manualStatus;
+                const isSelected = selectedBills.has(bill.id);
+                
+                return `
+                    <tr>
+                        <td><input type="checkbox" class="checkbox" value="${bill.id}" ${isSelected ? 'checked' : ''} onchange="toggleSelect('${bill.id}')"></td>
+                        <td>
+                            <div class="creator-cell">
+                                <div class="creator-avatar" style="background: ${bill.avatarBg}; ${bill.avatarColor ? 'color: ' + bill.avatarColor : ''}">${bill.avatar}</div>
+                                <div>
+                                    <div>${bill.creator}</div>
+                                    <div style="font-size: 12px; color: #999;">UID: ${bill.uid}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="collection-title">${bill.collection}</div>
+                            <div class="collection-oid">oid: ${bill.oid} | ${bill.videos}集</div>
+                        </td>
+                        <td>${bill.month}</td>
+                        <td class="amount-positive">¥${bill.amount.toFixed(2)}</td>
+                        <td>${bill.points}</td>
+                        <td>
+                            <span class="status-tag ${statusClass} ${isAuto ? 'status-auto' : ''}" onclick="editStatus('${bill.id}')" title="${isAuto ? '自动计算' : '手动设置'}">
+                                ${bill.status} ${isAuto ? '(自动)' : '(手动)'}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn btn-detail btn-small" onclick="showDetail('${bill.id}')">查看详情</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+            
+            updateStats(data);
+            updateBatchBar();
+        }
+
+        // 更新统计
+        function updateStats(data) {
+            const pending = data.filter(b => b.status === '待结算').reduce((sum, b) => sum + b.amount, 0);
+            const settled = data.filter(b => b.status === '已结算').reduce((sum, b) => sum + b.amount, 0);
+            const paid = data.filter(b => b.status === '已打款').reduce((sum, b) => sum + b.amount, 0);
+            const pendingCount = data.filter(b => b.status === '待结算').length;
+            
+            document.getElementById('pendingAmount').textContent = '¥' + pending.toLocaleString('zh-CN', {minimumFractionDigits: 2});
+            document.getElementById('settledAmount').textContent = '¥' + settled.toLocaleString('zh-CN', {minimumFractionDigits: 2});
+            document.getElementById('paidAmount').textContent = '¥' + paid.toLocaleString('zh-CN', {minimumFractionDigits: 2});
+            document.getElementById('pendingCount').textContent = pendingCount + '人';
+        }
+
+        // 查询数据
+        function queryData() {
+            const month = document.getElementById('filterMonth').value;
+            const status = document.getElementById('filterStatus').value;
+            const uid = document.getElementById('filterUid').value.trim();
+            const oid = document.getElementById('filterOid').value.trim();
+            const title = document.getElementById('filterTitle').value.trim().toLowerCase();
+            
+            let filtered = billData.filter(bill => {
+                if (month && bill.month !== month) return false;
+                if (status && bill.status !== status) return false;
+                if (uid && !bill.uid.includes(uid)) return false;
+                if (oid && !bill.oid.includes(oid)) return false;
+                if (title && !bill.collection.toLowerCase().includes(title)) return false;
+                return true;
+            });
+            
+            renderTable(filtered);
+        }
+
+        // 重置筛选
+        function resetFilter() {
+            document.getElementById('filterMonth').value = '';
+            document.getElementById('filterStatus').value = '';
+            document.getElementById('filterUid').value = '';
+            document.getElementById('filterOid').value = '';
+            document.getElementById('filterTitle').value = '';
+            renderTable(billData);
+        }
+
+        // 查看详情
+        function showDetail(id) {
+            const bill = billData.find(b => b.id === id);
+            if (!bill) return;
+            
+            const content = document.getElementById('detailContent');
+            content.innerHTML = `
+                <div class="timeline">
+                    <div class="timeline-title">结算流程</div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot ${bill.status === '待结算' ? 'active' : (['结算中', '已结算', '已打款'].includes(bill.status) ? 'completed' : '')}"></div>
+                        <div class="timeline-text ${bill.status === '待结算' ? 'active' : (['结算中', '已结算', '已打款'].includes(bill.status) ? 'completed' : '')}">待结算</div>
+                        <div class="timeline-date">${bill.month}（当月）</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot ${bill.status === '结算中' ? 'active' : (['已结算', '已打款'].includes(bill.status) ? 'completed' : '')}"></div>
+                        <div class="timeline-text ${bill.status === '结算中' ? 'active' : (['已结算', '已打款'].includes(bill.status) ? 'completed' : '')}">结算中</div>
+                        <div class="timeline-date">次月9日前</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot ${bill.status === '已结算' ? 'active' : (bill.status === '已打款' ? 'completed' : '')}"></div>
+                        <div class="timeline-text ${bill.status === '已结算' ? 'active' : (bill.status === '已打款' ? 'completed' : '')}">已结算</div>
+                        <div class="timeline-date">次月10日（出账）</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot ${bill.status === '已打款' ? 'active' : ''}"></div>
+                        <div class="timeline-text ${bill.status === '已打款' ? 'active' : ''}">已打款</div>
+                        <div class="timeline-date">次月15日前</div>
+                    </div>
+                </div>
+                
+                <div class="detail-row">
+                    <div class="detail-label">创作者:</div>
+                    <div class="detail-value">${bill.creator} (UID: ${bill.uid})</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">合集信息:</div>
+                    <div class="detail-value">${bill.collection} (oid: ${bill.oid}, 共${bill.videos}集)</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">结算月份:</div>
+                    <div class="detail-value">${bill.month}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">总播放量:</div>
+                    <div class="detail-value">${bill.views}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">收益计算公式:</div>
+                    <div class="detail-value">${bill.formula}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">激励收益:</div>
+                    <div class="detail-value" style="color: #ff4d4f; font-weight: 600;">¥${bill.amount.toFixed(2)}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">创作积分:</div>
+                    <div class="detail-value">${bill.points}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">当前状态:</div>
+                    <div class="detail-value" style="font-weight: 600;">
+                        ${bill.status} ${bill.manualStatus ? '(手动设置)' : '(自动计算)'}
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('detailModal').classList.add('show');
+        }
+
+        function closeDetail() {
+            document.getElementById('detailModal').classList.remove('show');
+        }
+
+        // 编辑状态
+        function editStatus(id) {
+            const bill = billData.find(b => b.id === id);
+            if (!bill) return;
+            
+            currentEditId = id;
+            selectedNewStatus = null;
+            
+            document.getElementById('currentBillName').textContent = bill.collection;
+            document.getElementById('currentBillMonth').textContent = bill.month;
+            
+            // 重置选中状态
+            document.querySelectorAll('.status-option').forEach(opt => {
+                opt.classList.remove('selected');
+                opt.querySelector('input').checked = false;
+            });
+            
+            // 选中当前状态
+            const currentOption = document.querySelector(`.status-option input[value="${bill.status}"]`);
+            if (currentOption) {
+                currentOption.checked = true;
+                currentOption.closest('.status-option').classList.add('selected');
+            }
+            
+            document.getElementById('confirmStatusBtn').disabled = true;
+            document.getElementById('statusModal').classList.add('show');
+        }
+
+        function selectStatus(status) {
+            selectedNewStatus = status;
+            
+            document.querySelectorAll('.status-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            event.currentTarget.classList.add('selected');
+            event.currentTarget.querySelector('input').checked = true;
+            
+            document.getElementById('confirmStatusBtn').disabled = false;
+        }
+
+        function confirmStatusChange() {
+            if (!selectedNewStatus) return;
+            
+            if (currentEditId === 'batch') {
+                // 批量修改
+                let count = 0;
+                selectedBills.forEach(id => {
+                    const bill = billData.find(b => b.id === id);
+                    if (bill) {
+                        bill.status = selectedNewStatus;
+                        bill.manualStatus = true;
+                        count++;
+                    }
+                });
+                
+                alert(`已成功修改 ${count} 条账单的状态为：${selectedNewStatus}`);
+                selectedBills.clear();
+            } else {
+                // 单个修改
+                const bill = billData.find(b => b.id === currentEditId);
+                if (bill) {
+                    bill.status = selectedNewStatus;
+                    bill.manualStatus = true;
+                    alert(`已将「${bill.collection}」的结算状态修改为：${selectedNewStatus}`);
+                }
+            }
+            
+            renderTable();
+            closeStatusModal();
+        }
+
+        function closeStatusModal() {
+            document.getElementById('statusModal').classList.remove('show');
+            currentEditId = null;
+            selectedNewStatus = null;
+        }
+
+        // 更新批量操作栏
+        function updateBatchBar() {
+            const batchBar = document.getElementById('batchBar');
+            const batchCount = document.getElementById('batchCount');
+            const selectAll = document.getElementById('selectAll');
+            
+            const count = selectedBills.size;
+            batchCount.textContent = count;
+            
+            if (count > 0) {
+                batchBar.classList.remove('hidden');
+            } else {
+                batchBar.classList.add('hidden');
+            }
+            
+            // 更新全选框状态
+            const visibleBills = getVisibleBills();
+            if (visibleBills.length > 0 && visibleBills.every(id => selectedBills.has(id))) {
+                selectAll.checked = true;
+            } else {
+                selectAll.checked = false;
+            }
+        }
+
+        // 获取当前可见的账单ID
+        function getVisibleBills() {
+            const month = document.getElementById('filterMonth').value;
+            const status = document.getElementById('filterStatus').value;
+            const uid = document.getElementById('filterUid').value.trim();
+            const oid = document.getElementById('filterOid').value.trim();
+            const title = document.getElementById('filterTitle').value.trim().toLowerCase();
+            
+            return billData.filter(bill => {
+                if (month && bill.month !== month) return false;
+                if (status && bill.status !== status) return false;
+                if (uid && !bill.uid.includes(uid)) return false;
+                if (oid && !bill.oid.includes(oid)) return false;
+                if (title && !bill.collection.toLowerCase().includes(title)) return false;
+                return true;
+            }).map(bill => bill.id);
+        }
+
+        // 全选/取消全选
+        function toggleSelectAll() {
+            const selectAll = document.getElementById('selectAll');
+            const visibleBills = getVisibleBills();
+            
+            if (selectAll.checked) {
+                visibleBills.forEach(id => selectedBills.add(id));
+            } else {
+                visibleBills.forEach(id => selectedBills.delete(id));
+            }
+            
+            renderTable();
+        }
+
+        // 单个选择
+        function toggleSelect(id) {
+            if (selectedBills.has(id)) {
+                selectedBills.delete(id);
+            } else {
+                selectedBills.add(id);
+            }
+            updateBatchBar();
+        }
+
+        // 清空选择
+        function clearSelection() {
+            selectedBills.clear();
+            renderTable();
+        }
+
+        // 批量修改状态
+        function batchEditStatus() {
+            if (selectedBills.size === 0) {
+                alert('请先选择要修改的账单');
+                return;
+            }
+            
+            currentEditId = 'batch';
+            selectedNewStatus = null;
+            
+            document.getElementById('currentBillName').textContent = `已选择 ${selectedBills.size} 条账单`;
+            document.getElementById('currentBillMonth').textContent = '批量操作';
+            
+            // 重置选中状态
+            document.querySelectorAll('.status-option').forEach(opt => {
+                opt.classList.remove('selected');
+                opt.querySelector('input').checked = false;
+            });
+            
+            document.getElementById('confirmStatusBtn').disabled = true;
+            document.getElementById('statusModal').classList.add('show');
+        }
+
+        function exportData() {
+            alert('账单导出功能开发中...\n\n将导出当前筛选条件下的所有账单数据');
+        }
+
+        // 点击遮罩关闭
+        document.getElementById('detailModal').addEventListener('click', function(e) {
+            if (e.target === this) closeDetail();
+        });
+
+        document.getElementById('statusModal').addEventListener('click', function(e) {
+            if (e.target === this) closeStatusModal();
+        });
+
+        // 初始化
+        renderTable();
+    </script>
+</body>
+</html>

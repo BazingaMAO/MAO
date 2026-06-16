@@ -1,0 +1,74 @@
+# 搜索干预物料模板 - OGV 专题卡（旧版）
+# 接口: GET /x/admin/feed/search/new/ogv/list
+
+type: ogv_topic_card_old
+description: OGV 专题卡（旧版）- 剧集专题聚合展示
+
+# API 端点
+api:
+  list: "https://manager.bilibili.co/x/admin/feed/search/new/ogv/list"
+
+# 请求参数
+list_params:
+  id: ""         # 卡片ID
+  title: ""      # 标题搜索
+  m_uname: ""    # 修改人
+  ps: 20         # 每页数量
+  pn: 1          # 页码
+
+# 颜色选项
+colors:
+  1: "粉色 #D85D84"
+  2: "红色 #BA4B45"
+  3: "橙色"
+  4: "黄色"
+  5: "绿色"
+  6: "青色"
+  7: "蓝色"
+  8: "紫色"
+  9: "棕色"
+  10: "深蓝灰 #363E53"
+  11: "深红 #C03021 / 深蓝 #0e1726"
+
+# 更多链接类型
+pgc_more_types:
+  1: "URL跳转"
+  2: "无跳转"
+
+# 数据结构
+fields:
+  id: "卡片ID"
+  color: "颜色类型"
+  color_value: "颜色值（十六进制）"
+  bg_image: "背景图片"
+  title: "专题标题"
+  pgc_ids: "PGC ID列表（逗号分隔）"
+  pgc_media_id: "PGC Media ID数组"
+  pgc_more_url: "更多链接"
+  pgc_more_type: "更多链接类型"
+  c_uname: "创建人"
+  m_uname: "修改人"
+  ctime: "创建时间"
+  mtime: "修改时间"
+  deleted: "删除状态"
+
+# 请求模板
+request_template:
+  title: ""
+  color: 1
+  color_value: "#D85D84"
+  bg_image: ""
+  pgc_ids: ""
+  pgc_media_id: []
+  pgc_more_url: ""
+  pgc_more_type: 1
+
+# 响应结构
+response:
+  code: 0
+  data:
+    item: []  # 注意：这里是 item 不是 list
+    page:
+      pn: 1
+      ps: 20
+      total: 0

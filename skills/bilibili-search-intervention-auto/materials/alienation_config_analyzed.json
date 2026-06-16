@@ -1,0 +1,96 @@
+{
+  "_截图分析": "倒计时异化卡 + 5个内容模块",
+  "推荐配置": {
+    "title": "春晚异化卡",
+    "type": "alienation",
+    "cover_type": 3,
+    "cover_pic_url": "http://i0.hdslb.com/bfs/archive/xxx.jpg",
+    "theme_color": "#9C0D06",
+    "jump": {
+      "jump_url": "",
+      "is_jump": 0
+    },
+    "extra_info": {
+      "is_show_title": false,
+      "is_avoidance": true,
+      "publish_status": 1,
+      "content": [
+        {
+          "child_type": 20,
+          "child_value": "直播间ID",
+          "child_title_style": 0,
+          "child_game_style": 0,
+          "child_hang_style": 0,
+          "publish_status": 1,
+          "is_fold": false
+        },
+        {
+          "child_type": 16,
+          "child_value": "活动ID",
+          "child_title_style": 2,
+          "child_game_style": 1,
+          "child_hang_style": 0,
+          "publish_status": 1,
+          "is_fold": false
+        },
+        {
+          "child_type": 29,
+          "child_value": "合集ID",
+          "child_title_style": 0,
+          "child_game_style": 1,
+          "child_hang_style": 0,
+          "publish_status": 1,
+          "is_fold": false
+        },
+        {
+          "child_type": 14,
+          "child_value": "视频ID",
+          "child_title_style": 0,
+          "child_game_style": 1,
+          "child_hang_style": 1,
+          "publish_status": 1,
+          "is_fold": false
+        },
+        {
+          "child_type": 33,
+          "child_value": "话题ID",
+          "child_title_style": 0,
+          "child_game_style": 1,
+          "child_hang_style": 0,
+          "publish_status": 1,
+          "is_fold": false
+        }
+      ]
+    },
+    "cover": {
+      "cover_type": 3,
+      "cover_pic_url": "http://i0.hdslb.com/bfs/archive/xxx.jpg",
+      "theme_color": "#9C0D06",
+      "countdown_time": 1771243200,
+      "countdown_pic_url": "http://i0.hdslb.com/bfs/archive/xxx.jpg",
+      "countdown_num_pic_url": "http://i0.hdslb.com/bfs/archive/xxx.png",
+      "countdown_num_color": "#CF070A",
+      "countdown_time_color": "#FFFFFF",
+      "button_type": 3,
+      "reserve_type": 2,
+      "reserve_value": "直播间ID",
+      "button_pic_url": "http://i0.hdslb.com/bfs/archive/xxx.png",
+      "reserve_button_pic_url": "http://i0.hdslb.com/bfs/archive/xxx.png",
+      "fold_mode": 1,
+      "fold_count": 0
+    }
+  },
+  "搜索干预投放配置": {
+    "card_type": 17,
+    "title": "春晚异化卡",
+    "queries": [
+      "春晚",
+      "央视春晚",
+      "2026春晚"
+    ],
+    "position": -2,
+    "platform": 1,
+    "start_time": "2026-01-27 00:00:00",
+    "end_time": "2026-02-17 23:59:59"
+  }
+}

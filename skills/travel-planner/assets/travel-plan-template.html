@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{目的地}} 旅行计划</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-light: #dbeafe;
+    --text: #1f2937;
+    --text-light: #6b7280;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #e5e7eb;
+    --accent: #f59e0b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 20px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%);
+    color: white;
+    padding: 40px 30px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+  }
+  .header .subtitle {
+    opacity: 0.9;
+    font-size: 1rem;
+  }
+  .info-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .info-card {
+    background: var(--card);
+    padding: 16px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .info-card .label {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .info-card .value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .day-section {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .day-badge {
+    background: var(--primary);
+    color: white;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .day-title {
+    flex: 1;
+  }
+  .day-title h2 {
+    font-size: 1.25rem;
+    margin-bottom: 4px;
+  }
+  .day-title .theme {
+    color: var(--text-light);
+    font-size: 0.9rem;
+  }
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+  .activity {
+    position: relative;
+    padding: 16px 0;
+    padding-left: 20px;
+  }
+  .activity::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 20px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 2px solid var(--card);
+  }
+  .activity-time {
+    font-size: 0.85rem;
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .activity-type {
+    display: inline-block;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--primary-light);
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .activity-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .activity-desc {
+    color: var(--text-light);
+    font-size: 0.9rem;
+  }
+  .activity-notes {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: #fef3c7;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: #92400e;
+  }
+  .tips-section {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .tips-section h3 {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tips-section ul {
+    list-style: none;
+  }
+  .tips-section li {
+    padding: 6px 0;
+    padding-left: 20px;
+    position: relative;
+  }
+  .tips-section li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: bold;
+  }
+  .budget-section {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .budget-section h3 {
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+  }
+  .budget-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .budget-table th,
+  .budget-table td {
+    text-align: left;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .budget-table th {
+    color: var(--text-light);
+    font-weight: 500;
+    font-size: 0.9rem;
+  }
+  .budget-table .total {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--primary);
+  }
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.5rem; }
+    .day-header { flex-direction: column; align-items: flex-start; }
+    .info-cards { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 头部 -->
+  <div class="header">
+    <h1>{{目的地}} 旅行计划</h1>
+    <div class="subtitle">{{开始日期}} - {{结束日期}} · {{天数}}天 · {{人数}}人</div>
+  </div>
+
+  <!-- 信息卡片 -->
+  <div class="info-cards">
+    <div class="info-card">
+      <div class="label">旅行类型</div>
+      <div class="value">{{旅行类型}}</div>
+    </div>
+    <div class="info-card">
+      <div class="label">节奏</div>
+      <div class="value">{{节奏}}</div>
+    </div>
+    <div class="info-card">
+      <div class="label">交通</div>
+      <div class="value">{{交通方式}}</div>
+    </div>
+    <div class="info-card">
+      <div class="label">住宿</div>
+      <div class="value">{{住宿偏好}}</div>
+    </div>
+  </div>
+
+  <!-- 每日行程 -->
+  <!-- DAY_SECTION_START -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge">{{第几天}}</div>
+      <div class="day-title">
+        <h2>{{日期}}</h2>
+        <div class="theme">{{主题}}</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <!-- ACTIVITY_START -->
+      <div class="activity">
+        <div class="activity-time">{{时间}}</div>
+        <span class="activity-type">{{类型}}</span>
+        <div class="activity-name">{{名称}}</div>
+        <div class="activity-desc">{{描述}}</div>
+        {{备注}}
+      </div>
+      <!-- ACTIVITY_END -->
+    </div>
+  </div>
+  <!-- DAY_SECTION_END -->
+
+  <!-- 实用贴士 -->
+  <div class="tips-section">
+    <h3>💡 实用贴士</h3>
+    <ul>
+      <!-- TIP_START -->
+      <li>{{贴士内容}}</li>
+      <!-- TIP_END -->
+    </ul>
+  </div>
+
+  <!-- 预算 -->
+  <div class="budget-section">
+    <h3>💰 预算参考</h3>
+    <table class="budget-table">
+      <tr><th>项目</th><th>预估</th></tr>
+      <!-- BUDGET_START -->
+      <tr><td>{{项目}}</td><td>{{金额}}</td></tr>
+      <!-- BUDGET_END -->
+      <tr class="total"><td>合计</td><td>{{总金额}}</td></tr>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>

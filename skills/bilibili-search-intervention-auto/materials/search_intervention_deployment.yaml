@@ -1,0 +1,98 @@
+# 搜索干预投放管理接口
+# 列表: GET /x/admin/manager/search/spread/list
+# 创建: POST /x/admin/manager/search/spread/app/add
+
+type: search_intervention_deployment
+description: APP&WEB搜索干预投放管理
+
+# API 端点
+api:
+  list: "https://manager.bilibili.co/x/admin/manager/search/spread/list"
+  create: "https://manager.bilibili.co/x/admin/manager/search/spread/app/add"
+  # update: "https://manager.bilibili.co/x/admin/manager/search/spread/update"
+
+# 请求参数
+list_params:
+  plan_id: 0           # 计划ID
+  article_id: ""       # 文章/卡片ID
+  keyword: ""          # 关键词搜索
+  start_time: ""       # 开始时间
+  end_time: ""         # 结束时间
+  operator_name: ""    # 操作人
+  page: 1              # 页码
+  pagesize: 30         # 每页数量
+  check: ""            # 审核状态
+  card_type: 0         # 卡片类型筛选
+  deliver_status: ""   # 投放状态
+  platform: 1          # 平台: 1=APP, 2=WEB
+  search_group: "main_search"  # 搜索分组
+  group_id: ""         # 业务组ID
+
+# 平台类型
+platforms:
+  1: "APP"
+  2: "WEB"
+
+# 搜索分组
+search_groups:
+  main_search: "主搜索"
+  # 其他分组待补充
+
+# 卡片类型
+card_types:
+  1: "默认"
+  4: "OGV/剧集"        # 从示例看
+  6: "导航卡"          # 从示例看，最常见
+  17: "特殊小卡"        # 从示例看
+  # 其他类型待补充
+
+# 投放状态
+deliver_status:
+  0: "待投放"
+  1: "投放中"
+  2: "已结束"
+  3: "已暂停"
+
+# 审核状态
+check_status:
+  1: "待审核"
+  2: "审核中"
+  4: "部分通过"
+  5: "已通过"
+  # 其他状态待补充
+
+# 位置
+positions:
+  -2: "顶Bar"
+  -1: "其他"
+  1: "rk1"
+  3: "rk3"
+  4: "rk4"
+
+# 数据结构
+fields:
+  spread_id: "投放ID"
+  card_type: "卡片类型"
+  start_time: "开始时间"
+  end_time: "结束时间"
+  operator_name: "操作人"
+  article_id: "文章/卡片ID"
+  card_id: "卡片ID"
+  title: "标题"
+  queries: "搜索词列表"
+  platform: "平台"
+  position: "位置"
+  deliver_status: "投放状态"
+  check: "审核状态"
+  group_name: "业务组"
+  apply_reason: "申请原因"
+
+# 响应结构
+response:
+  code: 0
+  data:
+    data: []       # 注意：这里是 data 不是 list/items
+    page:
+      page: 1
+      pagesize: 30
+      total: 0

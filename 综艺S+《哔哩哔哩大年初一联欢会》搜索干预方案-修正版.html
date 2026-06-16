@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>综艺S+《哔哩哔哩大年初一联欢会》搜索干预方案</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #00a1d6;
+            padding-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+        .project-info {
+            background: #f0f7ff;
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            border-left: 4px solid #00a1d6;
+        }
+        .project-info h3 {
+            font-size: 14px;
+            color: #00a1d6;
+            margin-bottom: 10px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px 30px;
+        }
+        .info-item {
+            font-size: 12px;
+        }
+        .info-item strong {
+            color: #333;
+        }
+        .target-box {
+            display: flex;
+            gap: 30px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #ccc;
+        }
+        .target-item {
+            font-size: 12px;
+        }
+        .target-item .num {
+            font-size: 18px;
+            font-weight: 600;
+            color: #00a1d6;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 12px;
+        }
+        th {
+            background: #00a1d6;
+            color: #fff;
+            padding: 12px 8px;
+            text-align: left;
+            font-weight: 600;
+            border: 1px solid #0096c9;
+        }
+        th .phase-time {
+            font-size: 11px;
+            font-weight: normal;
+            opacity: 0.95;
+            display: block;
+            margin-top: 4px;
+            color: #e0f7ff;
+        }
+        td {
+            padding: 10px 8px;
+            border: 1px solid #e0e0e0;
+            vertical-align: top;
+        }
+        tr:nth-child(even) {
+            background: #fafafa;
+        }
+        tr:hover {
+            background: #f0f7ff;
+        }
+        .word-type {
+            font-weight: 600;
+            color: #00a1d6;
+            white-space: nowrap;
+        }
+        .query-cell {
+            max-width: 300px;
+            word-wrap: break-word;
+        }
+        .query-item {
+            display: inline-block;
+            background: #f0f7ff;
+            padding: 2px 6px;
+            margin: 2px;
+            border-radius: 3px;
+            font-size: 11px;
+            color: #0066cc;
+            border: 1px solid #d0e8ff;
+        }
+        .phase-cell {
+            min-width: 200px;
+        }
+        .config-item {
+            margin: 4px 0;
+            padding: 5px 8px;
+            background: #f8f9fa;
+            border-radius: 3px;
+            font-size: 11px;
+            border-left: 2px solid #ddd;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 1px 4px;
+            border-radius: 2px;
+            font-weight: 500;
+        }
+        .merged-notice {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 11px;
+            margin-bottom: 6px;
+            display: inline-block;
+            border: 1px solid #c8e6c9;
+        }
+        .note {
+            color: #666;
+            font-size: 11px;
+        }
+        .section-title {
+            background: #f5f5f5;
+            padding: 10px 15px;
+            margin: 25px 0 12px 0;
+            font-weight: 600;
+            color: #333;
+            border-left: 4px solid #00a1d6;
+            font-size: 14px;
+        }
+        .legend {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+        .legend h3 {
+            font-size: 14px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .legend-item {
+            margin: 6px 0;
+        }
+        .time-badge {
+            background: #00a1d6;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>综艺S+《哔哩哔哩大年初一联欢会》搜索干预方案</h1>
+        <p class="subtitle">分阶段配置总表 | 项目级别：S+ | 更新时间：2026年3月</p>
+
+        <div class="project-info">
+            <h3>📋 项目基础信息</h3>
+            <div class="info-grid">
+                <div class="info-item"><strong>项目全称：</strong>《哔哩哔哩大年初一联欢会》（笑晚）</div>
+                <div class="info-item"><strong>项目简称：</strong>笑晚、哔哩哔哩晚会、B站晚会</div>
+                <div class="info-item"><strong>项目类型：</strong>S+级综艺晚会</div>
+                <div class="info-item"><strong>资源等级：</strong>S+</div>
+                <div class="info-item"><strong>直播时间：</strong>2月17日 18:30-22:30</div>
+                <div class="info-item"><strong>宣发启动：</strong>1月27日</div>
+            </div>
+            <div class="target-box">
+                <div class="target-item">主动预约量<div class="num">300万</div></div>
+                <div class="target-item">VV目标<div class="num">5000万</div></div>
+                <div class="target-item">PCU目标<div class="num">100万</div></div>
+            </div>
+        </div>
+
+        <div class="section-title">2.1 分阶段配置总表</div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 80px;">词包类型</th>
+                    <th style="width: 300px;">词包Query</th>
+                    <th class="phase-cell">
+                        预热期
+                        <span class="phase-time">1月27日10:00 ~ 2月17日18:29:59</span>
+                    </th>
+                    <th class="phase-cell">
+                        直播期
+                        <span class="phase-time">2月17日18:30 ~ 2月17日22:30</span>
+                    </th>
+                    <th class="phase-cell">
+                        点播期
+                        <span class="phase-time">2月17日22:30:01 ~ 3月17日23:59</span>
+                    </th>
+                    <th style="width: 100px;">备注</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 项目词 - 合并所有相关query -->
+                <tr>
+                    <td class="word-type">项目词</td>
+                    <td class="query-cell">
+                        <div class="merged-notice">【晚会相关】+【笑晚简称】+【2.19新增】合并</div>
+                        <div style="margin-top: 8px;">
+                            <span class="query-item">哔哩哔哩大年初一联欢会</span>
+                            <span class="query-item">大年初一联欢会</span>
+                            <span class="query-item">笑晚</span>
+                            <span class="query-item">2026笑晚</span>
+                            <span class="query-item">笑晚2026</span>
+                            <span class="query-item">2026哔哩哔哩晚会</span>
+                            <span class="query-item">哔哩哔哩晚会</span>
+                            <span class="query-item">B站晚会</span>
+                            <span class="query-item">2026B站晚会</span>
+                            <span class="query-item">bilibili晚会</span>
+                            <span class="query-item">2026bilibili晚会</span>
+                            <span class="query-item">哔哩哔哩2026晚会</span>
+                            <span class="query-item">B站2026晚会</span>
+                        </div>
+                    </td>
+                    <td class="phase-cell">
+                        <div class="config-item"><span class="time-badge">APP</span>1位：倒计时占高氛围图（物料ID：xxx）</div>
+                        <div class="config-item">①：导航卡-专题页/征稿活动/预约抽奖（tab×3）</div>
+                        <div class="config-item">②：inline-ogv+ugc-不定时更新</div>
+                        <div class="config-item">③：up主卡-官方账号</div>
+                        <div class="config-item">④：播单-重点约稿</div>
+                        <div class="config-item"><span class="highlight">运营底纹</span></div>
+                        <hr style="margin: 8px 0; border: none; border-top: 1px dashed #ddd;">
+                        <div class="config-item"><span class="time-badge">Web</span>1位：特殊小卡-活动预约专题页</div>
+                        <div class="config-item">1位：PGC卡（物料ID：xxx）</div>
+                        <div class="config-item">1位：up主卡-官方账号</div>
+                        <hr style="margin: 8px 0; border: none; border-top: 1px dashed #ddd;">
+                        <div class="config-item"><span class="time-badge">鸿蒙</span>1位：特殊小卡-预热专题（物料ID：xxx）</div>
+                        <div class="config-item">2位：视频卡-不定时更新</div>
+                        <div class="config-item">3位：UP主卡-官方账号</div>
+                    </td>
+                    <td class="phase-cell">
+                        <div class="config-item"><span class="time-badge">APP</span>1位：占高氛围图（物料ID：xxx）</div>
+                        <div class="config-item">①：导航卡-专题页/征稿活动/舞台纯享/节目单（tab×4）</div>
+                        <div class="config-item">②：<span class="highlight">直播inline</span></div>
+                        <div class="config-item">③：up主卡-官方账号</div>
+                        <div class="config-item"><span class="highlight">运营底纹</span></div>
+                        <hr style="margin: 8px 0; border: none; border-top: 1px dashed #ddd;">
+                        <div class="config-item"><span class="time-badge">Web</span>1位：特殊小卡-直播间（物料ID：xxx）</div>
+                        <div class="config-item">1位：PGC卡（物料ID：xxx）</div>
+                        <div class="config-item">1位：up主卡-官方账号</div>
+                        <hr style="margin: 8px 0; border: none; border-top: 1px dashed #ddd;">
+                        <div class="config-item"><span class="time-badge">鸿蒙</span>1位：直播小卡（物料ID：xxx）</div>
+                        <div class="config-item">2位：UP主卡-官方账号</div>
+                    </td>
+                    <td class="phase-cell">
+                        <div class="config-item"><span class="time-badge">APP</span>1位：氛围图 t+7 后顶bar（物料ID：xxx）</div>
+                        <div class="config-item">①：导航卡-专题页/征稿/舞台直拍/约稿合集（tab×4）</div>
+                        <div class="config-item">②：inline-ogv-正片</div>
+                        <div class="config-item">③：合集卡-单品</div>
+                        <div class="config-item">④：up主卡-官方账号（折叠，T+7）</div>
+                        <div class="config-item"><span class="highlight">运营底纹</span></div>
+                        <hr style="margin: 8px 0; border: none; border-top: 1px dashed #ddd;">
+                        <div class="config-item"><span class="time-badge">Web</span>1位：PGC卡</div>
+                        <div class="config-item">1位：up主卡-官方账号</div>
+                        <hr style="margin: 8px 0; border: none; border-top: 1px dashed #ddd;">
+                        <div class="config-item"><span class="time-badge">鸿蒙</span>1位：PGC卡-剧集页</div>
+                    </td>
+                    <td class="note">
+                        主项目词<br>
+                        全年持续<br>
+                        T+30
+                    </td>
+                </tr>
+
+                <!-- 泛词 -->
+                <tr>
+                    <td class="word-type">泛词</td>
+                    <td class="query-cell">
+                        <span class="query-item">春节晚会</span>
+                        <span class="query-item">春晚</span>
+                        <span class="query-item">2026春晚</span>
+                        <span class="query-item">2026春节晚会</span>
+                        <span class="query-item">大年初一</span>
+                        <span class="query-item">新年晚会</span>
+                        <span class="query-item">新春晚会</span>
+                    </td>
+                    <td class="phase-cell">
+                        <div class="config-item"><span class="time-badge">APP</span>1位：搜索大卡</div>
+                        <div class="config-item"><span class="time-badge">Web</span>1位：PGC卡</div>
+                        <div class="config-item"><span class="time-badge">鸿蒙</span>1位：PGC卡</div>
+                    </td>
+                    <td class="phase-cell">
+                        <div class="config-item"><span class="time-badge">APP</span>1位：搜索大卡+直播入口</div>
+                        <div class="config-item"><span class="time-badge">Web</span>1位：直播小卡</div>
+                        <div class="config-item"><span class="time-badge">鸿蒙</span>1位：直播小卡</div>
+                    </td>
+                    <td class="phase-cell">
+                        <div class="config-item"><span class="time-badge">APP</span>1位：搜索大卡</div>
+                        <div class="config-item"><span class="time-badge">Web</span>1位：PGC卡</div>
+                        <div class="config-item"><span class="time-badge">鸿蒙</span>1位：PGC卡</div>
+                    </td>
+                    <td class="note">行业大词<br>直播后T+7</td>
+                </tr>
+
+                <!-- 嘉宾词 -->
+                <tr>
+                    <td class="word-type">嘉宾词</td>
+                    <td class="query-cell">
+                        <div class="merged-notice">2.19新增 核心艺人</div>
+                        <div style="margin-top: 8px;">
+                            <span class="query-item">[嘉宾A姓名]</span>
+                            <span class="query-item">[嘉宾B姓名]</span>
+                            <span class="query-item">[嘉宾C姓名]</span>
+                            <span class="query-item">[嘉宾D姓名]</span>
+                            <span class="query-item">[嘉宾E姓名]</span>
+                        </div>
+                    </td>
+                    <td class="phase-cell">
+                        <div class="config-item"><span class="time-badge">APP</span>3位：搜索大卡</div>
+                        <div class="config-item">4位：PGC卡-剧集页</div>
+                        <div class="config-item"><span class="time-badge">Web</span>1位：PGC卡-剧集页</div>
+                        <div class="config-item"><span class="time-badge">鸿蒙</span>1位：PGC卡</div>
+                    </td>
+                    <td class="phase-cell">
+                        <div class="config-item"><span class="time-badge">APP</span>2位：搜索大卡+直播入口</div>
+                        <div class="config-item"><span class="time-badge">Web</span>1位：直播小卡</div>
+                        <div class="config-item"><span class="time-badge">鸿蒙</span>1位：直播小卡</div>
+                    </td>
+                    <td class="phase-cell">
+                        <div class="config-item"><span class="time-badge">APP</span>3位：搜索大卡+嘉宾直拍</div>
+                        <div class="config-item">4位：PGC卡-2025剧集页</div>
+                        <div class="config-item"><span class="time-badge">Web</span>1位：PGC卡-剧集页</div>
+                        <div class="config-item">2位：视频-单人cut（T+7）</div>
+                        <div class="config-item"><span class="time-badge">鸿蒙</span>1位：PGC卡</div>
+                    </td>
+                    <td class="note">2.19新增<br>核心艺人<br>需补充名单</td>
+                </tr>
+
+                <!-- 嘉宾组合/CP词 -->
+                <tr>
+                    <td class="word-type">嘉宾组合词<br>（CP向）</td>
+                    <td class="query-cell">
+                        <div class="merged-notice">2.19新增 CP向</div>
+                        <div style="margin-top: 8px;">
+                            <span class="query-item">[嘉宾A+嘉宾B]</span>
+                            <span class="query-item">[嘉宾C+嘉宾D]</span>
+                        </div>
+                    </td>
+                    <td class="phase-cell">
+                        <div class="config-item"><span class="time-badge">APP</span>3位：搜索大卡</div>
+                    </td>
+                    <td class="phase-cell">
+                        <div class="config-item"><span class="time-badge">APP</span>2位：搜索大卡+直播入口</div>
+                    </td>
+                    <td class="phase-cell">
+                        <div class="config-item"><span class="time-badge">APP</span>3位：搜索大卡+合作舞台</div>
+                    </td>
+                    <td class="note">2.19新增<br>CP向</td>
+                </tr>
+
+                <!-- 节目词 -->
+                <tr>
+                    <td class="word-type">节目词</td>
+                    <td class="query-cell">
+                        <div class="merged-notice">2.19新增 节目向</div>
+                        <div style="margin-top: 8px;">
+                            <span class="query-item">[节目1名称]</span>
+                            <span class="query-item">[节目2名称]</span>
+                            <span class="query-item">[节目3名称]</span>
+                            <span class="query-item">笑晚 节目类型</span>
+                            <span class="query-item">大年初一联欢会 节目类型</span>
+                        </div>
+                    </td>
+                    <td class="phase-cell">
+                        <div class="config-item">-</div>
+                    </td>
+                    <td class="phase-cell">
+                        <div class="config-item"><span class="time-badge">APP</span>1位：搜索大卡+直播入口</div>
+                    </td>
+                    <td class="phase-cell">
+                        <div class="config-item"><span class="time-badge">APP</span>1位：搜索大卡+纯享版</div>
+                        <div class="config-item">③：合集卡-单品</div>
+                    </td>
+                    <td class="note">2.19新增<br>节目向</td>
+                </tr>
+
+                <!-- IP词 -->
+                <tr>
+                    <td class="word-type">IP词</td>
+                    <td class="query-cell">
+                        <div class="merged-notice">2.19新增 IP联动</div>
+                        <div style="margin-top: 8px;">
+                            <span class="query-item">[IP1名称]</span>
+                            <span class="query-item">[IP2名称]</span>
+                            <span class="query-item">[IP3名称]</span>
+                            <span class="query-item">[IP]+笑晚</span>
+                            <span class="query-item">[IP]+大年初一联欢会</span>
+                        </div>
+                    </td>
+                    <td class="phase-cell">
+                        <div class="config-item"><span class="time-badge">APP</span>1位：搜索大卡</div>
+                    </td>
+                    <td class="phase-cell">
+                        <div class="config-item"><span class="time-badge">APP</span>1位：搜索大卡+直播入口</div>
+                    </td>
+                    <td class="phase-cell">
+                        <div class="config-item"><span class="time-badge">APP</span>1位：搜索大卡</div>
+                    </td>
+                    <td class="note">2.19新增<br>IP联动</td>
+                </tr>
+
+                <!-- 品牌词 -->
+                <tr>
+                    <td class="word-type">品牌词</td>
+                    <td class="query-cell">
+                        <span class="query-item">[赞助商1]</span>
+                        <span class="query-item">[赞助商2]</span>
+                        <span class="query-item">[赞助商]+笑晚</span>
+                        <span class="query-item">[赞助商]+大年初一联欢会</span>
+                    </td>
+                    <td class="phase-cell">
+                        <div class="config-item">运营底纹</div>
+                    </td>
+                    <td class="phase-cell">
+                        <div class="config-item">运营底纹</div>
+                    </td>
+                    <td class="phase-cell">
+                        <div class="config-item">-</div>
+                    </td>
+                    <td class="note">商业合作</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section-title">五、Query词包清单（可直接配置）</div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 140px;">词包类型</th>
+                    <th>Query清单（分号分隔，可直接复制）</th>
+                    <th style="width: 100px;">干预周期</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="word-type">项目词</td>
+                    <td style="font-family: monospace; font-size: 11px; word-break: break-all;">
+                        哔哩哔哩大年初一联欢会; 大年初一联欢会; 笑晚; 2026笑晚; 笑晚2026; 2026哔哩哔哩晚会; 哔哩哔哩晚会; B站晚会; 2026B站晚会; bilibili晚会; 2026bilibili晚会; 哔哩哔哩2026晚会; B站2026晚会; 哔哩哔哩 2026 晚会; 2026 哔哩哔哩晚会; 笑晚 2026; 2026 笑晚; 哔哩哔哩春节晚会; 2026春节晚会; B站春节晚会; 2026 B站晚会;
+                    </td>
+                    <td>T+30</td>
+                </tr>
+                <tr>
+                    <td class="word-type">泛词</td>
+                    <td style="font-family: monospace; font-size: 11px; word-break: break-all;">
+                        春节晚会; 春晚; 2026春晚; 2026春节晚会; 大年初一; 新年晚会; 新春晚会; 春节联欢晚会; 2026春节联欢晚会; bilibili春晚; B站春晚; 哔哩哔哩春晚; 春节; 2026春节;
+                    </td>
+                    <td>直播后T+7</td>
+                </tr>
+                <tr>
+                    <td class="word-type">嘉宾词</td>
+                    <td style="font-family: monospace; font-size: 11px; word-break: break-all; color: #999;">
+                        [嘉宾A姓名]; [嘉宾A姓名] 笑晚; 笑晚 [嘉宾A姓名]; 2026笑晚 [嘉宾A姓名]; [嘉宾A姓名] 2026笑晚; [嘉宾A姓名] 大年初一联欢会; 大年初一联欢会 [嘉宾A姓名]; [嘉宾A姓名] 哔哩哔哩晚会; 哔哩哔哩晚会 [嘉宾A姓名];<br><br>
+                        <span style="color: #666;">（需根据实际参演嘉宾名单补充全部嘉宾及其变体）</span>
+                    </td>
+                    <td>直播后T+7</td>
+                </tr>
+                <tr>
+                    <td class="word-type">嘉宾组合词</td>
+                    <td style="font-family: monospace; font-size: 11px; word-break: break-all; color: #999;">
+                        [嘉宾A+嘉宾B]; [嘉宾A] [嘉宾B] 笑晚; [嘉宾A] [嘉宾B] 大年初一联欢会; 笑晚 [嘉宾A] [嘉宾B];<br><br>
+                        <span style="color: #666;">（需根据实际嘉宾组合/CP补充）</span>
+                    </td>
+                    <td>直播后T+7</td>
+                </tr>
+                <tr>
+                    <td class="word-type">节目词</td>
+                    <td style="font-family: monospace; font-size: 11px; word-break: break-all; color: #999;">
+                        2026笑晚 [节目1]; [节目1] 2026笑晚; 2026笑晚 [节目2]; 笑晚 [节目1]; 大年初一联欢会 [节目1]; 哔哩哔哩大年初一联欢会 [节目1]; 笑晚 歌曲; 笑晚 舞蹈; 笑晚 小品; 笑晚 相声; 大年初一联欢会 歌曲; 大年初一联欢会 舞蹈;<br><br>
+                        <span style="color: #666;">（需根据实际节目单补充具体节目名称）</span>
+                    </td>
+                    <td>直播后T+7</td>
+                </tr>
+                <tr>
+                    <td class="word-type">IP词</td>
+                    <td style="font-family: monospace; font-size: 11px; word-break: break-all; color: #999;">
+                        [IP1名称]; [IP1名称] 笑晚; 笑晚 [IP1名称]; [IP1名称] 大年初一联欢会; [IP2名称]; [IP2名称] 笑晚; [IP3名称]; [IP3名称] 笑晚;<br><br>
+                        <span style="color: #666;">（需根据实际联动IP补充）</span>
+                    </td>
+                    <td>直播后T+7</td>
+                </tr>
+                <tr>
+                    <td class="word-type">品牌词</td>
+                    <td style="font-family: monospace; font-size: 11px; word-break: break-all; color: #999;">
+                        [赞助商1]; [赞助商1] 笑晚; 笑晚 [赞助商1]; [赞助商1] 大年初一联欢会; [赞助商2]; [赞助商2] 笑晚;<br><br>
+                        <span style="color: #666;">（需根据实际商业合作补充）</span>
+                    </td>
+                    <td>预热+直播期</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="legend">
+            <h3>📌 方案说明</h3>
+            <div class="legend-item"><strong>1. 项目信息：</strong>《哔哩哔哩大年初一联欢会》（简称：笑晚），S+级综艺晚会，2月17日晚直播，18日转点播，1月27日启动宣发</div>
+            <div class="legend-item"><strong>2. 时间周期：</strong>预热期（1月27日10:00~2月17日18:29:59）、直播期（2月17日18:30-22:30）、点播期（2月17日22:30:01-3月17日23:59）</div>
+            <div class="legend-item"><strong>3. Query合并：</strong>原【晚会相关】【笑晚简称】【2.19新增】等分类的query已全部合并至【项目词】对应的词包Query单元格</div>
+            <div class="legend-item"><strong>4. 干预周期：</strong>项目词T+30；其他词直播后T+7</div>
+            <div class="legend-item"><strong>5. 待补充：</strong>[嘉宾姓名]、[节目名称]、[IP名称]、[赞助商]等需根据实际信息填写</div>
+        </div>
+
+    </div>
+</body>
+</html>

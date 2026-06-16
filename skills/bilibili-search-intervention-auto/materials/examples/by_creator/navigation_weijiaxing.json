@@ -1,0 +1,777 @@
+{
+  "creator": "weijiaxing",
+  "material_type": "navigation",
+  "fetch_time": "2026-03-16T17:12:18.841935",
+  "count": 15,
+  "items": [
+    {
+      "card_id": 186577,
+      "type": 3,
+      "title": "时团生日-宋亚轩",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/3bb1f571995106d13996f541173a614247b932d0.png",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/3bb1f571995106d13996f541173a614247b932d0.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1772175944,
+      "mtime": 1772175944,
+      "c_uname": "weijiaxing",
+      "m_uname": "weijiaxing",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "成为大会员",
+            "re_type": 1,
+            "re_value": "https://m.bilibili.com/doria/v2/cashier-nav.html?appSubId=room-1894646334&appId=218&source_from=room-1894646334&from_spmid=room-1894646334&wbType=common",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "征稿活动",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/wCFEQxumcAkxQJqN.html",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 185940,
+      "type": 3,
+      "title": "跨晚承接笑晚热度",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/9c0ebe3e9f12f7984e62952d550be11424c3a9d7.jpg",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/9c0ebe3e9f12f7984e62952d550be11424c3a9d7.jpg",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1771492462,
+      "mtime": 1771492462,
+      "c_uname": "weijiaxing",
+      "m_uname": "weijiaxing",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "B站跨晚",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ss116324",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "B站春晚",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ep2801753",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "总台春晚",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ss136738",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "拜年纪",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/festival/bnj2026?bvid=BV1uEzEBhETZ",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 185897,
+      "type": 3,
+      "title": "时团生日-丁程鑫",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/607a7987c6dd300e23207d92d8cbea192f3aa611.jpg",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/607a7987c6dd300e23207d92d8cbea192f3aa611.jpg",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1771471188,
+      "mtime": 1771471876,
+      "c_uname": "weijiaxing",
+      "m_uname": "weijiaxing",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "成为大会员",
+            "re_type": 1,
+            "re_value": "https://m.bilibili.com/doria/v2/cashier-nav.html?appSubId=room-1894646334&appId=218&source_from=room-1894646334&from_spmid=room-1894646334&wbType=common",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "征稿活动",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/hgcJScJP4tk1QPQv.html",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 183324,
+      "type": 3,
+      "title": "春晚泛词干预",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/9c0ebe3e9f12f7984e62952d550be11424c3a9d7.jpg",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/9c0ebe3e9f12f7984e62952d550be11424c3a9d7.jpg",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1769430484,
+      "mtime": 1771492516,
+      "c_uname": "weijiaxing",
+      "m_uname": "weijiaxing",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "B站春晚",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ep2801753",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "总台春晚",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ss136738",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "拜年纪",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/festival/bnj2026?bvid=BV1uEzEBhETZ",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 183058,
+      "type": 3,
+      "title": "2026大年初一联欢",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/9c0ebe3e9f12f7984e62952d550be11424c3a9d7.jpg",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/9c0ebe3e9f12f7984e62952d550be11424c3a9d7.jpg",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1769236217,
+      "mtime": 1770979451,
+      "c_uname": "weijiaxing",
+      "m_uname": "weijiaxing",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "嘉宾阵容",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/Ciaayr59UueXX9NP.html?auto_media_playback=1#i3MYxrdiJi",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": " 节目单",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/gogWYZWDWb7xBFd5.html",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "节目详情",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ep2801755",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 178589,
+      "type": 3,
+      "title": "2025B站跨年晚会",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/5f7f81ae4c3a0f9780f20b6dbc4767806ae8fb15.jpg",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/5f7f81ae4c3a0f9780f20b6dbc4767806ae8fb15.jpg",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1765776623,
+      "mtime": 1767857081,
+      "c_uname": "weijiaxing",
+      "m_uname": "wumengjiao",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "单品合集",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/video/BV1JWiABcEiQ",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "UP主探班",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/video/BV1tBvsBTEdc",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "精彩直拍",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ep2649068",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "征稿活动",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/aRrPoQdlmNgrFmhq.html",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 178010,
+      "type": 3,
+      "title": "马嘉祺生日1212",
+      "desc": "",
+      "cover": {
+        "cover_type": 5,
+        "sun_pic": "",
+        "night_pic": "",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1765347225,
+      "mtime": 1765548104,
+      "c_uname": "weijiaxing",
+      "m_uname": "weijiaxing",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "直播回顾",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ep2485402",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/94164ff9b0e17f0e13b297243159d21eb3de2e9a.png"
+          },
+          {
+            "title": "二创活动",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/2sq7ZKgkukf0AdQN.html",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/2d5623cf3f36b7e89a45114dbe6469765b6840c6.png"
+          },
+          {
+            "title": "ID视频",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/video/BV14J2DBvENu",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/891811461b85a3e05f65b66d770d9b1ac186d1a2.png"
+          },
+          {
+            "title": "官方账号",
+            "re_type": 1,
+            "re_value": "https://space.bilibili.com/3546630773016865",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/c7859c6c5d215884d325042b666f85489d0d8d5c.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 163153,
+      "type": 3,
+      "title": "刘耀文生日0923",
+      "desc": "",
+      "cover": {
+        "cover_type": 5,
+        "sun_pic": "",
+        "night_pic": "",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1755162403,
+      "mtime": 1758513696,
+      "c_uname": "weijiaxing",
+      "m_uname": "weijiaxing",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "直播预约",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/activity-zglXDpyvnR.html",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/ef1f56740913909973917304e9178ea2ebd390de.png"
+          },
+          {
+            "title": "二创活动",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/activity-zglXDpyvnR.html",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/35050f0b34daec7e2424837c9f4ebc93186444a5.png"
+          },
+          {
+            "title": "ID视频",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/video/BV1Z8WVzkEbW",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/40940b3397c01ec5cb66d9a5ba50d4d282fe60f9.png"
+          },
+          {
+            "title": "官号账号",
+            "re_type": 1,
+            "re_value": "https://space.bilibili.com/3546630773016865",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/f2b266c719d24f65ac268cfd30aff25149f42c55.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 160340,
+      "type": 3,
+      "title": "陈奕迅巡演全记录官宣",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/fc7743cec4cabd0bc65665f3a070e0239bd314ed.jpg",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/fc7743cec4cabd0bc65665f3a070e0239bd314ed.jpg",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1752852616,
+      "mtime": 1756097738,
+      "c_uname": "weijiaxing",
+      "m_uname": "weijiaxing",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "鲁豫对话陈奕迅",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/video/BV1AvYfzgEag",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "观看纪录片",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ep2074426",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "观看红馆场全程",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ep2074427",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 159224,
+      "type": 3,
+      "title": "时团合体直播0709",
+      "desc": "",
+      "cover": {
+        "cover_type": 5,
+        "sun_pic": "",
+        "night_pic": "",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1751943408,
+      "mtime": 1752069867,
+      "c_uname": "weijiaxing",
+      "m_uname": "weijiaxing",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "直播回放",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ep1879533",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/99090963c9974075b56233d3b9fe30713f67f2e0.png"
+          },
+          {
+            "title": "二创活动",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/activity-wVq81VmUg9.html",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/f4209e27c18a5cbc415f2e19698bc9effd893beb.png"
+          },
+          {
+            "title": "ID视频",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ep1883815",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/c018cc4dc16b8e5bcdf06651bee42e527624d39a.png"
+          },
+          {
+            "title": "官号账号",
+            "re_type": 1,
+            "re_value": "https://space.bilibili.com/3546630773016865",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/7348ef719edc7ea4a6052c92fb77e1135adaae81.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 156774,
+      "type": 3,
+      "title": "贺峻霖生日0615",
+      "desc": "",
+      "cover": {
+        "cover_type": 5,
+        "sun_pic": "",
+        "night_pic": "",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1749818645,
+      "mtime": 1750002648,
+      "c_uname": "weijiaxing",
+      "m_uname": "weijiaxing",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "直播回顾",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ep1788916",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/94164ff9b0e17f0e13b297243159d21eb3de2e9a.png"
+          },
+          {
+            "title": "二创活动",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/activity-D0T74HtYvN.html",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/2d5623cf3f36b7e89a45114dbe6469765b6840c6.png"
+          },
+          {
+            "title": "ID视频",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/video/BV1XFMzzNEkz/",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/891811461b85a3e05f65b66d770d9b1ac186d1a2.png"
+          },
+          {
+            "title": "官号账号",
+            "re_type": 1,
+            "re_value": "https://space.bilibili.com/3546630773016865",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/c7859c6c5d215884d325042b666f85489d0d8d5c.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 152730,
+      "type": 3,
+      "title": "2025毕业歌会",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "https://i0.hdslb.com/bfs/legacy/d70469b3e515e43a37c9413b4b75d9c54db83383.png",
+        "night_pic": "https://i0.hdslb.com/bfs/legacy/d70469b3e515e43a37c9413b4b75d9c54db83383.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1747059552,
+      "mtime": 1748874248,
+      "c_uname": "weijiaxing",
+      "m_uname": "weijiaxing",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "正片回顾",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ep1722474",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "舞台纯享合集",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/video/BV1QK7HzzE19/",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "校园歌手大赛",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/xkKtdv6o6NGvHvhB.html",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 149509,
+      "type": 3,
+      "title": "张真源生日0412",
+      "desc": "",
+      "cover": {
+        "cover_type": 5,
+        "sun_pic": "",
+        "night_pic": "",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1744284328,
+      "mtime": 1744464935,
+      "c_uname": "weijiaxing",
+      "m_uname": "weijiaxing",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "直播回放",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ep1577959",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/94164ff9b0e17f0e13b297243159d21eb3de2e9a.png"
+          },
+          {
+            "title": "二创活动",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/activity-mlG07ZewNM.html",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/2d5623cf3f36b7e89a45114dbe6469765b6840c6.png"
+          },
+          {
+            "title": "ID视频",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ep1577800",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/891811461b85a3e05f65b66d770d9b1ac186d1a2.png"
+          },
+          {
+            "title": "官号账号",
+            "re_type": 1,
+            "re_value": "https://space.bilibili.com/3546630773016865",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/c7859c6c5d215884d325042b666f85489d0d8d5c.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 145245,
+      "type": 3,
+      "title": "宋亚轩生日0304",
+      "desc": "",
+      "cover": {
+        "cover_type": 5,
+        "sun_pic": "",
+        "night_pic": "",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1740936130,
+      "mtime": 1741089534,
+      "c_uname": "weijiaxing",
+      "m_uname": "weijiaxing",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "直播回顾",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ep1487193",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/f82d173b307a0cea3ac406fd2536c6b5fb236e5a.png"
+          },
+          {
+            "title": "二创活动",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/v/topic/detail/?topic_id=1226383",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/57f2b07e7cda321ecb4209570107fa21552bf370.png"
+          },
+          {
+            "title": "ID视频",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ep1485395",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/f02a69e2a674754dc3ac45f3b54f4e4405f97776.png"
+          },
+          {
+            "title": "官号账号",
+            "re_type": 1,
+            "re_value": "https://space.bilibili.com/3546630773016865",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/7fe6391b029b253672c783f7e73e9db838738d67.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 144449,
+      "type": 3,
+      "title": "丁程鑫生日0224",
+      "desc": "",
+      "cover": {
+        "cover_type": 5,
+        "sun_pic": "",
+        "night_pic": "",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1740273558,
+      "mtime": 1740721699,
+      "c_uname": "weijiaxing",
+      "m_uname": "weijiaxing",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "直播回顾",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ep1470609",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/f82d173b307a0cea3ac406fd2536c6b5fb236e5a.png"
+          },
+          {
+            "title": "二创活动",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/v/topic/detail/?topic_id=1225364",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/57f2b07e7cda321ecb4209570107fa21552bf370.png"
+          },
+          {
+            "title": "彩蛋视频",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ep1477680",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/f02a69e2a674754dc3ac45f3b54f4e4405f97776.png"
+          },
+          {
+            "title": "官方账号",
+            "re_type": 1,
+            "re_value": "https://space.bilibili.com/3546630773016865",
+            "deletable": 0,
+            "pic_url": "https://i0.hdslb.com/bfs/legacy/7fe6391b029b253672c783f7e73e9db838738d67.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    }
+  ]
+}

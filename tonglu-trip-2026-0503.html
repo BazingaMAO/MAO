@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>桐庐 旅行计划</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-light: #dbeafe;
+    --text: #1f2937;
+    --text-light: #6b7280;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #e5e7eb;
+    --accent: #f59e0b;
+    --baby: #fce7f3;
+    --baby-text: #be185d;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 20px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .header {
+    background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%);
+    color: white;
+    padding: 40px 30px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+  }
+  .header .subtitle {
+    opacity: 0.9;
+    font-size: 1rem;
+  }
+  .info-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .info-card {
+    background: var(--card);
+    padding: 16px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .info-card .label {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .info-card .value {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .alert-box {
+    background: var(--baby);
+    border: 1px solid #f9a8d4;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    font-size: 0.9rem;
+    color: var(--baby-text);
+  }
+  .alert-box strong {
+    display: block;
+    margin-bottom: 6px;
+  }
+  .day-section {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .day-badge {
+    background: var(--primary);
+    color: white;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .day-title {
+    flex: 1;
+  }
+  .day-title h2 {
+    font-size: 1.25rem;
+    margin-bottom: 4px;
+  }
+  .day-title .theme {
+    color: var(--text-light);
+    font-size: 0.9rem;
+  }
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+  .activity {
+    position: relative;
+    padding: 16px 0;
+    padding-left: 20px;
+  }
+  .activity::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 20px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 2px solid var(--card);
+  }
+  .activity.rest::before {
+    background: #10b981;
+  }
+  .activity.meal::before {
+    background: #f59e0b;
+  }
+  .activity.baby::before {
+    background: #ec4899;
+  }
+  .activity-time {
+    font-size: 0.85rem;
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .activity-type {
+    display: inline-block;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--primary-light);
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .activity-type.rest {
+    background: #d1fae5;
+    color: #065f46;
+  }
+  .activity-type.meal {
+    background: #fef3c7;
+    color: #92400e;
+  }
+  .activity-type.baby {
+    background: var(--baby);
+    color: var(--baby-text);
+  }
+  .activity-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .activity-desc {
+    color: var(--text-light);
+    font-size: 0.9rem;
+  }
+  .activity-notes {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: #fef3c7;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: #92400e;
+  }
+  .activity-notes.baby-note {
+    background: var(--baby);
+    color: var(--baby-text);
+  }
+  .tips-section {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .tips-section h3 {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tips-section ul {
+    list-style: none;
+  }
+  .tips-section li {
+    padding: 6px 0;
+    padding-left: 20px;
+    position: relative;
+  }
+  .tips-section li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: bold;
+  }
+  .hotel-section {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .hotel-section h3 {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.5rem; }
+    .day-header { flex-direction: column; align-items: flex-start; }
+    .info-cards { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 头部 -->
+  <div class="header">
+    <h1>桐庐 亲子家庭旅行计划</h1>
+    <div class="subtitle">2026/05/03 - 05/05 · 3天2晚 · 3组家庭（含老人与婴幼儿）</div>
+  </div>
+
+  <!-- 信息卡片 -->
+  <div class="info-cards">
+    <div class="info-card">
+      <div class="label">旅行类型</div>
+      <div class="value">多家庭亲子游</div>
+    </div>
+    <div class="info-card">
+      <div class="label">节奏</div>
+      <div class="value">悠闲深度游</div>
+    </div>
+    <div class="info-card">
+      <div class="label">交通</div>
+      <div class="value">自驾/包车</div>
+    </div>
+    <div class="info-card">
+      <div class="label">住宿</div>
+      <div class="value">西子云山九里<br><span style="font-size:0.85rem;color:var(--text-light)">桐庐县城附近</span></div>
+    </div>
+  </div>
+
+  <!-- 婴儿友好提示 -->
+  <div class="alert-box">
+    <strong>👶 本行程专为婴幼儿与老人设计</strong>
+    全程推车友好、无爬山、每日预留午休时间（13:00-15:30）。景点间车程控制在30分钟以内，餐厅均推荐有包厢或宽敞座位的中餐。
+  </div>
+
+  <!-- Day 1 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge">1</div>
+      <div class="day-title">
+        <h2>5月3日（周六）</h2>
+        <div class="theme">抵达桐庐 · 芦茨村初探</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="activity">
+        <div class="activity-time">08:00 - 12:00</div>
+        <span class="activity-type">交通</span>
+        <div class="activity-name">上海出发，自驾前往桐庐</div>
+        <div class="activity-desc">上海 → 桐庐约280km，正常车程3小时。五一假期建议<strong>8点前出发</strong>避开出城高峰。走沪昆高速 → 长深高速，路况较好。中午前后到达。</div>
+        <div class="activity-notes">🚗 建议车上备零食/水，小宝宝可准备安抚玩具；每1.5-2小时可在服务区休息一次</div>
+      </div>
+      <div class="activity meal">
+        <div class="activity-time">12:00 - 13:30</div>
+        <span class="activity-type meal">用餐</span>
+        <div class="activity-name">芦茨村农家午餐</div>
+        <div class="activity-desc">推荐"芦茨土菜馆"或"春江鱼庄"，富春鱼、土鸡煲、野菜都是特色。有宽敞座位适合多家庭聚餐。</div>
+      </div>
+      <div class="activity baby">
+        <div class="activity-time">14:00 - 16:30</div>
+        <span class="activity-type baby">亲子</span>
+        <div class="activity-name">芦茨村漫步 + 富春江畔</div>
+        <div class="activity-desc">平路推车友好，沿江步道风景极佳。2岁+小朋友可以在江边浅水区踩水（家长陪同），不到1岁的宝宝可在推车中散步。</div>
+        <div class="activity-notes baby-note">👶 婴儿友好：全程平地，树荫多不晒，可随处坐下喂奶/换尿布</div>
+      </div>
+      <div class="activity rest">
+        <div class="activity-time">17:00 - 18:30</div>
+        <span class="activity-type rest">休整</span>
+        <div class="activity-name">返回酒店休整</div>
+        <div class="activity-desc">给小朋友洗澡、休息，准备晚餐。</div>
+      </div>
+      <div class="activity meal">
+        <div class="activity-time">18:30 - 20:00</div>
+        <span class="activity-type meal">用餐</span>
+        <div class="activity-name">酒店休整 + 晚餐</div>
+        <div class="activity-desc">西子云山九里酒店本身有餐厅，环境好、有包厢，适合多家庭聚餐。也可以开车10分钟到县城吃。酒店内有儿童乐园/泳池（如有），小朋友可以先活动一下。</div>
+      </div>
+      <div class="activity baby">
+        <div class="activity-time">20:00 后</div>
+        <span class="activity-type baby">休息</span>
+        <div class="activity-name">宝宝 bedtime</div>
+        <div class="activity-desc">考虑到婴幼儿作息，晚上不安排活动。大人可在酒店大堂或房间内休息聊天。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 2 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge">2</div>
+      <div class="day-title">
+        <h2>5月4日（周日）</h2>
+        <div class="theme">古村深度 · 慢生活体验区</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="activity">
+        <div class="activity-time">08:30 - 09:30</div>
+        <span class="activity-type">早餐</span>
+        <div class="activity-name">酒店早餐 / 附近早午餐</div>
+        <div class="activity-desc">自然醒，不用赶早。给宝宝准备粥、鸡蛋等易消化食物。</div>
+      </div>
+      <div class="activity baby">
+        <div class="activity-time">10:00 - 12:00</div>
+        <span class="activity-type baby">亲子</span>
+        <div class="activity-name">茆坪村漫步</div>
+        <div class="activity-desc">比芦茨更安静的千年古村，古桥、古树、青石板路（推车可选绕行平路）。2岁+宝宝可以看鸭子、看小狗，老人可以坐在桥边休息拍照。</div>
+        <div class="activity-notes baby-note">👶 婴儿友好：村口有平坦广场可推车，村内有多处石凳可休息哺乳</div>
+      </div>
+      <div class="activity meal">
+        <div class="activity-time">12:00 - 13:30</div>
+        <span class="activity-type meal">用餐</span>
+        <div class="activity-name">石舍村 / 茆坪农家午餐</div>
+        <div class="activity-desc">推荐"石舍食珍"或路边农家乐，吃米粿、豆腐煲、时令蔬菜。</div>
+      </div>
+      <div class="activity rest">
+        <div class="activity-time">13:30 - 15:30</div>
+        <span class="activity-type rest">午休</span>
+        <div class="activity-name">🛏️ 酒店 Nap Time</div>
+        <div class="activity-desc">这是全天最重要的时段！所有小朋友回酒店午睡，大人也可以休息。不安排任何外出活动。</div>
+        <div class="activity-notes">⏰ 婴幼儿必须保证午后睡眠，否则下午/晚上会闹觉</div>
+      </div>
+      <div class="activity baby">
+        <div class="activity-time">16:00 - 18:00</div>
+        <span class="activity-type baby">亲子</span>
+        <div class="activity-name">石舍村下午茶 + 溪边</div>
+        <div class="activity-desc">石舍村是文创村，有"三只蜗牛"等咖啡馆（大人喝咖啡，小朋友可吃蛋糕）。村边有小溪，2岁+可以玩水枪、看小鱼。</div>
+        <div class="activity-notes baby-note">👶 咖啡馆有空调，适合喂奶/换尿布；溪边平地可推车</div>
+      </div>
+      <div class="activity meal">
+        <div class="activity-time">18:30 - 20:00</div>
+        <span class="activity-type meal">用餐</span>
+        <div class="activity-name">富春江慢生活体验区晚餐</div>
+        <div class="activity-desc">可以在石舍/茆坪吃完再回，或回县城吃。推荐尝试桐庐特色"沃豆腐"、"酒酿馒头"。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Day 3 -->
+  <div class="day-section">
+    <div class="day-header">
+      <div class="day-badge">3</div>
+      <div class="day-title">
+        <h2>5月5日（周一）</h2>
+        <div class="theme">严子陵钓台 · 返程</div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="activity">
+        <div class="activity-time">08:30 - 09:30</div>
+        <span class="activity-type">早餐</span>
+        <div class="activity-name">自然醒 + 酒店早餐</div>
+        <div class="activity-desc">最后一天不用赶，吃完早餐慢慢收拾行李。</div>
+      </div>
+      <div class="activity baby">
+        <div class="activity-time">10:00 - 12:30</div>
+        <span class="activity-type baby">亲子</span>
+        <div class="activity-name">严子陵钓台（游船为主）</div>
+        <div class="activity-desc">坐船游览富春江小三峡（约50分钟，船上有座位可抱婴儿）。到钓台山脚后可选择性活动：老人和不方便爬山的人在江边休息；想活动的可爬一段（台阶较多，带婴儿车的家庭不建议上山）。</div>
+        <div class="activity-notes baby-note">👶 游船部分完全婴儿友好；钓台山台阶多，带小宝宝的家庭可留在码头江边休息，风景也很好</div>
+        <div class="activity-notes">⚠️ 如果小朋友状态不好（哭闹、犯困），可取消此景点，改为县城滨江公园散步</div>
+      </div>
+      <div class="activity meal">
+        <div class="activity-time">12:30 - 14:00</div>
+        <span class="activity-type meal">用餐</span>
+        <div class="activity-name">桐庐县城午餐</div>
+        <div class="activity-desc">推荐"同路人"或"江南小厨"，环境干净、有包厢，适合带小朋友的家庭聚餐。</div>
+      </div>
+      <div class="activity">
+        <div class="activity-time">14:00 - 15:00</div>
+        <span class="activity-type">购物</span>
+        <div class="activity-name">买伴手礼 + 准备返程</div>
+        <div class="activity-desc">推荐：桐庐雪水云绿茶叶、笋干、酒酿馒头。可在县城超市或特产店购买。</div>
+      </div>
+      <div class="activity rest">
+        <div class="activity-time">15:00 后</div>
+        <span class="activity-type rest">返程</span>
+        <div class="activity-name">各自返程</div>
+        <div class="activity-desc">建议<strong>15:00前出发</strong>避开返程高峰。桐庐 → 上海约280km，正常车程3小时。走长深高速 → 沪昆高速，傍晚6点左右抵沪。</div>
+        <div class="activity-notes">🚗 返程日如果堵车，备选路线：桐庐 → 杭州绕城 → 杭浦高速 → 上海（避开沪昆拥堵段）</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 住宿建议 -->
+  <div class="hotel-section">
+    <h3>🏨 已订酒店：桐庐西子云山九里度假酒店</h3>
+    <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 12px;">
+      <strong>位置</strong>：桐庐县城附近，高端度假酒店<br>
+      <strong>适合你们的原因</strong>：酒店设施完善，有儿童乐园/泳池（适合婴幼儿），餐厅环境好有包厢，停车方便
+    </p>
+    <ul style="list-style: none; font-size: 0.9rem;">
+      <li style="padding: 6px 0; padding-left: 20px; position: relative;">
+        <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">•</span>
+        <strong>到芦茨村</strong>：约20-25分钟车程
+      </li>
+      <li style="padding: 6px 0; padding-left: 20px; position: relative;">
+        <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">•</span>
+        <strong>到茆坪/石舍村</strong>：约25-30分钟车程
+      </li>
+      <li style="padding: 6px 0; padding-left: 20px; position: relative;">
+        <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">•</span>
+        <strong>到严子陵钓台</strong>：约25-30分钟车程
+      </li>
+      <li style="padding: 6px 0; padding-left: 20px; position: relative;">
+        <span style="position: absolute; left: 0; color: var(--accent); font-weight: bold;">•</span>
+        <strong>到县城中心</strong>：约10分钟车程（吃饭、购物方便）
+      </li>
+    </ul>
+  </div>
+
+  <!-- 实用贴士 -->
+  <div class="tips-section">
+    <h3>💡 婴幼儿专用贴士</h3>
+    <ul>
+      <li><strong>推车</strong>：带轻便伞车，芦茨/茆坪/石舍村都是平路，严子陵钓台码头也可以推</li>
+      <li><strong>背带</strong>：不到1岁的宝宝建议带婴儿背带，比推车更方便在古村移动</li>
+      <li><strong>防晒</strong>：五一期间户外紫外线强，备婴儿防晒霜、遮阳帽、防蚊液</li>
+      <li><strong>辅食</strong>：2岁+可以和大人一起吃清淡菜；不到1岁的宝宝建议自带辅食/米粉</li>
+      <li><strong>午睡</strong>：严格保证每天13:30-15:30的nap time，这是全天不出门的理由</li>
+      <li><strong>换尿布</strong>：农家乐卫生间条件一般，建议带隔尿垫，车上也要备一套</li>
+    </ul>
+  </div>
+
+  <div class="tips-section">
+    <h3>🚗 交通贴士</h3>
+    <ul>
+      <li>强烈建议<strong>自驾</strong>，3组家庭至少2辆车，上海出发约3小时</li>
+      <li>西子云山九里酒店 → 芦茨村约20分钟，→ 茆坪/石舍村约25-30分钟，→ 严子陵钓台约25-30分钟</li>
+      <li>酒店 → 县城中心约10分钟，吃饭/购物很方便</li>
+      <li>芦茨村 ↔ 茆坪村 ↔ 石舍村 之间车程10-15分钟，非常近</li>
+      <li>五一假期进出山可能堵车，建议早上9点前或下午2点后移动</li>
+    </ul>
+  </div>
+
+  <div class="tips-section">
+    <h3>🍽️ 餐饮贴士</h3>
+    <ul>
+      <li>桐庐菜偏清淡，适合小朋友，不太辣</li>
+      <li>农家菜馆上菜较慢，带婴儿的家庭建议提前电话预订</li>
+      <li>推荐点菜：土鸡煲（清淡版）、清蒸鱼、炒时蔬、酒酿馒头、沃豆腐</li>
+      <li>石舍村咖啡馆有蛋糕/面包，可作小朋友加餐</li>
+    </ul>
+  </div>
+
+  <!-- 备选方案 -->
+  <div class="tips-section">
+    <h3>🔄 雨天/状态不好时的备选方案</h3>
+    <ul>
+      <li><strong>方案A</strong>：取消严子陵钓台，改为县城中心广场室内商场/咖啡馆（有母婴室）</li>
+      <li><strong>方案B</strong>：芦茨村/石舍村找一家带院子的民宿咖啡馆，坐着发呆一天</li>
+      <li><strong>方案C</strong>：酒店室内泳池/儿童乐园（如果订的酒店有的话）</li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>

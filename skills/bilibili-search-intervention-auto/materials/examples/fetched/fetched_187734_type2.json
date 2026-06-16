@@ -1,0 +1,36 @@
+{
+  "id": 187734,
+  "title": "测试test",
+  "deleted": 0,
+  "cover": {
+    "cover_type": 2,
+    "cover_pic_url": "http://i0.hdslb.com/bfs/archive/cbe31bdd2eb08d8534d8e8e6f98eb9193d2cb00c.png",
+    "theme_color": "#1f082f",
+    "countdown_time": 0,
+    "countdown_pic_url": "",
+    "countdown_num_pic_url": "",
+    "countdown_num_color": "",
+    "countdown_time_color": "",
+    "button_type": 1,
+    "reserve_type": 0,
+    "reserve_value": "",
+    "button_pic_url": "",
+    "reserve_button_pic_url": "",
+    "fold_mode": 0,
+    "fold_count": 0,
+    "fold_title": ""
+  },
+  "jump": {
+    "jump_url": "",
+    "countdown_jump_url": ""
+  },
+  "extra_info": {
+    "is_show_title": false,
+    "is_avoidance": true,
+    "content": []
+  },
+  "ctime": 1773306483,
+  "mtime": 1773306483,
+  "c_uname": "maoyaqin",
+  "m_uname": "maoyaqin"
+}

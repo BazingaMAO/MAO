@@ -1,0 +1,67 @@
+{
+  "aiMaturity": {
+    "score": 8,
+    "level": "advanced",
+    "indicators": [
+      "熟练使用AI工具进行产品原型开发",
+      "能够编写完整的PRD文档",
+      "掌握多工具协作工作流（OpenClaw+飞书+B站生态）",
+      "有清晰的AI辅助决策意识"
+    ]
+  },
+  "businessDirection": {
+    "primary": "B站内容生态产品设计",
+    "secondary": "AI创作者工具平台",
+    "confidence": 0.85
+  },
+  "personalityTags": [
+    "目标导向",
+    "注重细节",
+    "系统化思维",
+    "快速迭代",
+    "专业文档控",
+    "产品驱动",
+    "协作型"
+  ],
+  "toolingStack": {
+    "feishu": true,
+    "codingAgents": true,
+    "contentCreation": true,
+    "dataAnalysis": true,
+    "socialAutomation": false,
+    "financialTools": false
+  },
+  "recentFocusAreas": [
+    "AI创作者入驻系统",
+    "短动画开放平台",
+    "创作者激励体系",
+    "B端管理后台设计",
+    "PRD文档标准化",
+    "搜索干预方案"
+  ],
+  "cognitiveStyle": {
+    "decisionMaking": "数据驱动，注重规则定义和边界条件",
+    "informationProcessing": "结构化整理，善用标签和分类",
+    "riskAppetite": "谨慎乐观，偏好可控范围内的创新"
+  },
+  "relationshipWithAI": "战略协作者——将AI视为提升效率和质量的核心工具，而非替代品。在工作中深度整合AI能力，但仍保持人工决策和创意的主导权。",
+  "growthTrajectory": "正在从执行层向策略层过渡，开始关注系统性解决方案的构建，未来可能向产品架构或业务策略方向发展。",
+  "modelPreference": {
+    "primaryModel": "Kimi for Coding (kimi-coding/k2p5)",
+    "preferenceAnalysis": "偏好代码能力和中文理解力强的模型，注重实用性和输出质量",
+    "businessFit": "适合技术产品文档、前端原型开发、复杂业务逻辑梳理等场景"
+  },
+  "keyQuotes": [
+    "真诚有用，而不是表演有用。有事说事，不要废话。",
+    "先自己想办法再问。试着搞清楚，查上下文、搜索，然后如果你卡住了再问。",
+    "先问后做。拿不准的事情先问，别自己拿主意。",
+    "不确定就认。不确定的事就说不确定，别瞎编。"
+  ],
+  "insights": [
+    "你是一个高度自律的AI使用者，既充分利用AI的能力，又保持清晰的边界意识。SOUL.md中'先问后做'和'不确定就认'的准则体现了对AI能力的理性认知。",
+    "你的工作重心集中在B站生态的产品设计，特别是创作者经济相关系统。从AI创作者入驻系统到短动画开放平台，显示出对内容创作者需求的深度关注。",
+    "你建立了完善的工作记忆系统（memory/YYYY-MM-DD.md），具备良好的项目追踪和复盘习惯，这是高级AI使用者的典型特征。",
+    "倾向于使用Kimi for Coding作为主要模型，说明你的工作涉及大量技术实现细节，不仅是纯产品设计，还包含前端开发和系统对接。",
+    "你创建了多个productivity相关的skill（text-to-prd, game-design-feishu），表明你在积极构建个人AI工具链，追求工作流程的自动化和标准化。"
+  ]
+}

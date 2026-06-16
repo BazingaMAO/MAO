@@ -1,0 +1,63 @@
+{
+  "creator": "sunshiqi01",
+  "material_type": "navigation",
+  "fetch_time": "2026-03-16T17:17:41.627796",
+  "count": 1,
+  "items": [
+    {
+      "card_id": 181229,
+      "type": 3,
+      "title": "2026拜年纪",
+      "desc": "",
+      "cover": {
+        "cover_type": 5,
+        "sun_pic": "",
+        "night_pic": "",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1767687952,
+      "mtime": 1771251024,
+      "c_uname": "tanqisheng",
+      "m_uname": "sunshiqi01",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "参与活动",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/bnj2026-m.html?auto_media_playback=1&msource=ssfw",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/433551c6880caf53f0918aadee59d15908e83c88.png"
+          },
+          {
+            "title": "往届回顾",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/video/BV1ZUfsYpEXy",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/379d95963ccc8289cb79a26e2d6e1cf37f73343f.png"
+          },
+          {
+            "title": "最新动态",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/opus/1170001664028966948",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/99025f424cb55b9421841ebb0595ab24a8ef0fb6.png"
+          },
+          {
+            "title": "话题讨论",
+            "re_type": 1,
+            "re_value": "bilibili://m.bilibili.com/topic-detail?topic_id=1326172",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/8a1f8794ffb8c2e77ac82b0c8e7f6c4c7bfe77dc.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    }
+  ]
+}

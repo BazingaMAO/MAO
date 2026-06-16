@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>运营后台 - 创作者资质审核</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+            background: #f5f5f5;
+            font-size: 14px;
+        }
+        .header {
+            background: #00A1D6; color: white;
+            padding: 0 20px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        .header h1 { font-size: 18px; font-weight: 600; }
+        .header .nav { font-size: 14px; opacity: 0.9; }
+        .container { display: flex; min-height: calc(100vh - 60px); }
+        .sidebar {
+            width: 200px;
+            background: #fff;
+            border-right: 1px solid #e8e8e8;
+            padding: 20px 0;
+        }
+        .sidebar-item {
+            padding: 12px 20px;
+            color: #666;
+            cursor: pointer;
+        }
+        .sidebar-item:hover { background: #f5f5f5; }
+        .sidebar-item.active {
+            background: #00A1D6; color: white;
+        }
+        .main {
+            flex: 1;
+            padding: 24px;
+            background: #f5f5f5;
+        }
+        .filter-section {
+            background: white;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .filter-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .filter-row:last-child { margin-bottom: 0; }
+        .filter-label { color: #666; min-width: 70px; }
+        .filter-input {
+            padding: 8px 12px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            width: 180px;
+        }
+        .filter-select {
+            padding: 8px 12px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            width: 140px;
+            background: white;
+            cursor: pointer;
+        }
+        .btn {
+            padding: 8px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+        }
+        .btn-primary { background: #00A1D6; color: white; }
+        .btn-default {
+            background: #E7E7E7; color: #505050;
+        }
+        .btn-small { padding: 4px 12px; font-size: 12px; }
+        
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th {
+            background: #fafafa;
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 500;
+            color: #666;
+            font-size: 14px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        td { padding: 16px; border-bottom: 1px solid #f0f0f0; }
+        tr:hover { background: #fafafa; }
+        
+        .creator-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .creator-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+        }
+        .creator-name { font-weight: 500; color: #333; }
+        
+        .qual-status {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .qual-status.status-approved {
+            color: #52c41a;
+            background: #f6ffed;
+        }
+        .qual-status.status-pending {
+            color: #fa8c16;
+            background: #fff7e6;
+        }
+        .qual-status.status-rejected {
+            color: #ff4d4f;
+            background: #fff2f0;
+        }
+        
+        .btn-audit {
+            background: #00A1D6; color: white;
+            border: none;
+        }
+        .btn-audit:hover { background: #00B5E5; }
+        .btn-view {
+            background: white; color: #00A1D6; border: 1px solid #00A1D6;
+        }
+        .btn-view:hover { background: #f0f9ff; }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        .empty-icon { font-size: 48px; margin-bottom: 16px; }
+        .empty-text { font-size: 14px; }
+        
+        .pagination {
+            display: flex;
+            justify-content: flex-end;
+            padding: 20px;
+            gap: 8px;
+            align-items: center;
+        }
+        .page-btn {
+            padding: 6px 12px;
+            border: 1px solid #d9d9d9;
+            background: white;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .page-btn.active {
+            background: #00A1D6; color: white;
+            border-color: #00b5e5;
+        }
+        .page-info {
+            color: #666;
+            margin-right: 12px;
+        }
+        .page-size-select {
+            padding: 6px 10px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+            margin: 0 8px;
+        }
+        
+        /* 弹窗样式 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.show { display: flex; }
+        .modal-container {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 480px;
+            padding: 24px;
+            position: relative;
+        }
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #999;
+            cursor: pointer;
+        }
+        .modal-close:hover { color: #333; }
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 24px;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 24px;
+        }
+        .modal-btn {
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+        }
+        .modal-btn-secondary {
+            background: #E7E7E7; color: #505050;
+        }
+        .modal-btn-secondary:hover { background: #F4F4F4; }
+        .modal-btn-primary {
+            background: #00A1D6; color: white;
+        }
+        .modal-btn-primary:hover { background: #00B5E5; }
+        
+        /* 资质审核弹窗 */
+        .qualification-modal {
+            max-width: 720px !important;
+        }
+        .qual-modal-body {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 20px;
+        }
+        .qual-modal-left {
+            flex: 1.2;
+        }
+        .qual-modal-right {
+            flex: 0.8;
+        }
+        .qual-block {
+            background: #fafafa;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .qual-block-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        .qual-material-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+        .qual-material-label {
+            color: #666;
+            min-width: 90px;
+            flex-shrink: 0;
+        }
+        .qual-material-value {
+            color: #333;
+            font-weight: 500;
+            word-break: break-all;
+        }
+        .qual-material-files {
+            margin-top: 16px;
+        }
+        .qual-file-preview {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex: 1;
+        }
+        .qual-file-preview:hover {
+            border-color: #00b5e5;
+            background: #f0f9ff;
+        }
+        .qual-file-thumb {
+            width: 40px;
+            height: 40px;
+            background: #f5f5f5;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        .qual-file-name {
+            flex: 1;
+            color: #333;
+            font-size: 13px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .qual-file-view {
+            color: #999;
+            font-size: 14px;
+        }
+        .qual-contact-item {
+            display: flex;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+        .qual-contact-label {
+            color: #666;
+            min-width: 60px;
+        }
+        .qual-contact-value {
+            color: #333;
+            font-weight: 500;
+        }
+        .qual-audit-opinion {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e8e8e8;
+        }
+        .qual-opinion-label {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .qual-opinion-textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 10px 12px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            font-size: 14px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        .qual-opinion-textarea:focus {
+            outline: none;
+            border-color: #00b5e5;
+        }
+        .qual-reject-display {
+            margin-top: 16px;
+            padding: 12px 16px;
+            background: #fff2f0;
+            border: 1px solid #ffccc7;
+            border-radius: 6px;
+        }
+        .qual-reject-title {
+            color: #ff4d4f;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .qual-reject-text {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .toast {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: #52c41a;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        .toast.error { background: #ff4d4f; }
+        
+        @media (max-width: 640px) {
+            .qual-modal-body {
+                flex-direction: column;
+            }
+            .filter-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>B站管理后台</h1>
+        <span class="nav">UP动画开放平台 - 创作者资质审核</span>
+    </div>
+    
+    <div class="container">
+        <div class="sidebar">
+            <div class="sidebar-item active" onclick="location.href='AI_creator_B_creator.html'">创作者资质审核</div>
+            <div class="sidebar-item" onclick="location.href='AI_creator_B_audit_v2.html'">剧集审核</div>
+            <div class="sidebar-item" onclick="location.href='AI_creator_B_bill.html'">账单管理（二期）</div>
+        </div>
+        
+        <div class="main">
+            <div class="filter-section">
+                <div class="filter-row">
+                    <span class="filter-label">UID:</span>
+                    <input type="text" class="filter-input" id="searchUid" placeholder="请输入UID">
+                    
+                    <span class="filter-label">审核状态:</span>
+                    <select class="filter-select" id="searchStatus">
+                        <option value="">全部</option>
+                        <option value="pending">待审核</option>
+                        <option value="approved">审核通过</option>
+                        <option value="rejected">已驳回</option>
+                    </select>
+                    
+                    <button class="btn btn-primary" onclick="searchCreators()">搜索</button>
+                    <button class="btn btn-default" onclick="resetSearch()">重置</button>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>UID</th>
+                            <th>创作者昵称</th>
+                            <th>审核状态</th>
+                            <th>提审时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="creatorTableBody">
+                        <!-- 动态填充 -->
+                    </tbody>
+                </table>
+                
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <div class="empty-icon">📋</div>
+                    <div class="empty-text">暂无数据</div>
+                </div>
+                
+                <div class="pagination" id="pagination">
+                    <span class="page-info">共 5 条</span>
+                    <button class="page-btn">&lt;</button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">&gt;</button>
+                    <select class="page-size-select">
+                        <option>10 条/页</option>
+                        <option>20 条/页</option>
+                        <option>50 条/页</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 资质审核弹窗 -->
+    <div class="modal-overlay" id="qualificationModal">
+        <div class="modal-container qualification-modal">
+            <button class="modal-close" onclick="closeQualificationModal()">×</button>
+            <h3 class="modal-title">创作者资质审核</h3>
+            
+            <div class="qual-modal-body">
+                <!-- 左侧：资质材料 -->
+                <div class="qual-modal-left">
+                    <div class="qual-block">
+                        <div class="qual-block-title">资质审核材料</div>
+                        <div class="qual-material-item">
+                            <span class="qual-material-label">创作者昵称：</span>
+                            <span class="qual-material-value" id="qualCreatorName">-</span>
+                        </div>
+                        <div class="qual-material-item">
+                            <span class="qual-material-label">UID：</span>
+                            <span class="qual-material-value" id="qualCreatorUid">-</span>
+                        </div>
+                        <div class="qual-material-item">
+                            <span class="qual-material-label">作品链接：</span>
+                            <span class="qual-material-value" id="qualWorkLink">-</span>
+                        </div>
+                        <div class="qual-material-item qual-material-files">
+                            <span class="qual-material-label">剧本大纲：</span>
+                            <div class="qual-file-preview" onclick="previewFile('script')">
+                                <div class="qual-file-thumb">📄</div>
+                                <span class="qual-file-name" id="qualScriptFile">-</span>
+                                <span class="qual-file-view">👁</span>
+                            </div>
+                        </div>
+                        <div class="qual-material-item qual-material-files">
+                            <span class="qual-material-label">人设美术：</span>
+                            <div class="qual-file-preview" onclick="previewFile('character')">
+                                <div class="qual-file-thumb">🖼️</div>
+                                <span class="qual-file-name" id="qualCharacterFile">-</span>
+                                <span class="qual-file-view">👁</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 右侧：联系方式 -->
+                <div class="qual-modal-right">
+                    <div class="qual-block">
+                        <div class="qual-block-title">联系方式</div>
+                        <div class="qual-contact-item">
+                            <span class="qual-contact-label">手机号：</span>
+                            <span class="qual-contact-value" id="qualPhone">-</span>
+                        </div>
+                        <div class="qual-contact-item">
+                            <span class="qual-contact-label">微信号：</span>
+                            <span class="qual-contact-value" id="qualWechat">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 审核意见（仅待审核状态显示） -->
+            <div class="qual-audit-opinion" id="qualAuditOpinion" style="display: none;">
+                <div class="qual-opinion-label">审核意见(驳回必填)</div>
+                <textarea class="qual-opinion-textarea" id="qualOpinionText" placeholder="请描述需要修改的具体要求"></textarea>
+            </div>
+            
+            <!-- 驳回原因（仅驳回状态显示） -->
+            <div class="qual-reject-display" id="qualRejectDisplay" style="display: none;">
+                <div class="qual-reject-title">驳回原因</div>
+                <div class="qual-reject-text" id="qualRejectText">-</div>
+            </div>
+            
+            <!-- 操作按钮 -->
+            <div class="modal-actions" id="qualActions" style="display: none;">
+                <button class="modal-btn modal-btn-secondary" onclick="rejectQualification()">驳回</button>
+                <button class="modal-btn modal-btn-primary" onclick="approveQualification()">审核通过</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="toast" id="toast"></div>
+    
+    <script>
+        // 模拟数据
+        let creators = [
+            { id: 1, uid: '12345678', nickname: 'AI创作者小王', avatar: '👤', submitTime: '2026-04-10', qualification: { status: 'approved', phone: '138****1234', wechat: 'wx_ai_creator', workLink: 'https://space.bilibili.com/123456', materials: { script: '未来都市剧本大纲.pdf', character: '角色设计稿.jpg' } } },
+            { id: 2, uid: '23456789', nickname: 'AI动画师小李', avatar: '🎨', submitTime: '2026-04-10', qualification: { status: 'pending', phone: '139****5678', wechat: 'animator_li', workLink: 'https://space.bilibili.com/234567', materials: { script: '治愈系动画剧本.docx', character: '小猫角色图.png' } } },
+            { id: 3, uid: '34567890', nickname: '古风创作者', avatar: '⚔️', submitTime: '2026-04-09', qualification: { status: 'rejected', phone: '137****9012', wechat: 'gufeng_2024', workLink: 'https://space.bilibili.com/345678', materials: { script: '武侠剧本大纲.pdf', character: '侠客人设.jpg' }, rejectReason: '剧本质量不符合要求，人物设定不够丰满' } },
+            { id: 4, uid: '45678901', nickname: '风景创作者', avatar: '🍂', submitTime: '2026-04-09', qualification: { status: 'approved', phone: '136****3456', wechat: 'landscape_ai', workLink: 'https://space.bilibili.com/456789', materials: { script: '自然风景设计.pdf', character: '风景渲染样例.jpg' } } },
+            { id: 5, uid: '56789012', nickname: '科幻AI工作室', avatar: '🚀', submitTime: '2026-04-08', qualification: { status: 'pending', phone: '135****7890', wechat: 'scifi_studio', workLink: 'https://space.bilibili.com/567890', materials: { script: '太空冒险剧本.docx', character: '宇航员设计图.png' } } }
+        ];
+        
+        let filteredCreators = [...creators];
+        let currentQualCreator = null;
+        
+        function renderTable() {
+            const tbody = document.getElementById('creatorTableBody');
+            const emptyState = document.getElementById('emptyState');
+            const pagination = document.getElementById('pagination');
+            
+            if (filteredCreators.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.style.display = 'block';
+                pagination.style.display = 'none';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            pagination.style.display = 'flex';
+            
+            tbody.innerHTML = filteredCreators.map((creator) => {
+                const qualStatus = creator.qualification?.status || 'pending';
+                const qualStatusMap = {
+                    'approved': { text: '审核通过', class: 'status-approved' },
+                    'pending': { text: '待审核', class: 'status-pending' },
+                    'rejected': { text: '已驳回', class: 'status-rejected' }
+                };
+                const qualInfo = qualStatusMap[qualStatus];
+                
+                const btnText = qualStatus === 'pending' ? '审核' : '查看详情';
+                const btnClass = qualStatus === 'pending' ? 'btn-audit' : 'btn-view';
+                
+                return `
+                <tr>
+                    <td>${creator.uid}</td>
+                    <td>
+                        <div class="creator-info">
+                            <div class="creator-avatar">${creator.avatar}</div>
+                            <span class="creator-name">${creator.nickname}</span>
+                        </div>
+                    </td>
+                    <td><span class="qual-status ${qualInfo.class}">${qualInfo.text}</span></td>
+                    <td>${creator.submitTime}</td>
+                    <td>
+                        <button class="btn btn-small ${btnClass}" onclick="showQualificationModal(${creator.id})">${btnText}</button>
+                    </td>
+                </tr>
+            `}).join('');
+        }
+        
+        function searchCreators() {
+            const uid = document.getElementById('searchUid').value.trim();
+            const status = document.getElementById('searchStatus').value;
+            
+            filteredCreators = creators.filter(creator => {
+                const matchUid = !uid || creator.uid.includes(uid);
+                const matchStatus = !status || creator.qualification?.status === status;
+                return matchUid && matchStatus;
+            });
+            
+            renderTable();
+        }
+        
+        function resetSearch() {
+            document.getElementById('searchUid').value = '';
+            document.getElementById('searchStatus').value = '';
+            filteredCreators = [...creators];
+            renderTable();
+        }
+        
+        function showQualificationModal(id) {
+            currentQualCreator = creators.find(c => c.id === id);
+            if (!currentQualCreator || !currentQualCreator.qualification) return;
+
+            const qual = currentQualCreator.qualification;
+
+            document.getElementById('qualCreatorName').textContent = currentQualCreator.nickname;
+            document.getElementById('qualCreatorUid').textContent = currentQualCreator.uid;
+            document.getElementById('qualPhone').textContent = qual.phone || '-';
+            document.getElementById('qualWechat').textContent = qual.wechat || '-';
+            document.getElementById('qualWorkLink').textContent = qual.workLink || '-';
+            document.getElementById('qualScriptFile').textContent = qual.materials?.script || '未上传';
+            document.getElementById('qualCharacterFile').textContent = qual.materials?.character || '未上传';
+            document.getElementById('qualOpinionText').value = '';
+
+            const auditOpinionDiv = document.getElementById('qualAuditOpinion');
+            const rejectDisplayDiv = document.getElementById('qualRejectDisplay');
+            const actionsDiv = document.getElementById('qualActions');
+
+            if (qual.status === 'pending') {
+                auditOpinionDiv.style.display = 'block';
+                rejectDisplayDiv.style.display = 'none';
+                actionsDiv.style.display = 'flex';
+            } else if (qual.status === 'rejected') {
+                auditOpinionDiv.style.display = 'none';
+                rejectDisplayDiv.style.display = 'block';
+                document.getElementById('qualRejectText').textContent = qual.rejectReason || '-';
+                actionsDiv.style.display = 'none';
+            } else {
+                auditOpinionDiv.style.display = 'none';
+                rejectDisplayDiv.style.display = 'none';
+                actionsDiv.style.display = 'none';
+            }
+
+            document.getElementById('qualificationModal').classList.add('show');
+        }
+
+        function closeQualificationModal() {
+            document.getElementById('qualificationModal').classList.remove('show');
+            currentQualCreator = null;
+        }
+
+        function previewFile(type) {
+            if (!currentQualCreator || !currentQualCreator.qualification) return;
+            const materials = currentQualCreator.qualification.materials;
+            const filename = type === 'script' ? materials?.script : materials?.character;
+            if (filename && filename !== '未上传') {
+                alert('预览文件：' + filename);
+            } else {
+                showToast('文件未上传', 'error');
+            }
+        }
+
+        function approveQualification() {
+            if (currentQualCreator && currentQualCreator.qualification) {
+                currentQualCreator.qualification.status = 'approved';
+                renderTable();
+                showToast(`已审核通过：${currentQualCreator.nickname}`);
+                closeQualificationModal();
+            }
+        }
+
+        function rejectQualification() {
+            const reason = document.getElementById('qualOpinionText').value.trim();
+            if (!reason) {
+                showToast('请填写驳回原因', 'error');
+                document.getElementById('qualOpinionText').focus();
+                return;
+            }
+            if (currentQualCreator && currentQualCreator.qualification) {
+                currentQualCreator.qualification.status = 'rejected';
+                currentQualCreator.qualification.rejectReason = reason;
+                renderTable();
+                showToast(`已驳回：${currentQualCreator.nickname}`);
+                closeQualificationModal();
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast' + (type === 'error' ? ' error' : '');
+            
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        document.getElementById('qualificationModal').addEventListener('click', function(e) {
+            if (e.target === this) closeQualificationModal();
+        });
+        
+        document.getElementById('searchUid').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') searchCreators();
+        });
+        
+        renderTable();
+    </script>
+</body>
+</html>

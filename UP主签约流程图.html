@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B站UP主签约流程图</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+        .flow-line { position: relative; }
+        .flow-line::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -20px;
+            width: 20px;
+            height: 2px;
+            background: #94a3b8;
+        }
+        .step-card {
+            transition: all 0.3s ease;
+        }
+        .step-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .status-badge {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <!-- 标题 -->
+        <div class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">B站UP主签约流程梳理</h1>
+            <p class="text-gray-500">三种用户状态完整流程图</p>
+        </div>
+
+        <!-- 用户状态总览 -->
+        <div class="grid grid-cols-3 gap-4 mb-10">
+            <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-6 text-center">
+                <div class="text-2xl mb-2">🆕</div>
+                <h3 class="font-semibold text-blue-900">状态一</h3>
+                <p class="text-sm text-blue-700 mt-1">无稿件 + 未签约</p>
+            </div>
+            <div class="bg-yellow-50 border-2 border-yellow-200 rounded-xl p-6 text-center">
+                <div class="text-2xl mb-2">📝</div>
+                <h3 class="font-semibold text-yellow-900">状态二</h3>
+                <p class="text-sm text-yellow-700 mt-1">有合格稿 + 未签约</p>
+            </div>
+            <div class="bg-green-50 border-2 border-green-200 rounded-xl p-6 text-center">
+                <div class="text-2xl mb-2">✅</div>
+                <h3 class="font-semibold text-green-900">状态三</h3>
+                <p class="text-sm text-green-700 mt-1">有稿件 + 已签约</p>
+            </div>
+        </div>
+
+        <!-- 状态一流程 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 mb-8">
+            <div class="flex items-center mb-6">
+                <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full mr-3">状态一</span>
+                <h2 class="text-xl font-bold text-gray-900">无稿件 + 未签约 → 签约完成</h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- 第一步 -->
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-sm">1</div>
+                    <div class="ml-4 flex-1">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">进入页面 → 引导发布</h4>
+                            <div class="flex gap-3">
+                                <span class="bg-white border border-gray-300 rounded-lg px-4 py-2 text-sm">发布单集</span>
+                                <span class="text-gray-400 self-center">或</span>
+                                <span class="bg-white border border-gray-300 rounded-lg px-4 py-2 text-sm">创建合集</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 箭头 -->
+                <div class="flex justify-center"><span class="text-gray-400 text-2xl">↓</span></div>
+
+                <!-- 第二步 -->
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-sm">2</div>
+                    <div class="ml-4 flex-1">
+                        <div class="bg-orange-50 border border-orange-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">发布链路（沿用现有）</h4>
+                            <div class="grid grid-cols-2 gap-3 text-sm">
+                                <div class="bg-white rounded-lg p-3 border border-orange-200">
+                                    <span class="text-orange-600 font-medium">自动归类</span>
+                                    <p class="text-gray-600 mt-1">指定影视分区</p>
+                                </div>
+                                <div class="bg-white rounded-lg p-3 border border-orange-200">
+                                    <span class="text-orange-600 font-medium">自动带上</span>
+                                    <p class="text-gray-600 mt-1">活动话题 + 活动tag</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 箭头 -->
+                <div class="flex justify-center"><span class="text-gray-400 text-2xl">↓</span></div>
+
+                <!-- 第三步 -->
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-sm">3</div>
+                    <div class="ml-4 flex-1">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">发布完成 → 跳转页面</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-white border border-gray-300 rounded-lg px-3 py-1.5 text-sm">我的视频</span>
+                                <span class="bg-white border border-gray-300 rounded-lg px-3 py-1.5 text-sm">动画视频</span>
+                                <span class="bg-white border border-gray-300 rounded-lg px-3 py-1.5 text-sm">动画合集</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 箭头 -->
+                <div class="flex justify-center"><span class="text-gray-400 text-2xl">↓</span></div>
+
+                <!-- 第四步 -->
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-sm">4</div>
+                    <div class="ml-4 flex-1">
+                        <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-3">达标判断门槛</h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-white rounded-lg p-4 border-2 border-purple-300">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="font-medium text-gray-900">累计创作时长</span>
+                                        <span class="bg-purple-100 text-purple-800 text-xs font-bold px-2 py-1 rounded">创作者维度</span>
+                                    </div>
+                                    <p class="text-2xl font-bold text-purple-600">≥ 10分钟</p>
+                                </div>
+                                <div class="bg-white rounded-lg p-4 border-2 border-purple-300">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="font-medium text-gray-900">稿件播放量</span>
+                                        <span class="bg-purple-100 text-purple-800 text-xs font-bold px-2 py-1 rounded">稿件维度</span>
+                                    </div>
+                                    <p class="text-2xl font-bold text-purple-600">> 5,000 VV</p>
+                                </div>
+                            </div>
+                            <div class="mt-3 flex items-center gap-2 text-sm text-gray-600">
+                                <span class="text-red-500">未达标</span>
+                                <span>→ 继续创作，循环步骤2-4</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 箭头 -->
+                <div class="flex justify-center"><span class="text-gray-400 text-2xl">↓</span></div>
+
+                <!-- 第五步 -->
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-bold text-sm">5</div>
+                    <div class="ml-4 flex-1">
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">✅ 达标 → 展示「申请签约」入口</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 箭头 -->
+                <div class="flex justify-center"><span class="text-gray-400 text-2xl">↓</span></div>
+
+                <!-- 第六步 -->
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-sm">6</div>
+                    <div class="ml-4 flex-1">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">点击申请签约 → 填写表单</h4>
+                            <div class="flex gap-3">
+                                <span class="bg-white border border-gray-300 rounded-lg px-4 py-2 text-sm">👤 个人信息</span>
+                                <span class="bg-white border border-gray-300 rounded-lg px-4 py-2 text-sm">📁 合集信息</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 箭头 -->
+                <div class="flex justify-center"><span class="text-gray-400 text-2xl">↓</span></div>
+
+                <!-- 第七步 -->
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center text-white font-bold text-sm">7</div>
+                    <div class="ml-4 flex-1">
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">运营审核链路</h4>
+                            <div class="flex items-center gap-4">
+                                <div class="bg-white rounded-lg p-3 border border-yellow-300 text-center flex-1">
+                                    <span class="text-2xl">👨‍💼</span>
+                                    <p class="text-sm mt-1">运营审核</p>
+                                </div>
+                                <div class="text-gray-400">→</div>
+                                <div class="bg-white rounded-lg p-3 border border-yellow-300 text-center flex-1">
+                                    <span class="text-2xl">❌</span>
+                                    <p class="text-sm mt-1">不通过（通知用户）</p>
+                                </div>
+                                <div class="text-gray-400">或</div>
+                                <div class="bg-white rounded-lg p-3 border border-green-300 text-center flex-1">
+                                    <span class="text-2xl">✅</span>
+                                    <p class="text-sm mt-1">通过（继续）</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 箭头 -->
+                <div class="flex justify-center"><span class="text-gray-400 text-2xl">↓</span></div>
+
+                <!-- 第八步 -->
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center text-white font-bold text-sm">8</div>
+                    <div class="ml-4 flex-1">
+                        <div class="bg-indigo-50 border border-indigo-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-3">审核通过 → 签署合同</h4>
+                            <div class="bg-white rounded-lg p-4 border-2 border-indigo-300">
+                                <div class="flex items-center gap-2 mb-3">
+                                    <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2 py-1 rounded">关键决策</span>
+                                    <span class="font-semibold text-gray-900">创建合集时机：签署合同时</span>
+                                </div>
+                                <div class="bg-gray-50 rounded-lg p-3 mb-3">
+                                    <p class="text-sm text-gray-700 mb-2"><strong>弹窗提示：</strong></p>
+                                    <p class="text-sm text-gray-600">"您即将签署系列原创动画合同，需要先创建系列原创动画合集"</p>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex items-center gap-2 text-sm">
+                                        <span class="text-indigo-500">📁</span>
+                                        <span>创建系列原创动画合集</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-sm">
+                                        <span class="text-indigo-500">📋</span>
+                                        <span>提交备案信息：封面、物料、演员等</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 箭头 -->
+                <div class="flex justify-center"><span class="text-gray-400 text-2xl">↓</span></div>
+
+                <!-- 第九步 -->
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-sm">9</div>
+                    <div class="ml-4 flex-1">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">线上电子签约流程</h4>
+                            <div class="flex items-center gap-3">
+                                <span class="bg-white border border-gray-300 rounded-lg px-4 py-2 text-sm">🖊️ 电子签署</span>
+                                <span class="text-gray-400">→</span>
+                                <span class="bg-white border border-gray-300 rounded-lg px-4 py-2 text-sm">⚙️ 后台交互</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 箭头 -->
+                <div class="flex justify-center"><span class="text-gray-400 text-2xl">↓</span></div>
+
+                <!-- 第十步 -->
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-bold text-sm">10</div>
+                    <div class="ml-4 flex-1">
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">✅ 签约完成 → 查看合同</h4>
+                            <p class="text-sm text-gray-600">按钮变为「查看合同」</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 状态二流程 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 mb-8">
+            <div class="flex items-center mb-6">
+                <span class="bg-yellow-100 text-yellow-800 text-xs font-semibold px-3 py-1 rounded-full mr-3">状态二</span>
+                <h2 class="text-xl font-bold text-gray-900">有合格稿件 + 未签约 → 签约完成</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center text-white font-bold text-sm">1</div>
+                    <div class="ml-4 flex-1">
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">进入页面 → 直接展示合格稿件</h4>
+                            <div class="space-y-2 text-sm text-gray-700">
+                                <p>• 运营指定圈内容</p>
+                                <p>• 影视区 / 动画区指定tag下的内容</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center"><span class="text-gray-400 text-2xl">↓</span></div>
+
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-10 h-10 bg-yellow-500 rounded-full flex items-center justify-center text-white font-bold text-sm">2</div>
+                    <div class="ml-4 flex-1">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">UP主查看稿件</h4>
+                            <div class="flex items-center gap-2">
+                                <span class="bg-white border border-gray-300 rounded-lg px-3 py-1.5 text-sm">播放量 > 5,000</span>
+                                <span class="text-gray-400">→</span>
+                                <span class="bg-green-100 text-green-800 rounded-lg px-3 py-1.5 text-sm font-medium">触发申请签约入口</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center"><span class="text-gray-400 text-2xl">↓</span></div>
+
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-bold text-sm">3</div>
+                    <div class="ml-4 flex-1">
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-2">后续链路同「状态一」步骤6-10</h4>
+                            <p class="text-sm text-gray-600">申请签约 → 表单 → 审核 → 签署合同（创建合集+备案）→ 电子签 → 完成</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 状态三流程 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 mb-8">
+            <div class="flex items-center mb-6">
+                <span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full mr-3">状态三</span>
+                <h2 class="text-xl font-bold text-gray-900">有稿件 + 已签约</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-bold text-sm">1</div>
+                    <div class="ml-4 flex-1">
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-3">进入页面 → 展示动画合集列表</h4>
+                            <div class="grid grid-cols-3 gap-3">
+                                <div class="bg-white rounded-lg p-3 border border-gray-200 text-center">
+                                    <span class="text-2xl">📹</span>
+                                    <p class="text-sm mt-1">动画视频列表</p>
+                                </div>
+                                <div class="bg-white rounded-lg p-3 border border-gray-200 text-center">
+                                    <span class="text-2xl">📁</span>
+                                    <p class="text-sm mt-1">动画合集列表</p>
+                                </div>
+                                <div class="bg-white rounded-lg p-3 border border-gray-200 text-center">
+                                    <span class="text-2xl">📝</span>
+                                    <p class="text-sm mt-1">我的稿件</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center"><span class="text-gray-400 text-2xl">↓</span></div>
+
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-bold text-sm">2</div>
+                    <div class="ml-4 flex-1">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-3">按钮状态变更</h4>
+                            <div class="flex items-center gap-4">
+                                <div class="text-center">
+                                    <span class="bg-gray-200 text-gray-500 rounded-lg px-4 py-2 text-sm line-through">申请签约</span>
+                                    <p class="text-xs text-gray-400 mt-1">未签约</p>
+                                </div>
+                                <div class="text-gray-400 text-2xl">→</div>
+                                <div class="text-center">
+                                    <span class="bg-blue-500 text-white rounded-lg px-4 py-2 text-sm">签约管理</span>
+                                    <p class="text-xs text-gray-500 mt-1">已签约</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center"><span class="text-gray-400 text-2xl">↓</span></div>
+
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-bold text-sm">3</div>
+                    <div class="ml-4 flex-1">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-900 mb-3">签约管理 → 查看签约流程状态</h4>
+                            <div class="flex gap-3">
+                                <span class="bg-yellow-100 text-yellow-800 rounded-lg px-3 py-1.5 text-sm">签约中</span>
+                                <span class="bg-green-100 text-green-800 rounded-lg px-3 py-1.5 text-sm">已签约</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mt-2">在「动画合集列表」中查看签约状态</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关键决策 -->
+        <div class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl shadow-lg p-8 text-white mb-8">
+            <h2 class="text-2xl font-bold mb-6">🔑 关键产品决策</h2>
+            
+            <div class="bg-white/10 backdrop-blur rounded-xl p-6 mb-6">
+                <h3 class="text-lg font-semibold mb-3">创建合集时机：签署合同时</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white/10 rounded-lg p-4">
+                        <p class="text-sm opacity-80 mb-2">❌ 方案A：申请签约时</p>
+                        <p class="text-sm">提前创建，但此时还未确定能否通过审核签约</p>
+                    </div>
+                    <div class="bg-white/20 rounded-lg p-4 border-2 border-white/40">
+                        <p class="text-sm font-semibold mb-2">✅ 方案B：签署合同时（推荐）</p>
+                        <p class="text-sm">签署的是系列作品，合同必须涉及合集；此时已通过审核，签约确定性高</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur rounded-xl p-6">
+                <h3 class="text-lg font-semibold mb-3">签署合同弹窗内容</h3>
+                <div class="bg-white text-gray-800 rounded-lg p-4">
+                    <p class="font-medium mb-3">「系列原创动画合集创建」</p>
+                    <ul class="space-y-2 text-sm">
+                        <li>• 告知用户需要签署的是<strong>系列原创动画</strong></li>
+                        <li>• 需要先创建<strong>系列原创动画合集</strong></li>
+                        <li>• 同时提交<strong>备案信息</strong>：合集封面、物料、演员等</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 状态流转总图 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+            <h2 class="text-xl font-bold text-gray-900 mb-6">用户状态流转总图</h2>
+            
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <div class="text-center">
+                    <div class="bg-blue-100 text-blue-800 rounded-lg px-4 py-3 font-medium">未签约未发布</div>
+                </div>
+                <span class="text-gray-400">→</span>
+                <div class="text-center">
+                    <div class="bg-gray-100 text-gray-800 rounded-lg px-4 py-3 font-medium">发布中</div>
+                </div>
+                <span class="text-gray-400">→</span>
+                <div class="text-center">
+                    <div class="bg-yellow-100 text-yellow-800 rounded-lg px-4 py-3 font-medium">未达标</div>
+                </div>
+                <span class="text-gray-400">↻</span>
+                <div class="text-center">
+                    <div class="bg-green-100 text-green-800 rounded-lg px-4 py-3 font-medium">已达标</div>
+                </div>
+                <span class="text-gray-400">→</span>
+                <div class="text-center">
+                    <div class="bg-purple-100 text-purple-800 rounded-lg px-4 py-3 font-medium">申请签约</div>
+                </div>
+                <span class="text-gray-400">→</span>
+                <div class="text-center">
+                    <div class="bg-yellow-100 text-yellow-800 rounded-lg px-4 py-3 font-medium">审核中</div>
+                </div>
+                <span class="text-gray-400">→</span>
+                <div class="text-center">
+                    <div class="bg-indigo-100 text-indigo-800 rounded-lg px-4 py-3 font-medium">待签署</div>
+                </div>
+                <span class="text-gray-400">→</span>
+                <div class="text-center">
+                    <div class="bg-blue-100 text-blue-800 rounded-lg px-4 py-3 font-medium">签约中</div>
+                </div>
+                <span class="text-gray-400">→</span>
+                <div class="text-center">
+                    <div class="bg-green-100 text-green-800 rounded-lg px-4 py-3 font-medium">已签约</div>
+                </div>
+            </div>
+
+            <div class="mt-6 flex justify-center">
+                <div class="text-sm text-gray-500 bg-gray-50 rounded-lg px-4 py-2">
+                    <span class="font-medium">快捷路径：</span>
+                    <span class="text-yellow-600">未签约有稿件</span>
+                    <span class="mx-2">→</span>
+                    <span class="text-indigo-600">直接申请签约</span>
+                    <span class="mx-2">（跳过发布环节）</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页面结构对照 -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 mt-8">
+            <h2 class="text-xl font-bold text-gray-900 mb-6">页面结构对照表</h2>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="border-b-2 border-gray-200">
+                            <th class="text-left py-3 px-4 font-semibold text-gray-900">用户状态</th>
+                            <th class="text-left py-3 px-4 font-semibold text-gray-900">进入页面展示</th>
+                            <th class="text-left py-3 px-4 font-semibold text-gray-900">按钮状态</th>
+                            <th class="text-left py-3 px-4 font-semibold text-gray-900">核心列表</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-gray-100">
+                            <td class="py-3 px-4">
+                                <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-1 rounded">状态一</span>
+                                <p class="mt-1">无稿件+未签约</p>
+                            </td>
+                            <td class="py-3 px-4">发布引导</td>
+                            <td class="py-3 px-4">
+                                <span class="text-gray-400">—</span>
+                                <p class="text-xs text-gray-500">达标后显示「申请签约」</p>
+                            </td>
+                            <td class="py-3 px-4">我的稿件 / 动画视频 / 动画合集</td>
+                        </tr>
+                        <tr class="border-b border-gray-100">
+                            <td class="py-3 px-4">
+                                <span class="bg-yellow-100 text-yellow-800 text-xs font-semibold px-2 py-1 rounded">状态二</span>
+                                <p class="mt-1">有合格稿+未签约</p>
+                            </td>
+                            <td class="py-3 px-4">合格稿件列表</td>
+                            <td class="py-3 px-4">
+                                <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-1 rounded">申请签约</span>
+                            </td>
+                            <td class="py-3 px-4">我的稿件 / 动画视频 / 动画合集</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4">
+                                <span class="bg-green-100 text-green-800 text-xs font-semibold px-2 py-1 rounded">状态三</span>
+                                <p class="mt-1">有稿件+已签约</p>
+                            </td>
+                            <td class="py-3 px-4">动画合集列表</td>
+                            <td class="py-3 px-4">
+                                <span class="bg-green-100 text-green-800 text-xs font-semibold px-2 py-1 rounded">签约管理</span>
+                            </td>
+                            <td class="py-3 px-4">我的稿件 / 动画视频 / 动画合集<br/><span class="text-xs text-gray-500">（签约状态在合集列表查看）</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

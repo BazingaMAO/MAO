@@ -1,0 +1,186 @@
+{
+  "creator": "wangzihan07",
+  "material_type": "navigation",
+  "count": 3,
+  "items": [
+    {
+      "card_id": 184324,
+      "type": 3,
+      "title": "春晚-预热期2",
+      "desc": "",
+      "cover": {
+        "cover_type": 5,
+        "sun_pic": "",
+        "night_pic": "",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1770266241,
+      "mtime": 1771342532,
+      "c_uname": "wangzihan07",
+      "m_uname": "wumengjiao",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "兴趣房间",
+            "re_type": 1,
+            "re_value": "https://live.bilibili.com/p/html/cny-switch-room/index.html#/h5-list",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/0c2dec8e478bb1b23917c674e26bb263b3625206.png"
+          },
+          {
+            "title": "二创投稿",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/LnOeKRIDBIH9HJGM.html",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/a9b101ebae19810d9d42dba7f1a88f046e67b1db.png"
+          },
+          {
+            "title": "春晚官方",
+            "re_type": 1,
+            "re_value": "https://space.bilibili.com/501554611",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/9c66694141e2c116844e8d246d0187aae5ed293c.png"
+          },
+          {
+            "title": "B站春晚",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ep2801753",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/61fe251a34f6e8935c412bd298948cd0b664ac0f.png"
+          },
+          {
+            "title": "春晚话题",
+            "re_type": 1,
+            "re_value": "bilibili://m.bilibili.com/topic-detail?topic_id=1331907",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/85ca80fef2a76c219cfcfdd9af26ae395802807c.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 183761,
+      "type": 3,
+      "title": "春晚项目词预热期1",
+      "desc": "",
+      "cover": {
+        "cover_type": 5,
+        "sun_pic": "",
+        "night_pic": "",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1769768338,
+      "mtime": 1770278343,
+      "c_uname": "wangzihan07",
+      "m_uname": "wangzihan07",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "春节活动",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/jGSzgBKaqzDfC57Y.html",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/0c2dec8e478bb1b23917c674e26bb263b3625206.png"
+          },
+          {
+            "title": "二创投稿",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/SXWKb12ACImzcuG5.html",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/a9b101ebae19810d9d42dba7f1a88f046e67b1db.png"
+          },
+          {
+            "title": "春晚官方",
+            "re_type": 1,
+            "re_value": "https://space.bilibili.com/501554611",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/9c66694141e2c116844e8d246d0187aae5ed293c.png"
+          },
+          {
+            "title": "往届春晚",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/list/sl80528?navhide=1",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/61fe251a34f6e8935c412bd298948cd0b664ac0f.png"
+          },
+          {
+            "title": "春晚话题",
+            "re_type": 1,
+            "re_value": "bilibili://m.bilibili.com/topic-detail?topic_id=1331907",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/85ca80fef2a76c219cfcfdd9af26ae395802807c.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 183633,
+      "type": 3,
+      "title": "春晚金刚位测试",
+      "desc": "",
+      "cover": {
+        "cover_type": 5,
+        "sun_pic": "",
+        "night_pic": "",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1769680155,
+      "mtime": 1769745555,
+      "c_uname": "wangzihan07",
+      "m_uname": "wangzihan07",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "预约直播",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/jGSzgBKaqzDfC57Y.html",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/0c2dec8e478bb1b23917c674e26bb263b3625206.png"
+          },
+          {
+            "title": "二创投稿",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/era/jGSzgBKaqzDfC57Y.html",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/06f1a5f2000c7aa71ebfa309d0f95aae3f0533ca.png"
+          },
+          {
+            "title": "春晚官方",
+            "re_type": 1,
+            "re_value": "https://space.bilibili.com/501554611",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/a7f775d3e19bbe4f43f472cbd22f34f0a61d2eb6.png"
+          },
+          {
+            "title": "往届春晚",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/list/sl80528?navhide=1",
+            "deletable": 0,
+            "pic_url": "http://i0.hdslb.com/bfs/archive/f2a1c55239dbf4af8d7c871c43329bac6c9f2c5c.png"
+          }
+        ]
+      },
+      "navigation_count": null
+    }
+  ]
+}

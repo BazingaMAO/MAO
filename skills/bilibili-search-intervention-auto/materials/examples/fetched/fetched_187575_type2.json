@@ -1,0 +1,36 @@
+{
+  "id": 187575,
+  "title": "【B站论坛】咒术回战小站",
+  "deleted": 0,
+  "cover": {
+    "cover_type": 2,
+    "cover_pic_url": "http://i0.hdslb.com/bfs/archive/5b9ef5f744c1ece68b8b839515045d5601f6ed80.jpg",
+    "theme_color": "#102B49",
+    "countdown_time": 0,
+    "countdown_pic_url": "",
+    "countdown_num_pic_url": "",
+    "countdown_num_color": "",
+    "countdown_time_color": "",
+    "button_type": 1,
+    "reserve_type": 0,
+    "reserve_value": "",
+    "button_pic_url": "",
+    "reserve_button_pic_url": "",
+    "fold_mode": 0,
+    "fold_count": 0,
+    "fold_title": ""
+  },
+  "jump": {
+    "jump_url": "https://www.bilibili.com/bubble/home/16?from_spmid=search.search-result.search-card.all",
+    "countdown_jump_url": ""
+  },
+  "extra_info": {
+    "is_show_title": false,
+    "is_avoidance": true,
+    "content": []
+  },
+  "ctime": 1773134898,
+  "mtime": 1773134898,
+  "c_uname": "chennuo01",
+  "m_uname": "chennuo01"
+}

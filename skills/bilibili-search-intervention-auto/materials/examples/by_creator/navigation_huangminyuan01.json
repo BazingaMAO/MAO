@@ -1,0 +1,166 @@
+{
+  "creator": "huangminyuan01",
+  "material_type": "navigation",
+  "fetch_time": "2026-03-16T17:39:08.558180",
+  "count": 3,
+  "items": [
+    {
+      "card_id": 184320,
+      "type": 3,
+      "title": "凡人修仙传春节",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "http://i0.hdslb.com/bfs/archive/1b84016d01a1c5379b28f9696242fbc90da23e3f.png",
+        "night_pic": "http://i0.hdslb.com/bfs/archive/1b84016d01a1c5379b28f9696242fbc90da23e3f.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1770265106,
+      "mtime": 1771298086,
+      "c_uname": "huangminyuan01",
+      "m_uname": "tanqisheng",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "官方账号",
+            "re_type": 1,
+            "re_value": "https://space.bilibili.com/557818222",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "春节限免",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ep785516",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "拜年纪",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/festival/bnj2026?bvid=BV18sZ7BGEtz&spm_id_from=333.337.search-card.all.click",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "新春会",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/video/BV1n6Z7BwE8g",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 67901,
+      "type": 3,
+      "title": "时光代理人第二季",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "https://i0.hdslb.com/bfs/legacy/cba1b54cbd1997520babfc82f62cfb68973b3943.png",
+        "night_pic": "https://i0.hdslb.com/bfs/legacy/cba1b54cbd1997520babfc82f62cfb68973b3943.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1689263084,
+      "mtime": 1689830041,
+      "c_uname": "huangminyuan01",
+      "m_uname": "xujiayun",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "第二季",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ep759421",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "时光官网",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/linkclick",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "时光照相馆",
+            "re_type": 1,
+            "re_value": "https://m.bilibili.com/doria/time-agents.html?navhide=1",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    },
+    {
+      "card_id": 7812,
+      "type": 3,
+      "title": "《三体》动画定档PV",
+      "desc": "",
+      "cover": {
+        "cover_type": 2,
+        "sun_pic": "https://i0.hdslb.com/bfs/legacy/56d974966575efc7acefc0016e256bcb53ca88c2.png",
+        "night_pic": "https://i0.hdslb.com/bfs/legacy/56d974966575efc7acefc0016e256bcb53ca88c2.png",
+        "width": 0,
+        "height": 0,
+        "color_type": 0,
+        "color_value": ""
+      },
+      "ctime": 1668501401,
+      "mtime": 1671851791,
+      "c_uname": "huangminyuan01",
+      "m_uname": "xujiayun",
+      "navigation": {
+        "module_count": 4,
+        "children": null,
+        "inline_children": null,
+        "pic_children": [
+          {
+            "title": "前往官网",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/3",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "大刘解读",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/bangumi/play/ss39863",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "科幻季",
+            "re_type": 1,
+            "re_value": "https://www.bilibili.com/blackboard/2022ScienceFiction_W.html",
+            "deletable": 0,
+            "pic_url": ""
+          },
+          {
+            "title": "面壁计划",
+            "re_type": 1,
+            "re_value": "https://m.bilibili.com/doria/three-body-face-wall.html",
+            "deletable": 0,
+            "pic_url": ""
+          }
+        ]
+      },
+      "navigation_count": null
+    }
+  ]
+}

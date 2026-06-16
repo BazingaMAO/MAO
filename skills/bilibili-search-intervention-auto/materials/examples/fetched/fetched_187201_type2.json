@@ -1,0 +1,36 @@
+{
+  "id": 187201,
+  "title": "【B站论坛】宝可梦Pokopia小站",
+  "deleted": 0,
+  "cover": {
+    "cover_type": 2,
+    "cover_pic_url": "http://i0.hdslb.com/bfs/archive/470ba54a42bf5328a9c5789265ccd02abf43bde9.jpg",
+    "theme_color": "#b6cb7c",
+    "countdown_time": 0,
+    "countdown_pic_url": "",
+    "countdown_num_pic_url": "",
+    "countdown_num_color": "",
+    "countdown_time_color": "",
+    "button_type": 1,
+    "reserve_type": 0,
+    "reserve_value": "",
+    "button_pic_url": "",
+    "reserve_button_pic_url": "",
+    "fold_mode": 0,
+    "fold_count": 0,
+    "fold_title": ""
+  },
+  "jump": {
+    "jump_url": "https://www.bilibili.com/bubble/home/19?from_spmid=search.search-result.search-card.all",
+    "countdown_jump_url": ""
+  },
+  "extra_info": {
+    "is_show_title": false,
+    "is_avoidance": true,
+    "content": []
+  },
+  "ctime": 1772786349,
+  "mtime": 1772786349,
+  "c_uname": "dingyi",
+  "m_uname": "dingyi"
+}

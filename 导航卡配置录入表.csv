@@ -1,0 +1,64 @@
+导航卡配置录入表
+
+=== 一、基础配置 ===
+配置项,填写值,说明,示例
+卡片标题*,,,2026大年初一联欢会-导航卡
+卡片类型,,固定值：图文导航卡（type=3）,图文导航卡
+卡片模式*,,节点数量：2/3/4/5/6/8/10,4
+卡片样式*,,①节点背景图 ②节点自定义图 ③顶bar背景图 ④【金刚位样式】,金刚位样式
+
+=== 二、样式配置 ===
+配置项,填写值,说明,适用样式
+节点色,,1-8（8种颜色）,"节点背景图、顶bar背景图"
+日间背景图,,图片URL,"节点自定义图"
+夜间背景图,,图片URL,"节点自定义图"
+
+=== 三、导航项配置 ===
+序号,展示文案*,跳转类型*,跳转链接*,背景图URL（金刚位必填）
+1,,,,http://i0.hdslb.com/bfs/archive/btn1.jpg
+2,,,,http://i0.hdslb.com/bfs/archive/btn2.jpg
+3,,,,http://i0.hdslb.com/bfs/archive/btn3.jpg
+4,,,,http://i0.hdslb.com/bfs/archive/btn4.jpg
+5,,,,
+6,,,,
+7,,,,
+8,,,,
+9,,,,
+10,,,,
+
+=== 跳转类型对照 ===
+类型值,含义
+1,URL链接
+2,视频
+3,专栏
+4,活动
+5,话题
+
+=== 节点色对照 ===
+color_type,颜色名称,色值
+1,紫色,#8B7CB3
+2,蓝色,#6B8EC7
+3,青色,#7AB8C7
+4,绿色,#7BC4A8
+5,黄绿,#B8C47B
+6,黄色,#C4A87B
+7,粉色,#C47B8E
+8,淡紫,#B8A8C4
+
+=== 图片规格 ===
+用途,尺寸,格式,大小限制
+节点自定义图背景,1053×204,JPG/PNG,≤5M
+金刚位按钮背景图,1053×204,JPG/PNG,≤5M
+
+=== 填写示例（金刚位样式-4个按钮）===
+卡片标题: 2026大年初一联欢会-导航卡
+卡片模式: 4
+卡片样式: 金刚位样式
+节点色: （金刚位样式不需要）
+日间背景图: （金刚位样式不需要）
+夜间背景图: （金刚位样式不需要）
+
+按钮1: 嘉宾阵容 | 1 | https://www.bilibili.com/blackboard/guest.html | http://i0.hdslb.com/bfs/archive/btn1.jpg
+按钮2: 节目单 | 1 | https://www.bilibili.com/blackboard/program.html | http://i0.hdslb.com/bfs/archive/btn2.jpg
+按钮3: 二创 | 1 | https://www.bilibili.com/topic/creation.html | http://i0.hdslb.com/bfs/archive/btn3.jpg
+按钮4: 讨论 | 1 | https://www.bilibili.com/v/topic/detail?topic_id=xxx | http://i0.hdslb.com/bfs/archive/btn4.jpg

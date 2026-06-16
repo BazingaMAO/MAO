@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UP动画剧场公告</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #f5f6fa;
+            color: #333;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* 顶部导航 */
+        .header {
+            background: #fff;
+            padding: 0 20px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e3e5e7;
+        }
+        .logo {
+            font-size: 18px;
+            font-weight: 600;
+            color: #18191c;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo img {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+        .nav-link {
+            font-size: 14px;
+            color: #61666d;
+            text-decoration: none;
+        }
+        .nav-link:hover {
+            color: #00a1d6;
+        }
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #fff;
+            border: 1px solid #e3e5e7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .avatar img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+        }
+        .username {
+            font-size: 14px;
+            color: #18191c;
+        }
+
+        /* 主体布局 */
+        .layout {
+            display: flex;
+            padding-top: 64px;
+            min-height: 100vh;
+        }
+
+        /* 左侧边栏 */
+        .sidebar {
+            width: 260px;
+            background: #fff;
+            border-right: 1px solid #e3e5e7;
+            position: fixed;
+            left: 0;
+            top: 64px;
+            bottom: 0;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+        .sidebar-group {
+            margin-bottom: 8px;
+        }
+        .sidebar-group-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #18191c;
+            padding: 12px 20px 8px;
+        }
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar-menu-item {
+            display: block;
+            padding: 10px 20px;
+            font-size: 14px;
+            color: #61666d;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        .sidebar-menu-item:hover {
+            color: #00a1d6;
+            background: #f5f6fa;
+        }
+        .sidebar-menu-item.active {
+            color: #00a1d6;
+            background: #e8f6fc;
+            border-left-color: #00a1d6;
+            font-weight: 500;
+        }
+
+        /* 右侧内容区 */
+        .main-content {
+            flex: 1;
+            margin-left: 260px;
+            padding: 32px 40px;
+            max-width: 960px;
+        }
+        .content-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .content-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .content-section h1 {
+            color: #333;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .content-section h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin: 35px 0 15px;
+        }
+        .content-section h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            margin: 25px 0 10px;
+        }
+        .content-section p {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+        .content-section p strong { font-weight: 600; }
+        .content-section ul {
+            margin: 12px 0 12px 0;
+            padding: 0;
+            list-style: none;
+        }
+        .content-section li {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 8px;
+            padding-left: 16px;
+            position: relative;
+            text-align: justify;
+        }
+        .content-section li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        .content-section ol {
+            margin: 12px 0 12px 0;
+            padding: 0 0 0 20px;
+            list-style: decimal;
+        }
+        .content-section ol li {
+            padding-left: 0;
+            margin-bottom: 8px;
+        }
+        .content-section ol li::before {
+            display: none;
+        }
+        .content-section a {
+            color: #00A1D6;
+            text-decoration: none;
+        }
+        .content-section a:hover {
+            text-decoration: underline;
+        }
+        .content-section table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+        .content-section th {
+            background: #f5f5f5;
+            color: #333;
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: 600;
+            border: 1px solid #e0e0e0;
+        }
+        .content-section td {
+            padding: 10px 12px;
+            border: 1px solid #e0e0e0;
+            vertical-align: top;
+            line-height: 1.6;
+        }
+        .content-section tr:nth-child(even) { background: #fafafa; }
+        .warning {
+            color: #ff4d4f;
+            font-weight: 600;
+        }
+        .success {
+            color: #52c41a;
+        }
+        .fail {
+            color: #999;
+        }
+        .highlight {
+            background: #fffbe6;
+            border: 1px solid #ffe58f;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin: 16px 0;
+        }
+        .highlight p {
+            margin-bottom: 0;
+        }
+        .doc-img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 16px 0;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 40px;
+        }
+        .footer-logo {
+            width: 60px;
+            opacity: 0.3;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main-content { margin-left: 0; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="logo">
+            <img src="https://i0.hdslb.com/bfs/activity-plat/static/20260421/e803d998c2d355f34ad8c36a6a729045/uhOaJdeHo5.png" alt="logo" style="width: 24px; height: 24px; border-radius: 6px;">
+            <span>UP动画剧场</span>
+        </div>
+        <div class="user-info">
+            <nav class="nav-links">
+                <a href="#" class="nav-link" style="margin-left: 240px;">帮助中心</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主体布局 -->
+    <div class="layout">
+        <!-- 左侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-group">
+                <div class="sidebar-group-title">UP动画剧场公告</div>
+                <ul class="sidebar-menu">
+                    <li class="sidebar-menu-item active" onclick="switchSection('signing', this)">一、如何完成剧集签约</li>
+                    <li class="sidebar-menu-item" onclick="switchSection('incentive', this)">二、激励金发放规则</li>
+                    <li class="sidebar-menu-item" onclick="switchSection('revenue', this)">三、收益明细与计算规则</li>
+                    <li class="sidebar-menu-item" onclick="switchSection('settlement', this)">四、结算规则</li>
+                    <li class="sidebar-menu-item" onclick="switchSection('rights', this)">五、平台权利保留条款</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- 右侧内容区 -->
+        <main class="main-content">
+
+            <!-- 一、如何完成剧集签约 -->
+            <div class="content-section active" id="section-signing">
+                <h1>一、如何完成剧集签约</h1>
+                <img src="https://i0.hdslb.com/bfs/activity-plat/static/20260608/ac42a64944b270ce34d21d3ee72bfd10/6H8FEeET6G.jpg" alt="3步完成剧集签约流程图" class="doc-img">
+            </div>
+
+            <!-- 二、激励金发放规则 -->
+            <div class="content-section" id="section-incentive">
+                <h1>二、激励金发放规则</h1>
+
+                <h3>1. 激励覆盖范围</h3>
+                <table>
+                    <tr>
+                        <th style="width: 120px;">条件</th>
+                        <th>说明</th>
+                    </tr>
+                    <tr>
+                        <td><strong>激励资格</strong></td>
+                        <td>剧集壳内单集时长≥3分钟的剧集正片可参与激励金计算</td>
+                    </tr>
+                    <tr>
+                        <td><strong>非激励范围</strong></td>
+                        <td>时长＜3分钟的稿件、PV、花絮、不属于剧集的内容等请不要放入专属合集且不参与激励金发放</td>
+                    </tr>
+                </table>
+
+                <h3>2. 增量计价原则</h3>
+                <table>
+                    <tr>
+                        <th style="width: 120px;">内容类型</th>
+                        <th style="width: 280px;">激励范围</th>
+                        <th>处理方式</th>
+                    </tr>
+                    <tr>
+                        <td><strong>新增内容</strong></td>
+                        <td>加入独家/首发合作计划后新发布的剧集</td>
+                        <td><span class="success">✅ 正常发放激励金</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>存量内容</strong></td>
+                        <td>加入计划前已发布在其他平台的存量剧集</td>
+                        <td><span class="fail">❌ 不强制下架，但也不发放激励金</span></td>
+                    </tr>
+                </table>
+                <div class="highlight">
+                    <p><strong>特殊操作：</strong>若UP主希望全系列统一计价，可选择全网下架存量内容 → 重新走剧集签约 → 则全系列按新内容计入激励。</p>
+                </div>
+
+                <h3>3. 播放激励金——时间计算规则</h3>
+                <p><strong>起算时点：</strong>单稿件从签约成功时间开始计算，发布90天后停止计算</p>
+                <p><strong>前置条件（必须同时满足）：</strong></p>
+                <ul>
+                    <li>① 通过剧集签约内容审核</li>
+                    <li>② 完成合同签约</li>
+                    <li>③ 完成剧集备案</li>
+                </ul>
+                <p><span class="warning">⚠️ 重要提示：</span>以签约成功时间开始计算，存量稿件新增播放量也会加入统计。同一个剧集成功签约激励计划后，该剧集壳内的稿件将自动申请。</p>
+            </div>
+
+            <!-- 三、收益明细与计算规则 -->
+            <div class="content-section" id="section-revenue">
+                <h1>三、收益明细与计算规则</h1>
+                <img src="https://i0.hdslb.com/bfs/activity-plat/static/20260608/ac42a64944b270ce34d21d3ee72bfd10/5t03R3FnRx.jpg" alt="签约后4大权益说明图" class="doc-img">
+                <p><strong>总收益 = max（基础保底金额，时长分成收益）+ 算力补贴 + 版权收益分成</strong></p>
+
+                <h3>1. 播放变现</h3>
+                <p>播放变现 = 有效观看时长分账 × 连更奖励</p>
+                <div class="highlight">
+                    <p><strong>连更奖励说明：</strong>按照剧集（合集）维度，月更3次及以上即可获得额外奖励</p>
+                </div>
+
+                <h3>2. 算力补贴</h3>
+                <table>
+                    <tr>
+                        <th style="width: 120px;">分类</th>
+                        <th>计算逻辑</th>
+                    </tr>
+                    <tr>
+                        <td><strong>算力补贴</strong></td>
+                        <td>首次入驻，剧集独播且通过内容审核，送价值3000元等额积分；<br>单剧集累计有效播放破100万，送价值2000元等额积分；<br>单剧集累计有效播放破300万，再送5000元等额积分。</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 四、结算规则 -->
+            <div class="content-section" id="section-settlement">
+                <h1>四、结算规则</h1>
+                <table>
+                    <tr>
+                        <th style="width: 120px;">分类</th>
+                        <th>计算逻辑</th>
+                    </tr>
+                    <tr>
+                        <td><strong>结算规则</strong></td>
+                        <td>按月统计「当月新增有效时长」，不累计历史数据，单稿件从签约时间开始计算，发布90天后停止计算；<br>根据稿件流量商业价值 × 激励系数综合计算，单稿件收入上限值30万元人民币。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>结算周期</strong></td>
+                        <td>按T+1自然月结算</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- 五、平台权利保留条款 -->
+            <div class="content-section" id="section-rights">
+                <h1>五、平台权利保留条款</h1>
+                <table>
+                    <tr>
+                        <th style="width: 120px;">权利类型</th>
+                        <th>适用情形</th>
+                    </tr>
+                    <tr>
+                        <td><strong>激励金回撤权</strong></td>
+                        <td>稿件经复核不符合平台要求（如质量不达标、素材重复投稿、数据异常等）</td>
+                    </tr>
+                    <tr>
+                        <td><strong>内容撤回权</strong></td>
+                        <td>稿件存在违规内容（包括但不限于版权侵权、低俗违规、虚假宣传、盗搬作品等），平台有权后置撤回并追回已发放激励金</td>
+                    </tr>
+                </table>
+
+                <ul style="margin-top: 24px;">
+                    <li><strong>规则生效：</strong>本规则自发布之日起执行，平台保留根据业务发展调整规则的权利，调整前将通过官方渠道公告。</li>
+                    <li><strong>最终解释权：</strong>本规则最终解释权归短动画开放平台所有。</li>
+                </ul>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        function switchSection(sectionId, element) {
+            // 隐藏所有内容区
+            document.querySelectorAll('.content-section').forEach(s => {
+                s.classList.remove('active');
+            });
+            // 显示目标内容区
+            document.getElementById('section-' + sectionId).classList.add('active');
+
+            // 更新侧边栏选中状态
+            document.querySelectorAll('.sidebar-menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            element.classList.add('active');
+        }
+    </script>
+</body>
+</html>

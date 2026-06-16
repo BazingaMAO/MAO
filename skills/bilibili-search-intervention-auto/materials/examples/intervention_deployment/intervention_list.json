@@ -1,0 +1,2634 @@
+{
+  "code": 0,
+  "message": "0",
+  "ttl": 1,
+  "data": {
+    "data": [
+      {
+        "spread_id": 1263003,
+        "card_type": 17,
+        "start_time": "2026-03-13 19:00:00",
+        "end_time": "2026-03-13 20:30:00",
+        "operator_id": 0,
+        "operator_name": "lijieda",
+        "article_id": "27354807",
+        "card_id": 0,
+        "title": "《鸣潮》3.2版本前瞻通讯",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 0,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "热搜干预",
+        "position": -2,
+        "is_cycle": 0,
+        "check": 5,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 1428,
+        "group_name": "游戏直播—运营一组",
+        "labels": [
+          "21"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":0,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":null,\"card_id\":0,\"business_group\":\"游戏直播—运营一组\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":4,\"is_display_comments\":true,\"comment_ids\":[],\"business_group_id\":1428}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "鸣潮3.2版本前瞻通讯"
+        ],
+        "extra_info": {
+          "show_more": 0,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": null,
+          "card_id": 0,
+          "business_group": "游戏直播—运营一组",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 4,
+          "is_display_comments": true,
+          "comment_ids": [],
+          "business_group_id": 1428
+        },
+        "uid": "0",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262471,
+        "card_type": 6,
+        "start_time": "2026-03-13 19:42:38",
+        "end_time": "2026-03-30 00:00:00",
+        "operator_id": 33433,
+        "operator_name": "rongzhixu",
+        "article_id": "165439",
+        "card_id": 0,
+        "title": "王者荣耀挑杯主播邀请赛",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 0,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "活动热搜干预",
+        "position": 1,
+        "is_cycle": 0,
+        "check": 1,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 1430,
+        "group_name": "游戏直播—运营三组",
+        "labels": [
+          "9"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":1430}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          },
+          {
+            "plat": "91",
+            "conditions": "gt",
+            "build": "8219999"
+          }
+        ],
+        "queries": [
+          "挑杯主播预选赛",
+          "王者荣耀挑杯",
+          "王者荣耀挑战者杯",
+          "挑战者杯",
+          "挑杯",
+          "赖神",
+          "梦之队"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 1430
+        },
+        "uid": "33433",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1263014,
+        "card_type": 4,
+        "start_time": "2026-03-13 20:00:00",
+        "end_time": "2026-03-14 20:00:00",
+        "operator_id": 0,
+        "operator_name": "v_wuziying",
+        "article_id": "116220875513318",
+        "card_id": 0,
+        "title": "《鸣潮》3.2版本PV | 于影中启明的决心",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "热搜干预",
+        "position": -2,
+        "is_cycle": 0,
+        "check": 2,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 1418,
+        "group_name": "游戏商业广告运营",
+        "labels": [
+          "21"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":0,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":null,\"card_id\":0,\"business_group\":\"游戏商业广告运营\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":4,\"is_display_comments\":false,\"comment_ids\":[],\"business_group_id\":1418}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "鸣潮3.2版本PV"
+        ],
+        "extra_info": {
+          "show_more": 0,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": null,
+          "card_id": 0,
+          "business_group": "游戏商业广告运营",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 4,
+          "is_display_comments": false,
+          "comment_ids": [],
+          "business_group_id": 1418
+        },
+        "uid": "0",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262939,
+        "card_type": 6,
+        "start_time": "2026-03-13 17:21:14",
+        "end_time": "2026-12-01 10:00:00",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "154484",
+        "card_id": 0,
+        "title": "北大刘淼副教授带你从头学俄语 零基础掌握俄语听力",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 2,
+        "is_cycle": 0,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "俄语入门听力"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262941,
+        "card_type": 6,
+        "start_time": "2026-03-13 17:21:51",
+        "end_time": "2026-12-01 10:00:00",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "158270",
+        "card_id": 0,
+        "title": "超有效的日常英语学习法",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 2,
+        "is_cycle": 0,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "英语课教学视频"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262942,
+        "card_type": 6,
+        "start_time": "2026-03-13 17:22:42",
+        "end_time": "2026-12-01 10:00:00",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "162276",
+        "card_id": 0,
+        "title": "从零基础到jlpt学神，最全的日语教程！",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 4,
+        "is_cycle": 0,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "jlpt"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262956,
+        "card_type": 6,
+        "start_time": "2026-03-13 17:34:07",
+        "end_time": "2026-03-18 23:59:59",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "146324",
+        "card_id": 0,
+        "title": "不花一分钱 北外教授教你快速掌握日语词汇规则",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 4,
+        "is_cycle": 0,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "日语词汇"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262959,
+        "card_type": 6,
+        "start_time": "2026-03-13 17:36:30",
+        "end_time": "2026-03-18 23:59:59",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "165397",
+        "card_id": 0,
+        "title": "俄语单词能力进阶：从死记硬背到举一反三",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 4,
+        "is_cycle": 0,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "俄语单词"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262936,
+        "card_type": 6,
+        "start_time": "2026-03-13 17:20:19",
+        "end_time": "2026-12-01 10:00:00",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "164878",
+        "card_id": 0,
+        "title": "雅思全科冲7，前考官带练",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 2,
+        "is_cycle": 0,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "雅思口语素材",
+          "雅思口语题库"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262940,
+        "card_type": 6,
+        "start_time": "2026-03-13 17:21:14",
+        "end_time": "2026-12-01 10:00:00",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "165132",
+        "card_id": 0,
+        "title": "西语听力从零直达C1",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 2,
+        "is_cycle": 0,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "西语听力"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262954,
+        "card_type": 6,
+        "start_time": "2026-03-13 17:31:22",
+        "end_time": "2026-03-18 23:59:59",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "146316",
+        "card_id": 0,
+        "title": "【不花一分钱】和北外教授、京都大学博士一起学日语",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 4,
+        "is_cycle": 0,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "日语0-n1"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262945,
+        "card_type": 6,
+        "start_time": "2026-03-13 17:23:58",
+        "end_time": "2026-12-01 10:00:00",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "162273",
+        "card_id": 0,
+        "title": "德语听力磨耳朵，轻松到B2",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 4,
+        "is_cycle": 0,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "德语磨耳朵"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262957,
+        "card_type": 6,
+        "start_time": "2026-03-13 17:30:56",
+        "end_time": "2026-03-18 23:59:59",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "146377",
+        "card_id": 0,
+        "title": "超专业！北外教授带你一路搞定韩语6级",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 4,
+        "is_cycle": 0,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "韩语听力"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1260306,
+        "card_type": 6,
+        "start_time": "2026-03-13 18:45:54",
+        "end_time": "2026-03-19 23:59:59",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "163253",
+        "card_id": 0,
+        "title": "计算机视觉(系统课程+学习资料+答疑交流)",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 4,
+        "is_cycle": 1,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "计算机视觉"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262953,
+        "card_type": 6,
+        "start_time": "2026-03-13 17:27:14",
+        "end_time": "2026-12-01 10:00:00",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "154969",
+        "card_id": 0,
+        "title": "真实商务英语口语情景对话，模仿跟练",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 4,
+        "is_cycle": 0,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "商务英语磨耳朵"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262930,
+        "card_type": 6,
+        "start_time": "2026-03-13 17:19:43",
+        "end_time": "2026-12-01 10:00:00",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "162449",
+        "card_id": 0,
+        "title": "跟完这个，你的口语和发音会进步的吓人的！",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 2,
+        "is_cycle": 0,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "英语发音跟读"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262943,
+        "card_type": 6,
+        "start_time": "2026-03-13 17:22:42",
+        "end_time": "2026-12-01 10:00:00",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "162277",
+        "card_id": 0,
+        "title": "学日语本源，轻松过N2",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 4,
+        "is_cycle": 0,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "n2",
+          "本源日语",
+          "日语词根",
+          "日语词源"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262983,
+        "card_type": 6,
+        "start_time": "2026-03-13 18:15:51",
+        "end_time": "2026-03-19 23:59:59",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "165044",
+        "card_id": 0,
+        "title": "人工智能(系统课程+学习资料+答疑交流)",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 4,
+        "is_cycle": 1,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "人工智能"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262944,
+        "card_type": 6,
+        "start_time": "2026-03-13 17:23:24",
+        "end_time": "2026-12-01 10:00:00",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "162279",
+        "card_id": 0,
+        "title": "日语菊岛词根词源日语网课",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 4,
+        "is_cycle": 0,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "词源词根"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262970,
+        "card_type": 6,
+        "start_time": "2026-03-16 12:00:00",
+        "end_time": "2026-03-31 23:59:00",
+        "operator_id": 4815,
+        "operator_name": "sunminjie",
+        "article_id": "165430",
+        "card_id": 0,
+        "title": "首届世界性总选举",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 2,
+        "is_cycle": 0,
+        "check": 2,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 298,
+        "group_name": "游戏事业部-市场",
+        "labels": [
+          "9"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":298}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          },
+          {
+            "plat": "91",
+            "conditions": "gt",
+            "build": "8219999"
+          }
+        ],
+        "queries": [
+          "邦邦周边",
+          "星光茶话会周边",
+          "邦邦世界总选",
+          "邦邦世界总选举"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 298
+        },
+        "uid": "4815",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262958,
+        "card_type": 6,
+        "start_time": "2026-03-13 17:29:24",
+        "end_time": "2026-12-01 10:00:00",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "165237",
+        "card_id": 0,
+        "title": "法语发音最轻松的打开方式",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 4,
+        "is_cycle": 0,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "法语发音"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262979,
+        "card_type": 6,
+        "start_time": "2026-03-13 18:05:44",
+        "end_time": "2026-12-01 10:00:00",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "165246",
+        "card_id": 0,
+        "title": "雅思逆袭计划：原来5.5到7分，可以这么简单！",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 4,
+        "is_cycle": 1,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "雅思阅读"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262935,
+        "card_type": 6,
+        "start_time": "2026-03-13 17:19:43",
+        "end_time": "2026-12-01 10:00:00",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "162519",
+        "card_id": 0,
+        "title": "美式英语跟读训练营",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 2,
+        "is_cycle": 0,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "美式英语口语发音"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262825,
+        "card_type": 6,
+        "start_time": "2026-03-13 18:11:51",
+        "end_time": "2026-03-19 23:59:59",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "165054",
+        "card_id": 0,
+        "title": "计算机视觉(系统课程+学习资料+答疑交流)",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 4,
+        "is_cycle": 1,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "计算机视觉"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262947,
+        "card_type": 6,
+        "start_time": "2026-03-13 17:24:54",
+        "end_time": "2026-12-01 10:00:00",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "163746",
+        "card_id": 0,
+        "title": "小白学多久能到N4？",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 4,
+        "is_cycle": 0,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "n4"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262949,
+        "card_type": 6,
+        "start_time": "2026-03-13 17:26:12",
+        "end_time": "2026-12-01 10:00:00",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "163770",
+        "card_id": 0,
+        "title": "清华日语专家全程亲授",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 4,
+        "is_cycle": 0,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "日语"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262832,
+        "card_type": 6,
+        "start_time": "2026-03-13 18:15:51",
+        "end_time": "2026-03-19 23:59:59",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "163243",
+        "card_id": 0,
+        "title": "人工智能(系统课程+学习资料+答疑交流)",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 4,
+        "is_cycle": 1,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "人工智能"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262822,
+        "card_type": 6,
+        "start_time": "2026-03-13 17:18:18",
+        "end_time": "2026-12-01 10:00:00",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "162449",
+        "card_id": 0,
+        "title": "跟完这个，你的口语和发音会进步的吓人的！",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 7,
+        "is_cycle": 0,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "成人英语零基础 自学"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262950,
+        "card_type": 6,
+        "start_time": "2026-03-13 17:26:12",
+        "end_time": "2026-12-01 10:00:00",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "125257",
+        "card_id": 0,
+        "title": "【外教带你学】韩语零基础直达口语流利",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 4,
+        "is_cycle": 0,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "韩语发音"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      },
+      {
+        "spread_id": 1262938,
+        "card_type": 6,
+        "start_time": "2026-03-13 17:21:14",
+        "end_time": "2026-12-01 10:00:00",
+        "operator_id": 29536,
+        "operator_name": "jiangshiqi01",
+        "article_id": "162265",
+        "card_id": 0,
+        "title": "俄语高考想拿高分？来参加这个俄语零基础特训",
+        "img_url": "",
+        "redirect_url": "",
+        "valid_status": 1,
+        "deliver_status": 1,
+        "del_status": 0,
+        "apply_reason": "",
+        "position": 2,
+        "is_cycle": 0,
+        "check": 4,
+        "card": 1,
+        "rec_reason": "",
+        "search_group": "main_search",
+        "platform": 1,
+        "plan_id": 0,
+        "group_id": 796,
+        "group_name": "春华",
+        "labels": [
+          "13"
+        ],
+        "refuse_reason": "",
+        "comet_process_id": "",
+        "extra": "{\"show_more\":1,\"show_title\":\"\",\"jump_entrance\":0,\"button_name\":\"\",\"title\":\"\",\"img_url\":\"\",\"re_type\":0,\"re_value\":\"\",\"wiki\":{\"corner_type\":0,\"corner_text\":\"\",\"corner_sun_url\":\"\",\"corner_night_url\":\"\",\"corner_height\":0,\"corner_width\":0},\"card_id\":0,\"business_group\":\"\",\"card_style\":0,\"inline_avid\":0,\"is_hide_title\":0,\"media_list_type\":0,\"is_display_comments\":false,\"comment_ids\":null,\"business_group_id\":796}",
+        "plat_ver": [
+          {
+            "plat": "0",
+            "conditions": "gt",
+            "build": "5210020"
+          },
+          {
+            "plat": "1",
+            "conditions": "gt",
+            "build": "6510"
+          }
+        ],
+        "queries": [
+          "俄语入门教学"
+        ],
+        "extra_info": {
+          "show_more": 1,
+          "show_title": "",
+          "jump_entrance": 0,
+          "button_name": "",
+          "title": "",
+          "img_url": "",
+          "re_type": 0,
+          "re_value": "",
+          "wiki": {
+            "corner_type": 0,
+            "corner_text": "",
+            "corner_sun_url": "",
+            "corner_night_url": "",
+            "corner_height": 0,
+            "corner_width": 0
+          },
+          "card_id": 0,
+          "business_group": "",
+          "card_style": 0,
+          "inline_avid": 0,
+          "is_hide_title": 0,
+          "media_list_type": 0,
+          "is_display_comments": false,
+          "comment_ids": null,
+          "business_group_id": 796
+        },
+        "uid": "29536",
+        "cover_info": {
+          "cover": ""
+        },
+        "bvid": "",
+        "state": "",
+        "exp_state": 0,
+        "exp_start_time": "0001-01-01 00:00:00",
+        "exp_end_time": "0001-01-01 00:00:00",
+        "name": "",
+        "silence": 0,
+        "follower": 0
+      }
+    ],
+    "pager": {
+      "current_page": 1,
+      "total_items": 10000,
+      "page_size": 30
+    },
+    "ts": ""
+  }
+}

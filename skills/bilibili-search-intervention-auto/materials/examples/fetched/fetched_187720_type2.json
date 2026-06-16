@@ -1,0 +1,36 @@
+{
+  "id": 187720,
+  "title": "【B站论坛】JOJO的奇妙冒险小站",
+  "deleted": 0,
+  "cover": {
+    "cover_type": 2,
+    "cover_pic_url": "http://i0.hdslb.com/bfs/archive/a42987818a7017d079c573ed420e9372d2e519ce.jpg",
+    "theme_color": "#000000",
+    "countdown_time": 0,
+    "countdown_pic_url": "",
+    "countdown_num_pic_url": "",
+    "countdown_num_color": "",
+    "countdown_time_color": "",
+    "button_type": 1,
+    "reserve_type": 0,
+    "reserve_value": "",
+    "button_pic_url": "",
+    "reserve_button_pic_url": "",
+    "fold_mode": 0,
+    "fold_count": 0,
+    "fold_title": ""
+  },
+  "jump": {
+    "jump_url": "",
+    "countdown_jump_url": ""
+  },
+  "extra_info": {
+    "is_show_title": false,
+    "is_avoidance": true,
+    "content": []
+  },
+  "ctime": 1773301814,
+  "mtime": 1773301814,
+  "c_uname": "chennuo01",
+  "m_uname": "chennuo01"
+}

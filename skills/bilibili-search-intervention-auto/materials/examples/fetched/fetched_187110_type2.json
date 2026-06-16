@@ -1,0 +1,36 @@
+{
+  "id": 187110,
+  "title": "【B站论坛】洛克王国世界小站",
+  "deleted": 0,
+  "cover": {
+    "cover_type": 2,
+    "cover_pic_url": "http://i0.hdslb.com/bfs/archive/11df91dc22ab2315de198e53bc68cf6be600c86f.jpg",
+    "theme_color": "#092d5d",
+    "countdown_time": 0,
+    "countdown_pic_url": "",
+    "countdown_num_pic_url": "",
+    "countdown_num_color": "",
+    "countdown_time_color": "",
+    "button_type": 1,
+    "reserve_type": 0,
+    "reserve_value": "",
+    "button_pic_url": "",
+    "reserve_button_pic_url": "",
+    "fold_mode": 0,
+    "fold_count": 0,
+    "fold_title": ""
+  },
+  "jump": {
+    "jump_url": "https://www.bilibili.com/bubble/home/18?from_spmid=search.search-result.search-card.all",
+    "countdown_jump_url": ""
+  },
+  "extra_info": {
+    "is_show_title": false,
+    "is_avoidance": true,
+    "content": []
+  },
+  "ctime": 1772690793,
+  "mtime": 1772694464,
+  "c_uname": "dingyi",
+  "m_uname": "dingyi"
+}

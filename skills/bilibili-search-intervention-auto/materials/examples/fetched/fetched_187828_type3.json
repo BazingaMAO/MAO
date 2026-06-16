@@ -1,0 +1,81 @@
+{
+  "id": 187828,
+  "title": "CNY项目词-春晚-预热期1",
+  "deleted": 0,
+  "cover": {
+    "cover_type": 3,
+    "cover_pic_url": "http://i0.hdslb.com/bfs/archive/39d1a6a55eed5d872f3fbb9497639cac54892fdf.jpg",
+    "theme_color": "#1f082f",
+    "countdown_time": 1771243200,
+    "countdown_pic_url": "http://i0.hdslb.com/bfs/archive/ee1950ced854026ecc95a5b4c30c6caff4f5b94a.jpg",
+    "countdown_num_pic_url": "http://i0.hdslb.com/bfs/archive/6b95bd9af9b2214b18f88027c6896f3002e24722.png",
+    "countdown_num_color": "#cf070a",
+    "countdown_time_color": "#ffffff",
+    "button_type": 3,
+    "reserve_type": 2,
+    "reserve_value": "5356953",
+    "button_pic_url": "http://i0.hdslb.com/bfs/archive/167c6216eeabf167646f0268c0532951922dfc7e.png",
+    "reserve_button_pic_url": "http://i0.hdslb.com/bfs/archive/872417ac5b30d00f649a2b779e01f6954f83117b.png",
+    "fold_mode": 1,
+    "fold_count": 0,
+    "fold_title": ""
+  },
+  "jump": {
+    "jump_url": "",
+    "countdown_jump_url": ""
+  },
+  "extra_info": {
+    "is_show_title": false,
+    "is_avoidance": true,
+    "content": [
+      {
+        "child_type": 20,
+        "child_value": "183761",
+        "child_value_int": 0,
+        "child_title_style": 0,
+        "child_hang_style": 0,
+        "child_game_style": 0,
+        "show_more": 0,
+        "media_list_type": 0,
+        "is_fold": false
+      },
+      {
+        "child_type": 16,
+        "child_value": "115982102234601",
+        "child_value_int": 0,
+        "child_title_style": 2,
+        "child_hang_style": 0,
+        "child_game_style": 1,
+        "show_more": 0,
+        "media_list_type": 0,
+        "is_fold": false
+      },
+      {
+        "child_type": 14,
+        "child_value": "501554611",
+        "child_value_int": 0,
+        "child_title_style": 0,
+        "child_hang_style": 1,
+        "child_game_style": 1,
+        "show_more": 0,
+        "media_list_type": 0,
+        "is_fold": false
+      },
+      {
+        "child_type": 33,
+        "child_value": "183492",
+        "child_value_int": 0,
+        "child_title_style": 0,
+        "child_hang_style": 0,
+        "child_game_style": 1,
+        "show_more": 0,
+        "media_list_type": 0,
+        "is_fold": false
+      }
+    ]
+  },
+  "ctime": 1773396756,
+  "mtime": 1773396756,
+  "c_uname": "maoyaqin",
+  "m_uname": "maoyaqin"
+}

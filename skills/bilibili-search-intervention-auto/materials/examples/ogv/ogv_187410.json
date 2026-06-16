@@ -1,0 +1,60 @@
+{
+  "deleted": 0,
+  "title": "华语电视剧",
+  "jump_info": {
+    "re_type": 1,
+    "re_value": "https://www.bilibili.com/bangumi/list/sl75775?navhide=1"
+  },
+  "type": "",
+  "card_sub_type": 2,
+  "id": 187410,
+  "extra_info": {
+    "portly_params": null,
+    "group_params": {
+      "group_content": [
+        {
+          "child_value_int": 137163,
+          "child_value": "137163",
+          "child_type": 9
+        },
+        {
+          "child_value_int": 33626,
+          "child_value": "33626",
+          "child_type": 9
+        },
+        {
+          "child_value_int": 44480,
+          "child_value": "44480",
+          "child_type": 9
+        },
+        {
+          "child_value_int": 21448,
+          "child_value": "21448",
+          "child_type": 9
+        },
+        {
+          "child_value_int": 20117,
+          "child_value": "20117",
+          "child_type": 9
+        },
+        {
+          "child_value_int": 45419,
+          "child_value": "45419",
+          "child_type": 9
+        },
+        {
+          "child_value_int": 33622,
+          "child_value": "33622",
+          "child_type": 9
+        }
+      ],
+      "group_title": "华语电视剧",
+      "group_structured_select": 1,
+      "group_max_show_row": 1
+    }
+  },
+  "ctime": 1772974925,
+  "mtime": 1772974925,
+  "c_uname": "chenmingxin",
+  "m_uname": "chenmingxin"
+}

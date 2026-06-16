@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UP动画三期 - 产品需求文档（PRD）</title>
+    <style>
+        :root {
+            --primary: #00A1D6;
+            --primary-light: #e6f7ff;
+            --text: #18191c;
+            --text-secondary: #61666d;
+            --bg: #f5f6fa;
+            --card: #ffffff;
+            --border: #e3e5e7;
+            --success: #52c41a;
+            --warning: #fa8c16;
+            --danger: #ff4d4f;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+        .header {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .header-logo {
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+        .header-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .header-tag {
+            padding: 4px 12px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: calc(100vh - 69px);
+        }
+        .sidebar {
+            width: 280px;
+            background: var(--card);
+            border-right: 1px solid var(--border);
+            padding: 24px 0;
+            position: sticky;
+            top: 69px;
+            height: calc(100vh - 69px);
+            overflow-y: auto;
+        }
+        .nav-section {
+            margin-bottom: 8px;
+        }
+        .nav-section-title {
+            padding: 8px 24px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .nav-item {
+            display: block;
+            padding: 8px 24px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            border-left: 3px solid transparent;
+            transition: all 0.2s;
+        }
+        .nav-item.sub-item {
+            padding-left: 40px;
+            font-size: 13px;
+        }
+        .nav-item.sub-item-2 {
+            padding-left: 52px;
+            font-size: 13px;
+            color: #9499a0;
+        }
+        .nav-item:hover {
+            background: var(--bg);
+            color: var(--text);
+        }
+        .nav-item.active {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-left-color: var(--primary);
+            font-weight: 500;
+        }
+        .content {
+            flex: 1;
+            padding: 40px;
+            max-width: 900px;
+        }
+        .content h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .content .subtitle {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 32px;
+        }
+        .content h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin: 40px 0 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+        }
+        .content h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 32px 0 16px;
+            color: var(--text);
+        }
+        .content h4 {
+            font-size: 17px;
+            font-weight: 600;
+            margin: 24px 0 12px;
+            color: var(--text-secondary);
+        }
+        .content p {
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+        }
+        .content ul, .content ol {
+            margin-bottom: 16px;
+            padding-left: 24px;
+        }
+        .content li {
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+        .content li strong {
+            color: var(--text);
+        }
+        .content code {
+            background: #f0f1f2;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: "SF Mono", Monaco, monospace;
+            font-size: 13px;
+        }
+        .content pre {
+            background: #1a1a2e;
+            color: #eaeaea;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border);
+        }
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-title .icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        .table-wrap {
+            overflow-x: auto;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        th {
+            background: var(--bg);
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text);
+            border-bottom: 2px solid var(--border);
+        }
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+            vertical-align: top;
+        }
+        tr:hover td {
+            background: var(--bg);
+        }
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .tag-pending { background: #e6f7ff; color: var(--primary); }
+        .tag-success { background: #f6ffed; color: var(--success); }
+        .tag-warning { background: #fff7e6; color: var(--warning); }
+        .tag-danger { background: #fff2f0; color: var(--danger); }
+        .tag-gray { background: #f5f5f5; color: var(--text-secondary); }
+        .flow-box {
+            background: #1a1a2e;
+            color: #eaeaea;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: "SF Mono", Monaco, monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+        .info-block {
+            background: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 20px;
+        }
+        .info-block p:last-child { margin-bottom: 0; }
+        .rule-list {
+            list-style: none;
+            padding: 0 !important;
+        }
+        .rule-list li {
+            padding: 12px 16px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+        .rule-list li strong {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+        .status-flow {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 16px;
+            background: var(--card);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+        .status-flow .arrow {
+            color: var(--text-secondary);
+            font-size: 18px;
+        }
+        .section-anchor {
+            scroll-margin-top: 80px;
+        }
+        .highlight-box {
+            background: #fff7e6;
+            border: 1px solid #ffd8bf;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+        .highlight-box-title {
+            font-weight: 600;
+            color: var(--warning);
+            margin-bottom: 8px;
+        }
+
+        /* 流程图样式 */
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+            padding: 24px;
+            background: #fafbfc;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+        .flow-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+        .flow-node {
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+            max-width: 360px;
+            line-height: 1.5;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .flow-node.user { background: #e6f7ff; color: #0066cc; border: 1px solid #91d5ff; }
+        .flow-node.system { background: #fff2f0; color: #cf1322; border: 1px solid #ffa39e; }
+        .flow-node.badmin { background: #f9f0ff; color: #531dab; border: 1px solid #d3adf7; }
+        .flow-node.oa { background: #fff7e6; color: #ad6800; border: 1px solid #ffd591; }
+        .flow-node.short { background: #f6ffed; color: #237804; border: 1px solid #b7eb8f; }
+        .flow-node.end { background: #f0f1f2; color: #333; border: 1px solid #d9d9d9; }
+        .flow-arrow {
+            width: 2px;
+            height: 24px;
+            background: #d9d9d9;
+            position: relative;
+        }
+        .flow-arrow::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 6px solid #d9d9d9;
+        }
+        .flow-branch {
+            display: flex;
+            gap: 12px;
+            margin: 8px 0;
+        }
+        .flow-branch .flow-node {
+            font-size: 13px;
+            padding: 8px 14px;
+            max-width: 200px;
+        }
+        .flow-label {
+            font-size: 12px;
+            color: #9499a0;
+            margin: 4px 0;
+        }
+        .flow-legend {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e8e8e8;
+        }
+        .flow-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .flow-legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <div class="header-logo">📋</div>
+            <div class="header-title">UP动画三期 - 产品需求文档（PRD）</div>
+            <div class="header-tag">v1.0</div>
+        </div>
+        <div style="font-size: 13px; color: var(--text-secondary);">2026-05-18</div>
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <div class="nav-section">
+                <div class="nav-section-title">一、概览</div>
+                <a href="#overview" class="nav-item active">（一）需求背景与目的</a>
+                <a href="#flow" class="nav-item">（二）操作流图</a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">二、未签约动画</div>
+                <a href="#unsigned-list" class="nav-item">1.1 列表展示规则</a>
+                <a href="#unsigned-threshold" class="nav-item">1.2 申请签约门槛</a>
+                <a href="#filing-modal" class="nav-item">1.3 备案信息弹窗</a>
+                <a href="#card-status" class="nav-item">1.4 卡片状态流转</a>
+                <a href="#data-filter" class="nav-item">1.5 数据过滤与排序</a>
+                <a href="#publish-link" class="nav-item">1.6 投稿链路逻辑</a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">三、已签约动画</div>
+                <a href="#signed-list" class="nav-item">2.1 列表展示规则</a>
+                <a href="#signed-edit" class="nav-item">2.2 剧集编辑页详情</a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">四、B端审核后台</div>
+                <a href="#audit-video" class="nav-item">5.1 视频Tab</a>
+                <a href="#audit-collection" class="nav-item">5.2 合集Tab</a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">五、其他模块</div>
+                <a href="#cases" class="nav-item">优质案例+创作教程</a>
+                <a href="#pages" class="nav-item">（六）页面清单</a>
+                <a href="#tracking" class="nav-item">（七）埋点</a>
+                <a href="#api" class="nav-item">（八）接口/对接依赖</a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-section-title">六、附录</div>
+                <a href="#empty" class="nav-item">（九）空态处理</a>
+                <a href="#deprecated" class="nav-item">（十）已废弃功能</a>
+                <a href="#button-text" class="nav-item">（十一）按钮文案统一</a>
+                <a href="#permission" class="nav-item">（十二）权限说明</a>
+                <a href="#release" class="nav-item">（十三）发布记录</a>
+            </div>
+        </div>
+
+        <div class="content">
+            <h1>UP动画开放平台三期</h1>
+            <div class="subtitle">主站创作中心一站式投稿 + 线上签约</div>
+
+            <div class="highlight-box">
+                <div class="highlight-box-title">🚀 正式版本</div>
+                <p style="margin-bottom: 0;">
+                    正式链接：<a href="https://aka.bilibili.co/9gcvbijiw3kw/" target="_blank">https://aka.bilibili.co/9gcvbijiw3kw/</a><br>
+                    App ID：9gcvbijiw3kw · 发布时间：2026-05-18
+                </p>
+            </div>
+
+            <h2 id="overview" class="section-anchor">（一）需求背景 & 目的</h2>
+            
+            <div class="card">
+                <div class="card-title">
+                    <div class="icon" style="background: var(--primary-light); color: var(--primary);">🎯</div>
+                    需求背景
+                </div>
+                <ol>
+                    <li>内测期间根据UP使用体验和业务反馈，短剧投稿链路操作复杂、成本太高；单独的开放平台需要来回切换、使用体验较差。</li>
+                    <li>随着业务商业化模式逐步清晰，后续需要能帮助UP完成一站式自助线上签约功能。</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <div class="icon" style="background: #f6ffed; color: var(--success);">✅</div>
+                    需求目的
+                </div>
+                <p>将UP动画投稿、稿件数据查看、收益结算、签约流程全部整合到<strong>主站创作中心</strong>，实现一站式服务，降低UP操作成本，提升签约效率。</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <div class="icon" style="background: #fff7e6; color: var(--warning);">📊</div>
+                    衡量方法
+                </div>
+                <ul>
+                    <li>UP动画投稿量相较于内测期间提升<strong>60%</strong></li>
+                    <li>签约申请到完成签约的周期缩短<strong>10天</strong></li>
+                    <li>开放平台来回切换的客诉量下降<strong>60%</strong></li>
+                </ul>
+            </div>
+
+            <h2 id="flow" class="section-anchor">（二）操作流图</h2>
+
+            <h3>整体用户流程</h3>
+            <div class="flowchart">
+                <div class="flow-step">
+                    <div class="flow-node user">UP进入创作中心</div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node user">点击【UP动画投稿】入口<br><span style="font-size:12px;font-weight:400;">（开放所有UP）</span></div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node end">【未签约动画】tab</div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-label">可选操作</div>
+                    <div class="flow-branch">
+                        <div class="flow-node user">上传单集</div>
+                        <div class="flow-node user">创建合集</div>
+                        <div class="flow-node user">申请签约</div>
+                    </div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node system">填写基础信息并提交申请<br><span style="font-size:12px;font-weight:400;">姓名 / 作品名称 / 身份证 / 联系方式</span></div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node system">提交申请 → 状态变为"签约审核中"</div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node badmin">B端审核通过 → 状态变为"待签署合同"</div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node user">点击【签署合同】</div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node oa">提示：请先填写作品备案</div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node system">填写【原创系列动画基础信息】备案表单</div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node oa">提交备案 → 打开合同预览 → 完成电子签</div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node short">签约成功 → 自动走短剧补备案流程 → 合集自动上架</div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node end">【已签约动画】tab<br><span style="font-size:12px;font-weight:400;">查看 / 编辑合集 / 新增单集</span></div>
+                </div>
+                <div class="flow-legend">
+                    <div class="flow-legend-item"><div class="flow-legend-dot" style="background:#e6f7ff;border:1px solid #91d5ff;"></div>UP主操作</div>
+                    <div class="flow-legend-item"><div class="flow-legend-dot" style="background:#fff2f0;border:1px solid #ffa39e;"></div>系统/前端</div>
+                    <div class="flow-legend-item"><div class="flow-legend-dot" style="background:#f9f0ff;border:1px solid #d3adf7;"></div>B端运营审核</div>
+                    <div class="flow-legend-item"><div class="flow-legend-dot" style="background:#fff7e6;border:1px solid #ffd591;"></div>OA/企效电子签</div>
+                    <div class="flow-legend-item"><div class="flow-legend-dot" style="background:#f6ffed;border:1px solid #b7eb8f;"></div>短剧备案系统</div>
+                </div>
+            </div>
+
+            <h3>签约流程</h3>
+            <div class="flowchart">
+                <div class="flow-step">
+                    <div class="flow-node user">UP点击【申请签约】</div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node system">打开【申请签约】基础信息弹窗</div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node system">填写基础信息<br><span style="font-size:12px;font-weight:400;">姓名 / 作品名称 / 国籍 / 身份证正反面 / 地址 / 手机 / 微信 / 邮箱</span></div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node user">提交申请</div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-label">表单提交</div>
+                    <div class="flow-branch">
+                        <div class="flow-node system">供应商入库<br><span style="font-size:12px;font-weight:400;">创建个人维度供应商ID</span></div>
+                        <div class="flow-node system">提交B端运营审核</div>
+                    </div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node system">状态变为"签约审核中"<br><span style="font-size:12px;font-weight:400;">按钮置为【签约审核中】disabled</span></div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node badmin">B端运营审核通过<br><span style="font-size:12px;font-weight:400;">配置合同类型 / 金额 / 分成比例</span></div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node oa">通知OA创建电子合同</div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node system">通知用户【待签署合同】<br><span style="font-size:12px;font-weight:400;">按钮变为【签署合同】</span></div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node user">点击【签署合同】</div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node system">打开【备案信息表】弹窗<br><span style="font-size:12px;font-weight:400;">节目信息 / 合规信息 / 证明材料</span></div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node system">提交备案信息</div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node oa">进入OA电子签链路<br><span style="font-size:12px;font-weight:400;">内嵌在弹窗容器中</span></div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node oa">步骤1：选择合作方式<br><span style="font-size:12px;font-weight:400;">独家 / 非独家</span></div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node oa">步骤2：合同预览<br><span style="font-size:12px;font-weight:400;">需滚动到底部</span></div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node oa">步骤3：电子签名<br><span style="font-size:12px;font-weight:400;">Canvas手写签名</span></div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node oa">步骤4：确认信息</div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node short">步骤5：签约成功</div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-label">签约完成后</div>
+                    <div class="flow-node system">创建剧集（合集）<br><span style="font-size:12px;font-weight:400;">依赖备案表信息自动创建</span></div>
+                    <div class="flow-arrow"></div>
+                    <div class="flow-node short">短剧备案完成，合集自动上架</div>
+                </div>
+                <div class="flow-legend">
+                    <div class="flow-legend-item"><div class="flow-legend-dot" style="background:#e6f7ff;border:1px solid #91d5ff;"></div>UP主操作</div>
+                    <div class="flow-legend-item"><div class="flow-legend-dot" style="background:#fff2f0;border:1px solid #ffa39e;"></div>系统/前端</div>
+                    <div class="flow-legend-item"><div class="flow-legend-dot" style="background:#f9f0ff;border:1px solid #d3adf7;"></div>B端运营审核</div>
+                    <div class="flow-legend-item"><div class="flow-legend-dot" style="background:#fff7e6;border:1px solid #ffd591;"></div>OA/企效电子签</div>
+                    <div class="flow-legend-item"><div class="flow-legend-dot" style="background:#f6ffed;border:1px solid #b7eb8f;"></div>短剧备案系统</div>
+                </div>
+            </div>
+
+            <h2 id="unsigned" class="section-anchor">（三）未签约动画 详细逻辑</h2>
+
+            <h3 id="unsigned-list" class="section-anchor">1.1）列表展示规则</h3>
+            <div class="info-block">
+                <p><strong>数据来源：</strong>根据指定分区 + tag 圈选普通合集/视频、短剧合集</p>
+            </div>
+
+            <ul class="rule-list">
+                <li>
+                    <strong>白名单机制</strong>
+                    仅白名单用户，需要新增短剧合集（排序优先）
+                </li>
+                <li>
+                    <strong>去重规则</strong>
+                    稿件和合集需要去重（优先展示合集，不重复展示同一内容下的稿件）
+                </li>
+                <li>
+                    <strong>排序优先级（双维度排序）</strong>
+                    <div style="margin-top: 12px;">
+                        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                            <div style="flex: 1; min-width: 200px;">
+                                <div class="tag tag-gray" style="margin-bottom: 8px;">维度 a：根据类型</div>
+                                <div class="status-flow" style="margin: 0;">
+                                    <span class="tag tag-danger">短剧合集</span>
+                                    <span class="arrow">＞</span>
+                                    <span class="tag tag-warning">普通合集</span>
+                                    <span class="arrow">＞</span>
+                                    <span class="tag tag-pending">普通视频</span>
+                                </div>
+                            </div>
+                            <div style="flex: 1; min-width: 200px;">
+                                <div class="tag tag-gray" style="margin-bottom: 8px;">维度 b：根据状态</div>
+                                <div class="status-flow" style="margin: 0;">
+                                    <span class="tag tag-success">待签署合同</span>
+                                    <span class="arrow">＞</span>
+                                    <span class="tag tag-pending">可申请签约</span>
+                                    <span class="arrow">＞</span>
+                                    <span class="tag tag-danger">申请被驳回</span>
+                                    <span class="arrow">＞</span>
+                                    <span class="tag tag-warning">签约申请中</span>
+                                    <span class="arrow">＞</span>
+                                    <span class="tag tag-gray">待解锁签约</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+
+            <h4>列表展示补充说明</h4>
+            <ul>
+                <li>合集卡片优先展示，视频卡片在后；已申请签约态优先于可申请态</li>
+                <li>合集+视频<strong>混排展示</strong>，不再支持子tab切换</li>
+                <li>视频一旦申请签约会自动创建合集，后续签约流程只发生在合集卡片上</li>
+                <li>卡片展示信息：封面emoji、标题、播放量、评论数、弹幕数、状态标签、操作按钮</li>
+                <li>卡片状态标签："可申请签约" / "待签署合同" / "签约审核中" / "已签约" / "待解锁签约"</li>
+                <li>右上角【上传单集】【创建合集】按钮点击跳转主站合集页面，支持提交后跳回【UP动画投稿页】</li>
+                <li>投稿走主站现有链路，自动带指定分区 <code>影视</code> + tag <code>UP动画剧场</code></li>
+            </ul>
+
+            <h4>申请签约 - 基础信息表</h4>
+            <div class="info-block">
+                <p><strong>触发方式：</strong>点击【申请签约】按钮后打开基础信息弹窗</p>
+            </div>
+
+            <div style="margin-top: 16px; padding: 16px; background: #f8f9fa; border-radius: 8px; text-align: center;">
+                <img src="apply_info.png" alt="申请签约基础信息表" style="max-width: 100%; border-radius: 8px; border: 1px solid #e3e5e7;">
+                <div style="margin-top: 8px; font-size: 13px; color: #9499a0;">申请签约 - 基础信息表弹窗</div>
+            </div>
+
+            <h5>基础信息字段</h5>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>字段</th>
+                            <th>类型</th>
+                            <th>必填</th>
+                            <th>说明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>姓名</td>
+                            <td>文本</td>
+                            <td><span class="tag tag-danger">是</span></td>
+                            <td>申请人真实姓名</td>
+                        </tr>
+                        <tr>
+                            <td>作品名称</td>
+                            <td>文本</td>
+                            <td><span class="tag tag-danger">是</span></td>
+                            <td>请填写本次申请签约的原创作品名称</td>
+                        </tr>
+                        <tr>
+                            <td>国籍选择</td>
+                            <td>下拉选择</td>
+                            <td><span class="tag tag-danger">是</span></td>
+                            <td>中国/美国/日本/韩国/英国/其他</td>
+                        </tr>
+                        <tr>
+                            <td>身份证正反面照片</td>
+                            <td>图片上传</td>
+                            <td><span class="tag tag-danger">是</span></td>
+                            <td>支持 .jpg/.jpeg/.png 格式</td>
+                        </tr>
+                        <tr>
+                            <td>联系地址</td>
+                            <td>文本</td>
+                            <td><span class="tag tag-danger">是</span></td>
+                            <td>省＋市＋区/县＋街道＋门牌</td>
+                        </tr>
+                        <tr>
+                            <td>联系电话</td>
+                            <td>文本</td>
+                            <td><span class="tag tag-danger">是</span></td>
+                            <td>手机号</td>
+                        </tr>
+                        <tr>
+                            <td>微信号/QQ号</td>
+                            <td>文本</td>
+                            <td><span class="tag tag-gray">否</span></td>
+                            <td>选填</td>
+                        </tr>
+                        <tr>
+                            <td>电子邮件</td>
+                            <td>邮箱</td>
+                            <td><span class="tag tag-gray">否</span></td>
+                            <td>选填</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h5>OCR自动识别逻辑</h5>
+            <div class="card">
+                <p><strong>身份证上传后，走e签宝OCR接口自动识别并补充以下字段：</strong></p>
+                <div style="margin-top: 16px; padding: 16px; background: #f8f9fa; border-radius: 8px; text-align: center;">
+                    <img src="ocr_fields.png" alt="OCR识别字段" style="max-width: 100%; border-radius: 8px; border: 1px solid #e3e5e7;">
+                    <div style="margin-top: 8px; font-size: 13px; color: #9499a0;">OCR自动识别补充字段</div>
+                </div>
+                <ul style="margin-top: 16px;">
+                    <li><strong>证件类型：</strong>0-居民身份证; 1-港澳居民来往内地通行证; 2-台湾居民来往大陆通行证; 3-港澳居民居住证; 4-台湾居民居住证; 5-外国护照; 6-外国人永久居留身份证; 7-其他; -1-未知</li>
+                    <li><strong>证件号码：</strong>自动识别身份证号</li>
+                    <li><strong>证件有效期起：</strong>yyyy-MM-dd 格式</li>
+                    <li><strong>证件有效期止：</strong>yyyy-MM-dd 格式</li>
+                    <li><strong>性别：</strong>0-男; 1-女; -1-未知</li>
+                    <li><strong>出生年月日：</strong>yyyy-MM-dd 格式</li>
+                    <li><strong>是否成年：</strong>0-否; 1-是; -1-未知</li>
+                </ul>
+            </div>
+
+            <h5>提交逻辑</h5>
+            <div class="card">
+                <ul>
+                    <li>验证必填字段：姓名、作品名称、国籍、身份证正反面、联系地址、联系电话</li>
+                    <li>身份证上传后自动触发OCR识别，补充证件信息</li>
+                    <li>设置 data-has-applied="true"</li>
+                    <li>更新卡片状态为"签约审核中"</li>
+                    <li>按钮变为【签约审核中】disabled</li>
+                    <li>alert("申请已提交，平台将在1-3个工作日内完成审核")</li>
+                    <li>关闭弹窗</li>
+                </ul>
+            </div>
+
+            <h3 id="unsigned-threshold" class="section-anchor">1.2）申请签约门槛</h3>
+            <div class="card">
+                <div class="card-title">
+                    <div class="icon" style="background: #fff7e6; color: var(--warning);">⚠️</div>
+                    申请条件
+                </div>
+                <ul>
+                    <li><strong>基础门槛：</strong>稿件/合集需满足：时长 ≥ 3min，播放量 ≥ 1000</li>
+                    <li><strong>次数限制：</strong>同一稿件/合集累计三次申请被打回，<strong style="color: var(--danger);">永久禁止申请签约</strong></li>
+                </ul>
+            </div>
+
+            <h3 id="filing-modal" class="section-anchor">1.3）备案信息弹窗</h3>
+            
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>内容类型</th>
+                            <th>弹窗内容</th>
+                            <th>处理方式</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="tag tag-pending">普通稿件</span></td>
+                            <td>横板封面 + 竖版封面 + 备案信息</td>
+                            <td>填写完整后提交签约</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag tag-warning">普通合集</span></td>
+                            <td>竖版封面 + 备案信息</td>
+                            <td>填写完整后提交签约</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag tag-danger">短剧合集</span></td>
+                            <td>不出备案信息弹窗</td>
+                            <td>直接走OA电子签</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <div class="card-title">
+                    <div class="icon" style="background: #f6ffed; color: var(--success);">🔒</div>
+                    不支持编辑项（自动填充）
+                </div>
+                <ul>
+                    <li><strong>制作成本：</strong>默认 <code>100w以下</code></li>
+                    <li><strong>是否原创：</strong>默认 <code>是</code></li>
+                </ul>
+            </div>
+
+            <h4>备案表单详细字段</h4>
+            <div class="card">
+                <p><strong>基础信息区：</strong></p>
+                <ul>
+                    <li>节目名称（必填，默认抓取合集名称）</li>
+                    <li>制片人（必填，默认抓取UP名字）</li>
+                    <li>导演（必填，默认抓取UP名字）</li>
+                    <li>编剧（必填，默认抓取UP名字）</li>
+                    <li>主要演员（必填，不存在填"无"）</li>
+                    <li>节目集数（必填）</li>
+                    <li>单集平均时长（必填，分钟）</li>
+                    <li>题材类型（必填：一般题材/特殊题材）</li>
+                    <li>题材（必填：都市/古装/悬疑/科幻/喜剧/其他）</li>
+                    <li>内容概要（必填，150字以上）</li>
+                </ul>
+                <p><strong>合规信息区：</strong></p>
+                <ul>
+                    <li>小说版权名称（非必填）</li>
+                    <li>制作（版权）机构（必填）</li>
+                    <li>制作成本（必填：100w以下/100w-500w/500w-1000w/1000w以上）</li>
+                    <li>总投资额（必填，万元）</li>
+                    <li>全部演员片酬占总投比例（必填，%）</li>
+                    <li>主要演员片酬占总片比例（必填，%）</li>
+                </ul>
+                <p><strong>证明材料区：</strong></p>
+                <ul>
+                    <li>工程文件证明（上传）</li>
+                    <li>作品登记证书/登记备案材料（上传）</li>
+                    <li>是否原创（必填：是/否）</li>
+                </ul>
+            </div>
+
+            <h4>备案表单自动填充规则</h4>
+            <div class="info-block">
+                <p><strong>基础信息区：</strong></p>
+                <ul>
+                    <li>节目名称 → 自动填充：<code>合集名称</code></li>
+                    <li>制片人 → 自动填充：<code>UP主昵称</code></li>
+                    <li>导演 → 自动填充：<code>UP主昵称</code></li>
+                    <li>编剧 → 自动填充：<code>UP主昵称</code></li>
+                    <li>主要演员 → 自动填充：<code>UP主昵称</code></li>
+                    <li>节目集数 → 自动填充：<code>10</code></li>
+                    <li>单集平均时长 → 自动填充：<code>3 分钟</code></li>
+                    <li>题材类型 → 默认：<code>一般题材</code></li>
+                    <li>题材 → 默认：<code>其他</code></li>
+                    <li>内容概要 → 自动填充：<code>合集简介/稿件简介</code>，兜底：<code>合集名称</code></li>
+                </ul>
+                <p><strong>合规信息区：</strong></p>
+                <ul>
+                    <li>小说版权名称 → 自动填充：<code>合集名称</code></li>
+                    <li>制作（版权）机构 → 自动填充：<code>UP主昵称</code></li>
+                    <li>制作成本 → 默认：<code>100w以下</code></li>
+                    <li>总投资额 → 默认：<code>1 万元</code></li>
+                    <li>全部演员片酬占总投比例 → 默认：<code>0 %</code></li>
+                    <li>主要演员片酬占总片比例 → 默认：<code>0 %</code></li>
+                </ul>
+                <p><strong>证明材料区：</strong></p>
+                <ul>
+                    <li>是否原创 → 默认：<code>是</code></li>
+                </ul>
+            </div>
+
+            <h3 id="card-status" class="section-anchor">1.4）合集/视频卡片状态机逻辑</h3>
+
+            <h4>合集/视频卡片状态机</h4>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>状态码</th>
+                            <th>状态名称</th>
+                            <th>C端显示文案</th>
+                            <th>C端按钮文案</th>
+                            <th>说明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>locked</code></td>
+                            <td>未达标</td>
+                            <td><span class="tag tag-gray">待解锁签约</span></td>
+                            <td>—</td>
+                            <td>未满足签约条件（播放量/时长不足）</td>
+                        </tr>
+                        <tr>
+                            <td><code>apply</code></td>
+                            <td>可申请签约</td>
+                            <td><span class="tag tag-pending">可申请签约</span></td>
+                            <td>申请签约</td>
+                            <td>满足条件，UP可发起签约申请</td>
+                        </tr>
+                        <tr>
+                            <td><code>pending</code></td>
+                            <td>运营审核中</td>
+                            <td><span class="tag tag-warning">签约审核中</span></td>
+                            <td>签约管理</td>
+                            <td>UP已提交申请，B端审核中</td>
+                        </tr>
+                        <tr>
+                            <td><code>b-approved</code></td>
+                            <td>运营审核通过</td>
+                            <td><span class="tag tag-warning">签约审核中</span></td>
+                            <td>签约管理</td>
+                            <td>B端审核通过，等待合同生成</td>
+                        </tr>
+                        <tr>
+                            <td><code>generating</code></td>
+                            <td>合同生成中</td>
+                            <td><span class="tag tag-warning">签约审核中</span></td>
+                            <td>签约管理</td>
+                            <td>合同正在生成中</td>
+                        </tr>
+                        <tr>
+                            <td><code>generated</code></td>
+                            <td>合同已生成</td>
+                            <td><span class="tag tag-success">待签署合同</span></td>
+                            <td>签署合同</td>
+                            <td>B端审核通过，等待UP签署</td>
+                        </tr>
+                        <tr>
+                            <td><code>signed</code></td>
+                            <td>已签约</td>
+                            <td><span class="tag tag-success">已签约</span></td>
+                            <td>签约管理</td>
+                            <td>签约完成，已上架或待上架</td>
+                        </tr>
+                        <tr>
+                            <td><code>rejected</code></td>
+                            <td>已驳回</td>
+                            <td><span class="tag tag-danger">申请被驳回</span></td>
+                            <td>重新申请</td>
+                            <td>
+                                B端驳回，UP需修改后重新申请<br>
+                                <strong style="color: var(--danger);">三次申请被打回，永久禁止申请签约，不展示申请入口（稿件/合集维度都支持）</strong>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 id="data-filter" class="section-anchor">1.5）数据过滤与排序规则</h3>
+            <div class="card">
+                <p><strong>【未签约动画】tab：</strong></p>
+                <ul>
+                    <li>展示状态：apply（可申请）、pending（审核中）、locked（待解锁）</li>
+                    <li>排序逻辑：合集卡片 > 视频卡片（类型优先级）</li>
+                    <li>已申请态（pending / hasApplied+isApproved）> 可申请态（apply）</li>
+                    <li>视频申请签约后自动创建合集，后续状态在合集卡片上体现</li>
+                </ul>
+                <p><strong>【已签约动画】tab：</strong></p>
+                <ul>
+                    <li>仅展示 status='signed' 的合集卡片</li>
+                </ul>
+            </div>
+
+            <h3 id="publish-link" class="section-anchor">1.6）投稿链路逻辑</h3>
+            <div class="card">
+                <div class="card-title">
+                    <div class="icon" style="background: var(--primary-light); color: var(--primary);">📝</div>
+                    【UP动画投稿】新增/编辑稿件
+                </div>
+                <p><strong>依赖方：</strong>@真卷儿(曾致远) @Francis</p>
+                <ul>
+                    <li><strong>新增/编辑稿件：</strong>走内嵌页面，自动带指定分区 <code>影视</code> + tag <code>UP动画剧场</code> / 话题，提交后关闭页面</li>
+                    <li><strong>创建合集/编辑合集页：</strong>现有页面链接带后缀，提交之后需要跳回【UP动画投稿】</li>
+                </ul>
+                <p style="margin-top: 16px;"><strong>发布视频页字段（参考下图）：</strong></p>
+                <ul>
+                    <li>视频上传区：支持文件选择上传，显示上传进度</li>
+                    <li>封面设置</li>
+                    <li>标题（必填）</li>
+                    <li>创作声明：含AI生成内容</li>
+                    <li>分区：影视（自动填充）</li>
+                    <li>标签：UP动画剧场（自动填充）</li>
+                    <li>简介</li>
+                    <li>定时发布</li>
+                    <li>加入合集</li>
+                    <li>商业推广</li>
+                    <li>更多设置</li>
+                    <li>底部操作：存草稿 / 立即投稿</li>
+                </ul>
+                <div style="margin-top: 16px; padding: 16px; background: #f8f9fa; border-radius: 8px; text-align: center;">
+                    <img src="publish_video.png" alt="发布视频页" style="max-width: 100%; border-radius: 8px; border: 1px solid #e3e5e7;">
+                    <div style="margin-top: 8px; font-size: 13px; color: #9499a0;">发布视频页 - 含AI生成内容声明 + 自动分区/tag</div>
+                </div>
+            </div>
+
+            <h4>备案信息表自动填写预览</h4>
+            <div style="margin-top: 16px; padding: 16px; background: #f8f9fa; border-radius: 8px; text-align: center;">
+                <img src="filing_preview.png" alt="备案信息表自动填写预览" style="max-width: 100%; border-radius: 8px; border: 1px solid #e3e5e7;">
+                <div style="margin-top: 8px; font-size: 13px; color: #9499a0;">原创系列动画基础信息 - 自动填充效果预览</div>
+            </div>
+
+            <h2 id="signed" class="section-anchor">（四）已签约动画 详细逻辑</h2>
+
+            <h3 id="signed-list" class="section-anchor">2.1）列表展示规则</h3>
+            <ul class="rule-list">
+                <li>
+                    <strong>展示范围</strong>
+                    展示已签约剧集，不管是否备案完成 / 合同生成
+                </li>
+                <li>
+                    <strong>短剧侧推送通知</strong>
+                    备案完成后有推送通知 <span style="color: var(--primary);">@昭勇</span>
+                </li>
+                <li>
+                    <strong>备案中状态保护</strong>
+                    备案中：点击【编辑合集】时，toast提醒【正在备案中，暂不支持编辑操作】
+                </li>
+            </ul>
+
+            <h3 id="signed-edit" class="section-anchor">2.2）剧集编辑页逻辑</h3>
+            
+            <div class="info-block">
+                <p><strong>页面定位：</strong>已签约动画tab点击【编辑管理】后进入的剧集编辑页</p>
+                <p><strong>底层复用：</strong>基于短剧剧集编辑页做减法，隐藏短剧业务专有模块，调整文案为UP用户易懂的表述</p>
+            </div>
+
+            <h4>页面结构</h4>
+            <div class="card">
+                <ul>
+                    <li><strong>顶部导航：</strong>返回按钮 + "动画剧集编辑页" + "已签约剧集管理"副标题 + 【取消】【保存】</li>
+                    <li><strong>剧集基本信息卡片：</strong>展示并支持编辑剧集基础信息</li>
+                    <li><strong>剧集分节信息卡片：</strong>管理正片分节，支持增删改查和上下架</li>
+                </ul>
+            </div>
+
+            <h4>剧集基本信息模块</h4>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>字段</th>
+                            <th>说明</th>
+                            <th>可编辑</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>名称</td>
+                            <td>剧集名称</td>
+                            <td><span class="tag tag-success">是</span></td>
+                        </tr>
+                        <tr>
+                            <td>剧集ID</td>
+                            <td>系统自动生成的剧集唯一标识</td>
+                            <td><span class="tag tag-gray">否</span></td>
+                        </tr>
+                        <tr>
+                            <td>3:4封面</td>
+                            <td>竖版封面，用于移动端展示</td>
+                            <td><span class="tag tag-success">是</span></td>
+                        </tr>
+                        <tr>
+                            <td>16:9封面</td>
+                            <td>横版封面，<strong>必填</strong>，用于PC/Web端展示</td>
+                            <td><span class="tag tag-success">是</span></td>
+                        </tr>
+                        <tr>
+                            <td>简介</td>
+                            <td>剧集简介描述</td>
+                            <td><span class="tag tag-success">是</span></td>
+                        </tr>
+                        <tr>
+                            <td>剧集推荐语</td>
+                            <td>展示在推荐位的短文案</td>
+                            <td><span class="tag tag-success">是</span></td>
+                        </tr>
+                        <tr>
+                            <td>题材</td>
+                            <td>都市/古装/悬疑/科幻/喜剧/其他</td>
+                            <td><span class="tag tag-success">是</span></td>
+                        </tr>
+                        <tr>
+                            <td>更新状态</td>
+                            <td>更新中 / 已完结</td>
+                            <td><span class="tag tag-success">是</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4>剧集分节信息模块</h4>
+            <div class="card">
+                <p><strong>顶部工具栏：</strong></p>
+                <ul>
+                    <li>【批量操作】：批量编辑分节属性</li>
+                    <li>【调整排序】：拖拽调整分节顺序</li>
+                    <li>【创建单集】：手动创建新的空分节</li>
+                    <li>【上传剧集】：上传新剧集文件并自动创建分节</li>
+                </ul>
+                <p><strong>正片分节表格字段：</strong></p>
+                <ul>
+                    <li>集序：分节序号（1, 2, 3...）</li>
+                    <li>EP_ID：分节唯一标识</li>
+                    <li>上架状态：<span class="tag tag-pending">上架中</span> / <span class="tag tag-gray">已下架</span></li>
+                    <li>稿件标题：关联的B站稿件标题（可点击跳转）</li>
+                    <li>稿件状态：正常状态 / 审核中 / 审核未通过</li>
+                    <li>操作：【编辑稿件】、【上下架】</li>
+                </ul>
+                <p><strong>其他操作：</strong></p>
+                <ul>
+                    <li>【添加非正片分节】：添加预告片、花絮、彩蛋等非正片内容</li>
+                    <li>提示文案："内容审核后，需手动调整上下架状态"</li>
+                </ul>
+            </div>
+
+            <h4 id="signed-edit-detail" class="section-anchor">页面截图</h4>
+            <div style="margin-top: 16px; padding: 16px; background: #f8f9fa; border-radius: 8px; text-align: center;">
+                <img src="series_edit.png" alt="剧集编辑页" style="max-width: 100%; border-radius: 8px; border: 1px solid #e3e5e7;">
+                <div style="margin-top: 8px; font-size: 13px; color: #9499a0;">已签约动画 - 剧集编辑页</div>
+            </div>
+
+            <h4>展示元素</h4>
+            <div class="card">
+                <ul>
+                    <li><strong>顶部导航：</strong>返回按钮 + "动画剧集编辑页" + "已签约剧集管理"副标题 + 【取消】【保存】</li>
+                    <li><strong>剧集基本信息卡片：</strong>
+                        <ul>
+                            <li>名称（可编辑）</li>
+                            <li>剧集ID（系统自动生成，不可编辑）</li>
+                            <li>3:4封面（竖版封面，可编辑）</li>
+                            <li>16:9封面（横版封面，<strong>必填</strong>，可编辑）</li>
+                            <li>简介（可编辑）</li>
+                            <li>剧集推荐语（可编辑）</li>
+                            <li>题材（可编辑：都市/古装/悬疑/科幻/喜剧/其他）</li>
+                            <li>更新状态（可编辑：更新中/已完结）</li>
+                        </ul>
+                    </li>
+                    <li><strong>剧集分节信息卡片：</strong>
+                        <ul>
+                            <li>顶部工具栏：【批量操作】【调整排序】【创建单集】【上传剧集】</li>
+                            <li>正片分节表格：集序、EP_ID、上架状态、稿件标题、稿件状态、操作</li>
+                            <li>操作列：【编辑稿件】【上下架】</li>
+                            <li>【添加非正片分节】：添加预告片、花絮、彩蛋等</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <h4>页面逻辑</h4>
+            <div class="card">
+                <ul>
+                    <li><strong>底层复用：</strong>基于短剧剧集编辑页做减法，隐藏短剧业务专有模块</li>
+                    <li><strong>文案简化：</strong>"剧集"替代"短剧"、"分节"替代"剧集分P"，降低UP理解成本</li>
+                    <li><strong>隐藏模块：</strong>去掉了短剧业务特有的复杂配置项（如播放策略、付费设置、分级标签等）</li>
+                    <li><strong>简化操作：</strong>只保留核心的编辑、上下架、排序功能，隐藏高级运营配置</li>
+                    <li><strong>提示文案：</strong>"内容审核后，需手动调整上下架状态"</li>
+                </ul>
+            </div>
+
+            <h4>交互说明</h4>
+            <div class="card">
+                <ul>
+                    <li><strong>【编辑】按钮：</strong>点击后进入编辑模式，可修改剧集基本信息字段</li>
+                    <li><strong>【保存】按钮：</strong>保存所有修改，返回【已签约动画】tab</li>
+                    <li><strong>【取消】按钮：</strong>放弃修改，返回上一页</li>
+                    <li><strong>【批量操作】：</strong>批量编辑分节属性</li>
+                    <li><strong>【调整排序】：</strong>拖拽调整分节顺序</li>
+                    <li><strong>【创建单集】：</strong>手动创建新的空分节</li>
+                    <li><strong>【上传剧集】：</strong>上传新剧集文件并自动创建分节</li>
+                    <li><strong>【编辑稿件】：</strong>跳转对应稿件的编辑页面</li>
+                    <li><strong>【上下架】：</strong>切换分节的上架/下架状态</li>
+                    <li><strong>【添加非正片分节】：</strong>添加预告片、花絮、彩蛋等非正片内容</li>
+                </ul>
+            </div>
+
+            <h4>跳转地址</h4>
+            <div class="card">
+                <p><strong>线上地址：</strong><a href="https://aka.bilibili.co/9gcvbijiw3kw/AI_creator_series_edit.html" target="_blank">https://aka.bilibili.co/9gcvbijiw3kw/AI_creator_series_edit.html</a></p>
+            </div>
+            <div class="card" id="cases">
+                <div class="card-title">
+                    <div class="icon" style="background: var(--primary-light); color: var(--primary);">📚</div>
+                    模块说明
+                </div>
+                <p>走 <strong>bangumi 黑白名单</strong>，录入 avid 稿件 list 展示签约UP的优质案例和创作教程内容。</p>
+            </div>
+
+            <h2 id="audit" class="section-anchor">（五）B端审核后台</h2>
+            <div class="info-block">
+                <p><strong>页面定位：</strong>B端运营后台 - AI创作者 - 剧集审核</p>
+                <p><strong>核心功能：</strong>支持视频稿件维度和合集维度的双维度审核，可查看用户申请签约时提交的基础信息</p>
+            </div>
+
+            <h3>页面结构</h3>
+            <div class="card">
+                <ul>
+                    <li><strong>左侧导航栏：</strong>创作者管理（二期）/ <strong>剧集审核（当前）</strong> / 账单管理（二期）</li>
+                    <li><strong>顶部Tab切换：</strong>视频 / 合集</li>
+                    <li><strong>筛选区：</strong>每个Tab有独立的筛选条件（见下方详细说明）</li>
+                    <li><strong>统计卡片：</strong>4个统计指标（待审核/已通过/已驳回/总数）</li>
+                    <li><strong>列表表格：</strong>展示审核数据，支持分页</li>
+                </ul>
+            </div>
+
+            <h3 id="audit-video" class="section-anchor">5.1）视频Tab</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>模块</th>
+                            <th>说明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>筛选条件</td>
+                            <td>稿件BV号、稿件标题、创作者UID、审核状态（全部/待审核/已通过/已驳回）、创作者昵称、合集oid、申请时间范围</td>
+                        </tr>
+                        <tr>
+                            <td>统计卡片</td>
+                            <td>待审核视频、已通过视频、已驳回视频、审核视频总数</td>
+                        </tr>
+                        <tr>
+                            <td>列表字段</td>
+                            <td>稿件信息（封面emoji+标题+BV号）、所属合集（名称+oid）、创作者、时长、AI创作能力打分、申请时间、审核状态、操作</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 id="audit-collection" class="section-anchor">5.2）合集Tab</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>模块</th>
+                            <th>说明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>筛选条件</td>
+                            <td>合集oid、合集标题、创作者UID、审核状态（全部/待审核/已通过/已驳回）、创作者昵称、申请时间范围</td>
+                        </tr>
+                        <tr>
+                            <td>统计卡片</td>
+                            <td>待审核合集、已通过合集、已驳回合集、审核合集总数</td>
+                        </tr>
+                        <tr>
+                            <td>列表字段</td>
+                            <td>合集信息（封面emoji+标题+oid）、创作者、稿件数量（含"查看稿件"链接）、AI创作能力打分、申请时间、审核状态、操作</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>审核状态与操作按钮</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>审核状态</th>
+                            <th>视频Tab操作按钮</th>
+                            <th>合集Tab操作按钮</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="tag tag-pending">待审核</span></td>
+                            <td>【通过】【驳回】【申请信息】</td>
+                            <td>【通过】【驳回】【申请信息】</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag tag-success">已通过</span></td>
+                            <td>【申请信息】</td>
+                            <td>【申请信息】</td>
+                        </tr>
+                        <tr>
+                            <td><span class="tag tag-danger">已驳回</span></td>
+                            <td>【申请信息】</td>
+                            <td>【申请信息】</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>操作按钮逻辑</h3>
+            <div class="card">
+                <ul>
+                    <li><strong>【通过】：</strong>直接通过审核，状态变为"已通过"，alert提示通过成功</li>
+                    <li><strong>【驳回】：</strong>打开驳回理由弹窗，选择理由后状态变为"已驳回"</li>
+                    <li><strong>【申请信息】：</strong>打开申请信息弹窗，展示用户申请时录入的基础信息和证件信息</li>
+                </ul>
+            </div>
+
+            <h3>驳回理由弹窗</h3>
+            <div class="card">
+                <ul>
+                    <li><strong>预设理由：</strong>制作粗糙、题材同质、审美过时、价值导向、叙事硬伤、版权侵权</li>
+                    <li><strong>自定义理由：</strong>支持手动填写其他驳回原因</li>
+                    <li><strong>确认驳回：</strong>选择理由后点击"确认驳回"，状态变为"已驳回"</li>
+                </ul>
+            </div>
+
+            <h3>页面截图</h3>
+            <div style="margin-top: 16px; padding: 16px; background: #f8f9fa; border-radius: 8px; text-align: center;">
+                <img src="audit_collection.png" alt="合集Tab" style="max-width: 100%; border-radius: 8px; border: 1px solid #e3e5e7;">
+                <div style="margin-top: 8px; font-size: 13px; color: #9499a0;">运营审核后台 - 合集Tab</div>
+            </div>
+
+            <h3>展示元素</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>模块</th>
+                            <th>说明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>筛选条件</td>
+                            <td>合集oid、合集标题、创作者UID、审核状态（全部/待审核/已通过/已驳回）、创作者昵称、申请时间范围</td>
+                        </tr>
+                        <tr>
+                            <td>统计卡片</td>
+                            <td>待审核合集、已通过合集、已驳回合集、审核合集总数（4个指标）</td>
+                        </tr>
+                        <tr>
+                            <td>列表字段</td>
+                            <td>合集信息（封面emoji+标题+oid）、创作者、稿件数量（含"查看稿件"链接）、AI创作能力打分、申请时间、审核状态、操作</td>
+                        </tr>
+                        <tr>
+                            <td>操作按钮</td>
+                            <td>待审核：【通过】【驳回】【申请信息】；已通过/已驳回：【申请信息】</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>业务逻辑</h3>
+            <div class="card">
+                <ul>
+                    <li><strong>数据来源：</strong>用户申请签约时提交的合集/视频数据</li>
+                    <li><strong>审核维度：</strong>合集维度审核，审核通过后整组合集通过</li>
+                    <li><strong>状态流转：</strong>待审核 → 已通过 / 已驳回</li>
+                    <li><strong>驳回处理：</strong>选择驳回理由后，合集状态变为"已驳回"，C端显示"申请被驳回"，UP可重新申请</li>
+                </ul>
+            </div>
+
+            <h3>交互说明</h3>
+            <div class="card">
+                <ul>
+                    <li><strong>【通过】：</strong>直接通过审核，状态变为"已通过"，alert提示"已通过合集：xxx"</li>
+                    <li><strong>【驳回】：</strong>打开驳回理由弹窗，选择/填写理由后确认，状态变为"已驳回"</li>
+                    <li><strong>【申请信息】：</strong>打开申请信息弹窗，展示用户基础信息（姓名/作品名称/国籍/电话/地址等）+ 证件上传状态</li>
+                    <li><strong>【查看稿件】：</strong>打开合集稿件弹窗，仅查看该合集下的所有稿件列表（无操作按钮）</li>
+                    <li><strong>分页：</strong>支持翻页，每页展示固定条数</li>
+                </ul>
+            </div>
+
+            <h3>跳转地址</h3>
+            <div class="card">
+                <p><strong>线上地址（合集Tab）：</strong><a href="https://aka.bilibili.co/9gcvbijiw3kw/AI_creator_episode_audit.html" target="_blank">https://aka.bilibili.co/9gcvbijiw3kw/AI_creator_episode_audit.html</a></p>
+            </div>
+
+            <h3>页面截图</h3>
+            <div style="margin-top: 16px; padding: 16px; background: #f8f9fa; border-radius: 8px; text-align: center;">
+                <img src="audit_video.png" alt="视频Tab" style="max-width: 100%; border-radius: 8px; border: 1px solid #e3e5e7;">
+                <div style="margin-top: 8px; font-size: 13px; color: #9499a0;">运营审核后台 - 视频Tab</div>
+            </div>
+
+            <h3>展示元素</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>模块</th>
+                            <th>说明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>筛选条件</td>
+                            <td>稿件BV号、稿件标题、创作者UID、审核状态（全部/待审核/已通过/已驳回）、创作者昵称、合集oid、申请时间范围</td>
+                        </tr>
+                        <tr>
+                            <td>统计卡片</td>
+                            <td>待审核视频、已通过视频、已驳回视频、审核视频总数（4个指标）</td>
+                        </tr>
+                        <tr>
+                            <td>列表字段</td>
+                            <td>稿件信息（封面emoji+标题+BV号）、所属合集（名称+oid）、创作者、时长、AI创作能力打分、申请时间、审核状态、操作</td>
+                        </tr>
+                        <tr>
+                            <td>操作按钮</td>
+                            <td>待审核：【通过】【驳回】【申请信息】；已通过/已驳回：【申请信息】</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>业务逻辑</h3>
+            <div class="card">
+                <ul>
+                    <li><strong>数据来源：</strong>用户申请签约时提交的视频稿件数据</li>
+                    <li><strong>审核维度：</strong>视频稿件维度审核，每条视频独立审核</li>
+                    <li><strong>状态流转：</strong>待审核 → 已通过 / 已驳回</li>
+                    <li><strong>驳回处理：</strong>选择驳回理由后，稿件状态变为"已驳回"，C端显示"申请被驳回"</li>
+                </ul>
+            </div>
+
+            <h3>交互说明</h3>
+            <div class="card">
+                <ul>
+                    <li><strong>【通过】：</strong>直接通过审核，状态变为"已通过"，alert提示"已通过稿件：xxx"</li>
+                    <li><strong>【驳回】：</strong>打开驳回理由弹窗，选择/填写理由后确认，状态变为"已驳回"</li>
+                    <li><strong>【申请信息】：</strong>打开申请信息弹窗，展示用户基础信息+证件上传状态</li>
+                    <li><strong>分页：</strong>支持翻页，每页展示固定条数</li>
+                </ul>
+            </div>
+
+            <h3>跳转地址</h3>
+            <div class="card">
+                <p><strong>线上地址（视频Tab）：</strong><a href="https://aka.bilibili.co/9gcvbijiw3kw/AI_creator_episode_audit.html" target="_blank">https://aka.bilibili.co/9gcvbijiw3kw/AI_creator_episode_audit.html</a></p>
+            </div>
+
+            <h3>弹窗系统</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>弹窗</th>
+                            <th>触发方式</th>
+                            <th>内容</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>申请信息弹窗</td>
+                            <td>点击【申请信息】按钮</td>
+                            <td>申请人基础信息（姓名/作品名称/国籍/联系电话/微信号/邮箱/地址）+ 证件信息（身份证正反面上传状态）</td>
+                        </tr>
+                        <tr>
+                            <td>合集稿件弹窗</td>
+                            <td>点击合集行的"查看稿件"链接</td>
+                            <td>合集预览信息 + 该合集下所有稿件列表（仅查看，无操作）</td>
+                        </tr>
+                        <tr>
+                            <td>驳回理由弹窗</td>
+                            <td>点击【驳回】按钮</td>
+                            <td>6个预设理由单选 + 自定义理由输入框</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>数据字段说明</h3>
+            <div class="card">
+                <p><strong>applyInfo（申请信息）：</strong></p>
+                <ul>
+                    <li>name: 姓名</li>
+                    <li>workName: 作品名称</li>
+                    <li>nationality: 国籍</li>
+                    <li>idcardFront/idcardBack: 身份证正反面上传状态</li>
+                    <li>address: 联系地址</li>
+                    <li>phone: 联系电话</li>
+                    <li>wechat: 微信号</li>
+                    <li>email: 电子邮件</li>
+                </ul>
+            </div>
+
+            <h2 id="pages" class="section-anchor">（六）页面清单</h2>
+
+            <h3>新页面需求</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>页面</th>
+                            <th>需求说明</th>
+                            <th>备注</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>创作中心-UP动画投稿入口</td>
+                            <td>左侧导航新增【UP动画投稿】入口；三个tab：【未签约动画】【已签约动画】【签约福利】</td>
+                            <td><span class="tag tag-success">入口不再走白名单，开放给所有UP</span></td>
+                        </tr>
+                        <tr>
+                            <td>【未签约动画】tab</td>
+                            <td>合集+视频混排；支持编辑信息/集数管理/申请签约；右上角【上传单集】【创建合集】</td>
+                            <td>投稿走主站链路，带指定区+tag</td>
+                        </tr>
+                        <tr>
+                            <td>【已签约动画】tab</td>
+                            <td>已签约且完成短剧备案的合集列表；支持编辑合集信息、新增单集</td>
+                            <td>不展示【上传单集】【创建合集】入口</td>
+                        </tr>
+                        <tr>
+                            <td>签约福利tab</td>
+                            <td>展示签约说明、签约流程、收益规则等静态内容</td>
+                            <td>复用现有签约福利页面</td>
+                        </tr>
+                        <tr>
+                            <td>发布视频页</td>
+                            <td>视频上传区、基本设置（标题/分类/标签）、更多设置（简介/封面/定时发布）、底部操作（保存草稿/立即投稿）</td>
+                            <td>从空态页面迁移的本地交互页</td>
+                        </tr>
+                        <tr>
+                            <td>投稿成功页</td>
+                            <td>显示成功 mascot 图标和"投稿成功"文案；按钮【查看内容进度】【再投一个】</td>
+                            <td>从空态页面迁移</td>
+                        </tr>
+                        <tr>
+                            <td>合集编辑页</td>
+                            <td>合集基本信息、封面上传、视频管理、添加单集弹窗（两步流程）</td>
+                            <td>从空态页面迁移</td>
+                        </tr>
+                        <tr>
+                            <td>【申请签约】弹窗</td>
+                            <td>步骤指示器：2步流程（录入个人信息 → 创建合集并提交申请）</td>
+                            <td>表单信息用于供应商入库</td>
+                        </tr>
+                        <tr>
+                            <td>【原创系列动画基础信息】备案弹窗</td>
+                            <td>基础信息区 + 合规信息区 + 证明材料区</td>
+                            <td>封面字段从备案表单移至创建合集步骤</td>
+                        </tr>
+                        <tr>
+                            <td>动画合集编辑页</td>
+                            <td>简化版短剧合集编辑页，底层接口复用短剧剧集编辑页；支持编辑名称、封面、简介、推荐语、题材、更新状态；支持管理正片分节（增删改查、上下架、排序）；支持添加非正片分节（预告片、花絮等）；不展示上下架功能</td>
+                            <td>备案结束后自动上架</td>
+                        </tr>
+                        <tr>
+                            <td>合同签署弹窗</td>
+                            <td>合同预览、签约日期、合作期限、收益分成比例、电子签名</td>
+                            <td>依赖OA电子签流程</td>
+                        </tr>
+                        <tr>
+                            <td>优质案例+创作教程</td>
+                            <td>展示签约UP的优质案例和创作教程内容</td>
+                            <td>走bangumi黑白名单，录入avid稿件list</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>已有页面更改</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>原页面</th>
+                            <th>新页面</th>
+                            <th>需求说明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>开放平台-UP动画投稿页</td>
+                            <td>迁移至创作中心</td>
+                            <td>原有开放平台投稿功能迁移至创作中心，不再独立维护</td>
+                        </tr>
+                        <tr>
+                            <td>B端审核后台</td>
+                            <td>支持稿件+视频维度审核</td>
+                            <td>按稿件维度审核，可查看用户申请时提交的表单信息</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 id="tracking" class="section-anchor">（七）埋点</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>埋点事件</th>
+                            <th>埋点目的</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>【UP动画投稿】入口点击</td><td>追踪入口使用率</td></tr>
+                        <tr><td>未签约动画tab【申请签约】按钮点击</td><td>追踪签约申请转化率</td></tr>
+                        <tr><td>签约申请弹窗步骤1提交</td><td>追踪个人信息填写完成率</td></tr>
+                        <tr><td>签约申请弹窗步骤2提交</td><td>追踪合集创建完成率</td></tr>
+                        <tr><td>备案信息弹窗提交</td><td>追踪备案完成率</td></tr>
+                        <tr><td>合同签署完成</td><td>追踪签约成功率</td></tr>
+                        <tr><td>已签约动画tab【编辑合集】点击</td><td>追踪合集管理活跃度</td></tr>
+                        <tr><td>已签约动画tab【新增单集】点击</td><td>追踪内容更新频率</td></tr>
+                        <tr><td>【上传单集】按钮点击</td><td>追踪投稿入口使用率</td></tr>
+                        <tr><td>【创建合集】按钮点击</td><td>追踪合集创建入口使用率</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 id="api" class="section-anchor">（八）接口/对接依赖</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>依赖方</th>
+                            <th>需求内容</th>
+                            <th>对接人</th>
+                            <th>状态</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>创作中心</td>
+                            <td>新增【UP动画投稿】左侧导航入口</td>
+                            <td>创作中心侧</td>
+                            <td><span class="tag tag-success">已上线</span></td>
+                        </tr>
+                        <tr>
+                            <td>稿件侧</td>
+                            <td>1) 新增/编辑稿件：走内嵌页面，自动带指定分区+tag/话题，提交后关闭页面<br>2) 合集编辑页：现有页面链接带后缀，提交之后需要跳回【UP动画投稿】</td>
+                            <td>@真卷儿(曾致远)<br>@Francis</td>
+                            <td><span class="tag tag-success">已确认</span></td>
+                        </tr>
+                        <tr>
+                            <td>稿件/合集侧</td>
+                            <td>1) mid维度下的合集列表接口：需要区分合集和剧集（依赖新增字段）<br>2) 全量稿件接口，有标识是否加入合集：目前已有c端接口，需要包一下内网接口</td>
+                            <td>@熠桉<br>@Laphi</td>
+                            <td><span class="tag tag-success">已确认</span></td>
+                        </tr>
+                        <tr>
+                            <td>OA/企效侧</td>
+                            <td>4.1 线上电子签OA流程：走OA免审链路，B端审通过后直接走完签约流程；供应商入库需调用OCR能力验证签约人身份</td>
+                            <td>@another<br>@孟晓慧</td>
+                            <td><span class="tag tag-success">已确认</span></td>
+                        </tr>
+                        <tr>
+                            <td>OA/企效侧</td>
+                            <td>4.3 双盖合同下发：拉取OA的双盖合同下发，最后完成电子签</td>
+                            <td>@another<br>@孟晓慧</td>
+                            <td><span class="tag tag-success">已确认</span></td>
+                        </tr>
+                        <tr>
+                            <td>短剧备案侧</td>
+                            <td>5.2 短剧补备案流程：签约后自动走短剧补备案（不走人审环节）</td>
+                            <td>@徐磊</td>
+                            <td><span class="tag tag-success">已确认</span></td>
+                        </tr>
+                        <tr>
+                            <td>短剧侧</td>
+                            <td>5.3 短剧合集编辑页底层接口复用：已签约动画的合集编辑需复用短剧剧集编辑页接口</td>
+                            <td>@徐磊</td>
+                            <td><span class="tag tag-success">已确认</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 id="empty" class="section-anchor">（九）空态处理</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tab</th>
+                            <th>空态标题</th>
+                            <th>空态操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>未签约动画</td>
+                            <td>暂无剧集作品 / 暂无合集作品</td>
+                            <td>【发布剧集】/【创建合集】</td>
+                        </tr>
+                        <tr>
+                            <td>已签约动画</td>
+                            <td>暂无已签约动画</td>
+                            <td>查看签约福利</td>
+                        </tr>
+                        <tr>
+                            <td>签约福利</td>
+                            <td>无</td>
+                            <td>无</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 id="deprecated" class="section-anchor">（十）已废弃功能</h2>
+            <div class="card">
+                <ul>
+                    <li>原有的【动画视频】tab已改为【未签约动画】</li>
+                    <li>原有的子tab切换（视频稿件/合集稿件）已移除，改为混排展示</li>
+                    <li>已签约动画tab已移除【上传单集】【创建合集】入口</li>
+                    <li>备案信息表单已移除横板/竖板合集封面字段（移至创建合集步骤）</li>
+                </ul>
+            </div>
+
+            <h2 id="button-text" class="section-anchor">（十一）按钮文案统一</h2>
+            <div class="card">
+                <ul>
+                    <li>合集卡片第2个按钮：【添加视频】（原【加入合集】）</li>
+                    <li>视频卡片第2个按钮：【加入合集】</li>
+                    <li>签约审核中状态按钮：【签约管理】（原【审核中】disabled）</li>
+                </ul>
+            </div>
+
+            <h2 id="permission" class="section-anchor">（十二）权限说明</h2>
+            <div class="card">
+                <ul>
+                    <li>入口<strong>不再走白名单机制</strong>，开放给所有UP</li>
+                    <li>只有签约成功的合集才能获得流量变现收益</li>
+                </ul>
+            </div>
+
+            <h2 id="release" class="section-anchor">（十三）发布记录</h2>
+            <div class="card">
+                <p><strong>2026-05-18：三期页面正式发布</strong></p>
+                <ul>
+                    <li>Release ID：mobrufxspzxf → 0an5a0qw45it → wyva5hz5upju → qqztaj6p37f1</li>
+                    <li>正式链接：<a href="https://aka.bilibili.co/9gcvbijiw3kw/" target="_blank">https://aka.bilibili.co/9gcvbijiw3kw/</a></li>
+                </ul>
+            </div>
+
+            <div style="margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 13px; text-align: center;">
+                UP动画开放平台三期 PRD · 主站创作中心一站式投稿 + 线上签约 · 2026-05-18<br>
+                飞书原文档：https://feishu.cn/docx/KnbwdQtPlo4Vj9xK3ujcF9fpnuh
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

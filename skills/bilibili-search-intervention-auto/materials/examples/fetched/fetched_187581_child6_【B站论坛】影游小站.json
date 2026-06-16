@@ -1,0 +1,48 @@
+{
+  "id": 187581,
+  "title": "【B站论坛】影游小站",
+  "deleted": 0,
+  "cover": {
+    "cover_type": 1,
+    "cover_pic_url": "https://i0.hdslb.com/bfs/legacy/9c617d0dea36b2b47a6b3b9b090234787e513b1c.png",
+    "theme_color": "#DF9BB3",
+    "countdown_time": 0,
+    "countdown_pic_url": "",
+    "countdown_num_pic_url": "",
+    "countdown_num_color": "",
+    "countdown_time_color": "",
+    "button_type": 1,
+    "reserve_type": 0,
+    "reserve_value": "",
+    "button_pic_url": "",
+    "reserve_button_pic_url": "",
+    "fold_mode": 0,
+    "fold_count": 0,
+    "fold_title": ""
+  },
+  "jump": {
+    "jump_url": "",
+    "countdown_jump_url": ""
+  },
+  "extra_info": {
+    "is_show_title": false,
+    "is_avoidance": true,
+    "content": [
+      {
+        "child_type": 6,
+        "child_value": "165275",
+        "child_value_int": 0,
+        "child_title_style": 0,
+        "child_hang_style": 0,
+        "child_game_style": 1,
+        "show_more": 0,
+        "media_list_type": 0,
+        "is_fold": false
+      }
+    ]
+  },
+  "ctime": 1773137232,
+  "mtime": 1773137232,
+  "c_uname": "liuxinyu11",
+  "m_uname": "liuxinyu11"
+}

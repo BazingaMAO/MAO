@@ -1,0 +1,40 @@
+# OpenClaw workspace
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Large media files
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.mp4
+*.mov
+*.zip
+*.pdf
+*.docx
+*.doc
+*.xlsx
+*.xls
+*.pptx
+*.ppt
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+*~
+
+# Node modules
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+
+# OpenClaw internal
+.openclaw/
+
+# Embedded repos
+output/AI创作者入驻+激励系统/

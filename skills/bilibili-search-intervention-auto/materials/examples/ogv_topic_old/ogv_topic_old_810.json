@@ -1,0 +1,25 @@
+{
+  "id": 810,
+  "color": 1,
+  "bg_image": "",
+  "title": "高分纪录片系列",
+  "pgc_ids": "48056,45211,20790,31906,48414,42185,27249,48055",
+  "pgc_more_url": "https://www.bilibili.com/v/popular/rank/documentary/?from_spmid=666.9.hotlist.more",
+  "pgc_more_type": 1,
+  "color_value": "#D85D84",
+  "c_uname": "zhengzhuojun",
+  "m_uname": "maruyin",
+  "ctime": 1731048985,
+  "mtime": 1744946947,
+  "deleted": 0,
+  "pgc_media_id": [
+    22149965,
+    20259889,
+    20790,
+    28227065,
+    22631074,
+    28338632,
+    28220315,
+    22149888
+  ]
+}

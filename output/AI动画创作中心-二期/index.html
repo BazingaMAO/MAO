@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UP动画开放平台 - 二期入口导航</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #f5f6fa;
+            min-height: 100vh;
+            color: #18191c;
+        }
+
+        /* 顶部导航 */
+        .header {
+            background: #fff;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            padding: 0 32px;
+            border-bottom: 1px solid #e3e5e7;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #18191c;
+        }
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: #00a1d6;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 20px;
+        }
+        .logo-badge {
+            font-size: 12px;
+            padding: 2px 8px;
+            background: #fb729920;
+            color: #fb7299;
+            border-radius: 4px;
+            font-weight: 500;
+            margin-left: 8px;
+        }
+
+        /* 主内容区 */
+        .main-content {
+            padding: 104px 32px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 欢迎区 */
+        .welcome {
+            margin-bottom: 40px;
+        }
+        .welcome h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .welcome p {
+            font-size: 14px;
+            color: #9499a0;
+        }
+
+        /* 分区卡片 */
+        .section {
+            background: #fff;
+            border-radius: 12px;
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            border: 1px solid #e3e5e7;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f1f2f3;
+        }
+        .section-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        .section-icon.c-end {
+            background: #00a1d615;
+            color: #00a1d6;
+        }
+        .section-icon.b-end {
+            background: #fb729915;
+            color: #fb7299;
+        }
+        .section-icon.link {
+            background: #f59e0b15;
+            color: #f59e0b;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .section-desc {
+            font-size: 13px;
+            color: #9499a0;
+            margin-left: auto;
+        }
+
+        /* 入口网格 */
+        .entry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+        }
+        .entry-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 18px 20px;
+            border-radius: 10px;
+            border: 1px solid #e3e5e7;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .entry-card:hover {
+            border-color: #00a1d6;
+            box-shadow: 0 4px 12px rgba(0, 161, 214, 0.1);
+            transform: translateY(-1px);
+        }
+        .entry-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .entry-icon.blue { background: #00a1d610; }
+        .entry-icon.pink { background: #fb729910; }
+        .entry-icon.green { background: #00b5e510; }
+        .entry-icon.orange { background: #ff7f5010; }
+        .entry-icon.purple { background: #8b5cf610; }
+        .entry-icon.red { background: #ef444410; }
+        .entry-icon.cyan { background: #06b6d410; }
+        .entry-icon.yellow { background: #f59e0b10; }
+        .entry-icon.indigo { background: #6366f110; }
+
+        .entry-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .entry-name {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            color: #18191c;
+        }
+        .entry-desc {
+            font-size: 12px;
+            color: #9499a0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .entry-arrow {
+            color: #c9cdd4;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .entry-card:hover .entry-arrow {
+            color: #00a1d6;
+        }
+
+        /* 状态标签 */
+        .entry-status {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-left: 8px;
+            flex-shrink: 0;
+        }
+        .status-online {
+            background: #00b5e515;
+            color: #00b5e5;
+        }
+        .status-local {
+            background: #9499a015;
+            color: #9499a0;
+        }
+
+        /* 底部 */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: #9499a0;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">📺</div>
+            <span>UP动画开放平台</span>
+            <span class="logo-badge">二期</span>
+        </div>
+    </header>
+
+    <!-- 主内容 -->
+    <main class="main-content">
+        <div class="welcome">
+            <h1>UP动画开放平台 · 二期入口导航</h1>
+            <p>创作者入驻、投稿、审核、激励结算平台</p>
+        </div>
+
+        <!-- C端入口 -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon c-end">👤</div>
+                <span class="section-title">C端 — UP创作者入口</span>
+                <span class="section-desc">面向UP主的入驻与投稿服务</span>
+            </div>
+            <div class="entry-grid">
+                <a class="entry-card" href="AI_creator_landing.html">
+                    <div class="entry-icon blue">🚀</div>
+                    <div class="entry-info">
+                        <div class="entry-name">活动落地页 <span class="entry-status status-local">本地</span></div>
+                        <div class="entry-desc">创作者入驻活动入口</div>
+                    </div>
+                    <span class="entry-arrow">→</span>
+                </a>
+                <a class="entry-card" href="AI_creator_C_apply.html">
+                    <div class="entry-icon pink">📝</div>
+                    <div class="entry-info">
+                        <div class="entry-name">投稿申请页 <span class="entry-status status-local">本地</span></div>
+                        <div class="entry-desc">UP动画投稿申请</div>
+                    </div>
+                    <span class="entry-arrow">→</span>
+                </a>
+                <a class="entry-card" href="AI_creator_C_apply_empty.html">
+                    <div class="entry-icon green">📄</div>
+                    <div class="entry-info">
+                        <div class="entry-name">投稿空态页 <span class="entry-status status-local">本地</span></div>
+                        <div class="entry-desc">无投稿时的引导页面</div>
+                    </div>
+                    <span class="entry-arrow">→</span>
+                </a>
+                <a class="entry-card" href="AI_creator_C_list.html">
+                    <div class="entry-icon orange">📋</div>
+                    <div class="entry-info">
+                        <div class="entry-name">稿件列表页 <span class="entry-status status-local">本地</span></div>
+                        <div class="entry-desc">已投稿件列表管理</div>
+                    </div>
+                    <span class="entry-arrow">→</span>
+                </a>
+                <a class="entry-card" href="AI_creator_C_list_empty.html">
+                    <div class="entry-icon purple">📂</div>
+                    <div class="entry-info">
+                        <div class="entry-name">列表空态页 <span class="entry-status status-local">本地</span></div>
+                        <div class="entry-desc">无稿件时的引导页面</div>
+                    </div>
+                    <span class="entry-arrow">→</span>
+                </a>
+                <a class="entry-card" href="AI_creator_qualification.html">
+                    <div class="entry-icon red">📜</div>
+                    <div class="entry-info">
+                        <div class="entry-name">资质认证页 <span class="entry-status status-local">本地</span></div>
+                        <div class="entry-desc">创作者资质认证</div>
+                    </div>
+                    <span class="entry-arrow">→</span>
+                </a>
+                <a class="entry-card" href="AI_creator_personal_cert.html">
+                    <div class="entry-icon cyan">🪪</div>
+                    <div class="entry-info">
+                        <div class="entry-name">个人认证页 <span class="entry-status status-local">本地</span></div>
+                        <div class="entry-desc">个人实名认证</div>
+                    </div>
+                    <span class="entry-arrow">→</span>
+                </a>
+                <a class="entry-card" href="AI_creator_settlement.html">
+                    <div class="entry-icon yellow">💰</div>
+                    <div class="entry-info">
+                        <div class="entry-name">收益结算页 <span class="entry-status status-local">本地</span></div>
+                        <div class="entry-desc">激励金结算明细</div>
+                    </div>
+                    <span class="entry-arrow">→</span>
+                </a>
+                <a class="entry-card" href="AI_creator_account.html">
+                    <div class="entry-icon indigo">⚙️</div>
+                    <div class="entry-info">
+                        <div class="entry-name">账户设置页 <span class="entry-status status-local">本地</span></div>
+                        <div class="entry-desc">账户信息与设置</div>
+                    </div>
+                    <span class="entry-arrow">→</span>
+                </a>
+                <a class="entry-card" href="help_center.html">
+                    <div class="entry-icon blue">❓</div>
+                    <div class="entry-info">
+                        <div class="entry-name">帮助中心 <span class="entry-status status-local">本地</span></div>
+                        <div class="entry-desc">常见问题与操作指南</div>
+                    </div>
+                    <span class="entry-arrow">→</span>
+                </a>
+                <a class="entry-card" href="AI_creator_onboarding_sop.html">
+                    <div class="entry-icon green">📖</div>
+                    <div class="entry-info">
+                        <div class="entry-name">入驻SOP <span class="entry-status status-local">本地</span></div>
+                        <div class="entry-desc">创作者入驻标准流程</div>
+                    </div>
+                    <span class="entry-arrow">→</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- B端入口 -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon b-end">🛡️</div>
+                <span class="section-title">B端 — 运营审核入口</span>
+                <span class="section-desc">面向平台运营人员</span>
+            </div>
+            <div class="entry-grid">
+                <a class="entry-card" href="AI_creator_B_audit_v2.html">
+                    <div class="entry-icon red">🔍</div>
+                    <div class="entry-info">
+                        <div class="entry-name">审核后台 <span class="entry-status status-local">本地</span></div>
+                        <div class="entry-desc">稿件审核管理</div>
+                    </div>
+                    <span class="entry-arrow">→</span>
+                </a>
+                <a class="entry-card" href="AI_creator_B_bill.html">
+                    <div class="entry-icon cyan">📊</div>
+                    <div class="entry-info">
+                        <div class="entry-name">账单管理 <span class="entry-status status-local">本地</span></div>
+                        <div class="entry-desc">激励账单与结算</div>
+                    </div>
+                    <span class="entry-arrow">→</span>
+                </a>
+                <a class="entry-card" href="AI_creator_B_creator.html">
+                    <div class="entry-icon purple">👥</div>
+                    <div class="entry-info">
+                        <div class="entry-name">创作者管理 <span class="entry-status status-local">本地</span></div>
+                        <div class="entry-desc">UP主信息管理</div>
+                    </div>
+                    <span class="entry-arrow">→</span>
+                </a>
+            </div>
+        </div>
+    <!-- 其他项目入口 -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon link">🔗</div>
+                <span class="section-title">其他项目入口</span>
+                <span class="section-desc">相关项目快速跳转</span>
+            </div>
+            <div class="entry-grid">
+                <a class="entry-card" href="https://aka.bilibili.co/9gcvbijiw3kw/" target="_blank">
+                    <div class="entry-icon yellow">📺</div>
+                    <div class="entry-info">
+                        <div class="entry-name">UP动画平台 · 三期 <span class="entry-status status-online">已上线</span></div>
+                        <div class="entry-desc">一站式投稿、签约、审核、结算</div>
+                    </div>
+                    <span class="entry-arrow">→</span>
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        UP动画开放平台 · 二期项目
+    </footer>
+</body>
+</html>

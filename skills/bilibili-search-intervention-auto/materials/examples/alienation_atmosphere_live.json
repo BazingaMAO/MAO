@@ -1,0 +1,55 @@
+{
+  "_comment": "异化卡-占高氛围图（直播期，不禁用自然召回）",
+  "物料名称": "联欢会氛围卡-直播",
+  "氛围图样式": "氛围图 (cover_type=2, 占高)",
+  
+  "title": "联欢会氛围卡-直播",
+  "type": "alienation",
+  
+  "cover_type": 2,
+  "cover_pic_url": "http://i0.hdslb.com/bfs/archive/788b77868dfb07a1d95d440444d93b24e36cc8e3.jpg",
+  "theme_color": "#d53221",
+  
+  "extra_info": {
+    "is_show_title": false,
+    "is_avoidance": false,
+    "publish_status": 1,
+    "content": [
+      {
+        "child_type": 20,
+        "child_value": "183058"
+      },
+      {
+        "child_type": 17,
+        "child_value": "21738461",
+        "child_title_style": 2
+      },
+      {
+        "child_type": 14,
+        "child_value": "489412051",
+        "child_hang_style": 2
+      },
+      {
+        "child_type": 14,
+        "child_value": "1822369923",
+        "child_game_style": 1,
+        "child_hang_style": 1,
+        "is_fold": true
+      }
+    ]
+  },
+  
+  "cover": {
+    "cover_type": 2,
+    "button_type": 1,
+    "reserve_type": 0,
+    "fold_mode": 2,
+    "fold_count": 1
+  },
+  
+  "特性说明": {
+    "is_avoidance": "false - 不禁用前排垂类避让（自然召回会显示）",
+    "对比": "之前示例都是 is_avoidance: true",
+    "用途": "直播期可能需要保留自然召回内容"
+  }
+}

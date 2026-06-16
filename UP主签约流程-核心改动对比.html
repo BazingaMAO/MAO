@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UP主签约流程 - 核心改动对比</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        .old-box {
+            border: 2px solid #9ca3af;
+            background: #f3f4f6;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            opacity: 0.7;
+        }
+        .new-box {
+            border: 2px solid #16a34a;
+            background: #f0fdf4;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+        }
+        .highlight-box {
+            border: 2px solid #dc2626;
+            background: #fef2f2;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+        }
+        .arrow-change {
+            color: #dc2626;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .change-label {
+            background: #dc2626;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+        .change-label.green {
+            background: #16a34a;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen py-8">
+    <div class="max-w-4xl mx-auto px-4">
+        <!-- 标题 -->
+        <div class="text-center mb-8">
+            <h1 class="text-2xl font-bold text-gray-900 mb-1">UP主签约流程</h1>
+            <p class="text-gray-500">核心改动对比</p>
+        </div>
+
+        <!-- 改动1：对接方式 -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-4">
+            <div class="change-label">改动 1</div>
+            <h3 class="font-bold text-gray-900 mb-4 text-lg">运营人工对接 → UP主自助投稿</h3>
+            <div class="grid grid-cols-2 gap-6">
+                <div class="old-box">
+                    <div class="text-sm font-semibold text-gray-700">运营1v1对接UP主</div>
+                    <div class="text-xs text-gray-500 mt-1">发送短剧投稿备案SOP文档</div>
+                </div>
+                <div class="new-box">
+                    <div class="text-sm font-semibold text-green-800">创作中心「UP动画投稿」</div>
+                    <div class="text-xs text-green-600 mt-1">UP主自助上传稿件/合集</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 改动2：稿件处理 -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-4">
+            <div class="change-label">改动 2</div>
+            <h3 class="font-bold text-gray-900 mb-4 text-lg">存量/新增分流处理 → 统一投稿入口</h3>
+            <div class="grid grid-cols-2 gap-6">
+                <div class="old-box">
+                    <div class="text-sm font-semibold text-gray-700">运营确认：新增 or 存量？</div>
+                    <div class="text-xs text-gray-500 mt-1">存量：表单登记，运营批量处理<br/>新增：UP自行参考SOP完成</div>
+                </div>
+                <div class="new-box">
+                    <div class="text-sm font-semibold text-green-800">统一投稿入口</div>
+                    <div class="text-xs text-green-600 mt-1">不再区分存量/新增<br/>自动归类影视分区 + #UP动画话题/tag</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 改动3：签约方式 -->
+        <div class="bg-white rounded-xl shadow-sm border-2 border-red-200 p-6 mb-4">
+            <div class="change-label">改动 3 · 核心</div>
+            <h3 class="font-bold text-gray-900 mb-4 text-lg">勾选协议 → 线上电子签约</h3>
+            <div class="grid grid-cols-2 gap-6">
+                <div class="old-box">
+                    <div class="text-sm font-semibold text-gray-700">勾选线上活动协议</div>
+                    <div class="text-xs text-gray-500 mt-1">无正式签约环节<br/>协议仅靠勾选确认</div>
+                </div>
+                <div class="highlight-box">
+                    <div class="text-sm font-semibold text-red-800">线上电子签约</div>
+                    <div class="text-xs text-red-600 mt-1">实名认证 → 查看合同 → 电子签<br/>合规有保障</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 改动4：备案信息录入 -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-4">
+            <div class="change-label">改动 4</div>
+            <h3 class="font-bold text-gray-900 mb-4 text-lg">运营联系收集物料 → 签约时同步录入</h3>
+            <div class="grid grid-cols-2 gap-6">
+                <div class="old-box">
+                    <div class="text-sm font-semibold text-gray-700">运营联系UP获取物料</div>
+                    <div class="text-xs text-gray-500 mt-1">竖版封面、推荐语等<br/>人工收集效率低</div>
+                </div>
+                <div class="new-box">
+                    <div class="text-sm font-semibold text-green-800">签署合同时同步完成</div>
+                    <div class="text-xs text-green-600 mt-1">剧集备案信息自动录入<br/>无需额外人工介入</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 改动5：收益模式 -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-4">
+            <div class="change-label">改动 5</div>
+            <h3 class="font-bold text-gray-900 mb-4 text-lg">播放量分成 → 时长分成</h3>
+            <div class="grid grid-cols-2 gap-6">
+                <div class="old-box">
+                    <div class="text-sm font-semibold text-gray-700">播放量分成收益</div>
+                    <div class="text-xs text-gray-500 mt-1">依赖播放量数据</div>
+                </div>
+                <div class="new-box">
+                    <div class="text-sm font-semibold text-green-800">时长分成收益</div>
+                    <div class="text-xs text-green-600 mt-1">更稳定的收益模式</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 改动6：数据查看 -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-4">
+            <div class="change-label">改动 6</div>
+            <h3 class="font-bold text-gray-900 mb-4 text-lg">跨平台查看 → 创作中心统一收口</h3>
+            <div class="grid grid-cols-2 gap-6">
+                <div class="old-box">
+                    <div class="text-sm font-semibold text-gray-700">多平台分散查看</div>
+                    <div class="text-xs text-gray-500 mt-1">创作中心看稿件数据<br/>UP动画开放平台看收益+账单</div>
+                </div>
+                <div class="new-box">
+                    <div class="text-sm font-semibold text-green-800">创作中心统一收口</div>
+                    <div class="text-xs text-green-600 mt-1">数据 + 收益 + 账单<br/>一站式查看</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 改动7：流程步骤 -->
+        <div class="bg-white rounded-xl shadow-sm border-2 border-green-200 p-6 mb-4">
+            <div class="change-label green">改动 7 · 提效</div>
+            <h3 class="font-bold text-gray-900 mb-4 text-lg">流程步骤大幅精简</h3>
+            <div class="flex items-center justify-center gap-8">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-gray-400">9步</div>
+                    <div class="text-sm text-gray-500 mt-1">老版本</div>
+                </div>
+                <div class="text-red-500 text-2xl font-bold">→</div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-green-600">5步</div>
+                    <div class="text-sm text-green-600 mt-1">改版后</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部总结 -->
+        <div class="bg-gray-900 text-white rounded-xl p-6">
+            <h3 class="font-bold mb-4 text-lg">🎯 改版核心目标</h3>
+            <div class="grid grid-cols-3 gap-4 text-center">
+                <div class="bg-gray-800 rounded-lg p-4">
+                    <div class="text-2xl mb-2">🤖</div>
+                    <div class="font-semibold">减少人工</div>
+                    <div class="text-sm text-gray-400 mt-1">UP主自助投稿，运营审核即可</div>
+                </div>
+                <div class="bg-gray-800 rounded-lg p-4">
+                    <div class="text-2xl mb-2">⚡</div>
+                    <div class="font-semibold">流程精简</div>
+                    <div class="text-sm text-gray-400 mt-1">9步→5步，效率提升44%</div>
+                </div>
+                <div class="bg-gray-800 rounded-lg p-4">
+                    <div class="text-2xl mb-2">🔒</div>
+                    <div class="font-semibold">合规升级</div>
+                    <div class="text-sm text-gray-400 mt-1">线上电子签约，法律保障</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
